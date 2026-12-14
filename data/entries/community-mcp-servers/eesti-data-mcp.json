@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "eesti-data-mcp",
+  "name": "Eesti Data MCP",
+  "org": "Ando Kivilaid",
+  "kind": "mcp",
+  "scope": "community",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://kivilaid.ee/projects/mcp-servers",
+  "description": "Joins Estonian open data on energy, weather, companies, taxes, parliament, statistics, addresses, roads, transport, schools and nature in one server.",
+  "evidence": "The public server answered an MCP initialize request with HTTP 200 on 14 December 2026 and listed 77 tools. The tools name Elering, the e-Business Register, the Tax and Customs Board, Statistics Estonia, the Riigikogu, In-ADS, EHIS, RIHA and EELIS among their sources. The tools for Riigi Teataja return links, not texts.",
+  "access": "Free, without an account or a key. Requests go to the developer's server, and part of the company data comes from a copy kept there. The page names no source code. Some tools find people by name in company roles, so their use must follow the GDPR.",
+  "license": null,
+  "formats": [
+    "Streamable HTTP"
+  ],
+  "endpoints": [
+    {
+      "type": "MCP",
+      "url": "https://eesti-data.myservice.ee/mcp"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ando Kivilaid: Eesti Data MCP",
+      "url": "https://kivilaid.ee/projects/mcp-servers"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ Everything in the catalog is plain JSON. One entry is one file, and the files ar
 | [schema/entry.schema.json](../schema/entry.schema.json) | JSON Schema of an entry |
 | [data/data-portal-mcp.json](../data/data-portal-mcp.json) | Tools, access rules and limits of the data portal MCP server |
 | [data/eesti-ai-2026.json](../data/eesti-ai-2026.json) | Budget lines and next steps of the Eesti.ai projects |
-| [data/source-comparison.json](../data/source-comparison.json) | Comparison of seven data sources |
+| [data/source-comparison.json](../data/source-comparison.json) | Comparison of seven data sources, and the community MCP servers that reach them |
 | [data/registers](../data/registers) | Snapshots of the data portal registers and of AI use case registers |
 | [data/organisations.json](../data/organisations.json) | English names of organisations in the registers |
 

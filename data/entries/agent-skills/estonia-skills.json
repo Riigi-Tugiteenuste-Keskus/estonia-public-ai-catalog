@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "estonia-skills",
+  "name": "estonia-skills",
+  "org": "Dmitri Mihhailov",
+  "kind": "skill",
+  "scope": "community",
+  "status": "documented",
+  "date": "2026-05-06",
+  "checked": "2026-12-14",
+  "url": "https://github.com/dmihhailov/estonia-skills",
+  "description": "Eight guides with which an AI agent explains Estonian services, such as tax returns, identity documents, residence, benefits and driving licences.",
+  "evidence": "Version 0.2.0 was published on 6 May 2026, with eight guides and one skill that chooses between them. The guides were last verified on 3 and 5 May 2026, and the choosing skill warns when this was more than 90 days ago.",
+  "access": "Free, installed as a plugin of Claude Code. The agent is told to read fees, rates and deadlines from the official page every time. The guides stop where the person has to sign in, and file nothing for them. The author states that there is no link to the Estonian state.",
+  "license": "MIT",
+  "formats": [
+    "Markdown"
+  ],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Dmitri Mihhailov: estonia-skills README",
+      "url": "https://github.com/dmihhailov/estonia-skills"
+    },
+    {
+      "title": "Dmitri Mihhailov: estonia-skills releases",
+      "url": "https://github.com/dmihhailov/estonia-skills/releases"
+    }
+  ]
+}

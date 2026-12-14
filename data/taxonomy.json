@@ -10,6 +10,11 @@
       "plural": "Agents",
       "description": "An agent is a program that plans steps and uses tools to reach a goal."
     },
+    "skill": {
+      "label": "Agent skill",
+      "plural": "Agent skills",
+      "description": "An agent skill is a set of instructions that teaches an AI agent how to do one kind of task."
+    },
     "assistant": {
       "label": "Assistant",
       "plural": "Assistants",
@@ -113,7 +118,11 @@
     },
     "community-mcp-servers": {
       "label": "Community MCP servers",
-      "description": "Unofficial MCP servers over Estonian public data and language tools."
+      "description": "Unofficial MCP servers over Estonian and EU public data and language tools."
+    },
+    "agent-skills": {
+      "label": "Agent skills",
+      "description": "Instructions with which AI agents use Estonian public data and services."
     },
     "assistants": {
       "label": "Bürokratt and agents",

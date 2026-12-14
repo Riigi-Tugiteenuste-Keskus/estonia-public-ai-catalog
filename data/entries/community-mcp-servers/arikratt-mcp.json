@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "arikratt-mcp",
+  "name": "Ärikratt MCP",
+  "org": "R-53 OÜ",
+  "kind": "mcp",
+  "scope": "community",
+  "status": "operational",
+  "date": "2026-10-13",
+  "checked": "2026-12-14",
+  "url": "https://arikratt.ee/et/mcp",
+  "description": "Gives AI clients public data on Estonian companies, such as taxes, tax debt, annual reports, state aid, permits, open grant calls and procurements.",
+  "evidence": "The terms of 13 October 2026 call the MCP server free and name the source and licence of each dataset. The methodology page says that every figure has its period and source. On 14 December 2026 the server answered an MCP initialize request with HTTP 401 and asked for sign-in.",
+  "access": "Works after sign-in with OAuth or with a free API key. One account has 2000 requests a month and 200 a day. Beneficial owners and sole proprietors are left out. For some data on grants and permits, the terms say that the right to pass it on is not confirmed.",
+  "license": "Separate terms for each source",
+  "formats": [
+    "Streamable HTTP"
+  ],
+  "endpoints": [
+    {
+      "type": "MCP",
+      "url": "https://arikratt.ee/mcp"
+    }
+  ],
+  "sources": [
+    {
+      "title": "R-53 OÜ: Ärikratt MCP",
+      "url": "https://arikratt.ee/et/mcp"
+    },
+    {
+      "title": "R-53 OÜ: Terms of the MCP server",
+      "url": "https://arikratt.ee/et/mcp/tingimused"
+    },
+    {
+      "title": "R-53 OÜ: Methodology and limits",
+      "url": "https://arikratt.ee/et/info"
+    }
+  ]
+}

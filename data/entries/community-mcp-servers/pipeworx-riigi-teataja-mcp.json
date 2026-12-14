@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "pipeworx-riigi-teataja-mcp",
+  "name": "Riigi Teataja MCP adapter by Pipeworx",
+  "org": "Pipeworx",
+  "kind": "mcp",
+  "scope": "community",
+  "status": "documented",
+  "date": "2026-11-15",
+  "checked": "2026-12-14",
+  "url": "https://github.com/pipeworx-io/mcp-estonia-law",
+  "description": "Finds Estonian legal acts by title or abbreviation and returns their consolidated text, whole or one section at a time.",
+  "evidence": "The developer calls the interface independent and unofficial. The gateway address answered an MCP initialize request with HTTP 200 on 14 December 2026, and listed two tools for Estonian law and five shared ones.",
+  "access": "Requests pass through the Pipeworx gateway. The README gives a limit of 50 requests a day without a key and 200 with a free account. The shared tools use sources outside Estonia.",
+  "license": "MIT (adapter code)",
+  "formats": [],
+  "endpoints": [
+    {
+      "type": "MCP",
+      "url": "https://gateway.pipeworx.io/estonia-law/mcp"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pipeworx: mcp-estonia-law repository",
+      "url": "https://github.com/pipeworx-io/mcp-estonia-law"
+    }
+  ]
+}

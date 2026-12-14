@@ -51,6 +51,19 @@ test('reports refer to existing entries', async () => {
   assert.deepEqual(validateReferences(new Set(entries.map((entry) => entry.id)), await loadReports()), []);
 });
 
+test('the community servers of a source are community MCP entries', async () => {
+  const [{ entries }, { comparison }] = await Promise.all([loadCatalog(), loadReports()]);
+  const servers = new Set(
+    entries.filter(({ kind, scope }) => kind === 'mcp' && scope === 'community').map(({ id }) => id),
+  );
+  const listed = comparison.sources.flatMap((source) => source.community_mcp);
+  assert.ok(listed.length > 0);
+  assert.deepEqual(
+    listed.filter((id) => !servers.has(id)),
+    [],
+  );
+});
+
 test('the Eesti.ai total equals the sum of its projects', async () => {
   const { eestiAi } = await loadReports();
   const total = eestiAi.projects.reduce((sum, project) => sum + project.planned_2026_eur, 0);

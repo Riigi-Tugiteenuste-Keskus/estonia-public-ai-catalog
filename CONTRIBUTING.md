@@ -12,11 +12,11 @@ If you work on a listed service, your corrections are especially welcome. Please
 
 ## What belongs here
 
-- MCP servers, AI agents and assistants, AI applications, models, open data APIs, shared infrastructure, programmes and registers of the Estonian public sector.
-- Community projects that build on Estonian public data or language resources. They get the scope `community`.
+- MCP servers, AI agents, agent skills and assistants, AI applications, models, open data APIs, shared infrastructure, programmes and registers of the Estonian public sector.
+- Community projects and services of companies that build on Estonian public data or language resources. They get the scope `community`, and the entry says what is paid.
 - Planned, completed and discontinued work, when a public source describes it.
 
-An item needs at least one public source. Commercial products belong here only through their use in the Estonian public sector. Leave out personal data, credentials and anything that is not public.
+An item needs at least one public source. Other commercial products belong here only through their use in the Estonian public sector. Leave out personal data, credentials and anything that is not public.
 
 ## How to write an entry
 

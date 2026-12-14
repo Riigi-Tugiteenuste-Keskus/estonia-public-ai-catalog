@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "ted-mcp",
+  "name": "TED MCP",
+  "org": "Pearls and Roses OÜ",
+  "kind": "mcp",
+  "scope": "community",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://ted-mcp.eu/",
+  "description": "Searches EU public procurement notices of all member states, including Estonia, by keyword, sector code, country, value and deadline.",
+  "evidence": "The public server answered an MCP initialize request with HTTP 200 on 14 December 2026 and listed 19 tools over data of Tenders Electronic Daily (TED). The site states that the service is independent and not an official service of the European Union. The maintainer of this catalog is one of the people behind it.",
+  "access": "Searching and reading notices is free, without an account or a key. Buyer profiles, market analytics, saved projects and AI tools need a paid riigihanked.eu subscription and sign-in with OAuth. TED mainly carries notices above the EU thresholds, so most smaller Estonian procurements are only in the national register.",
+  "license": "Reuse under Commission Decision 2011/833/EU (notices)",
+  "formats": [
+    "Streamable HTTP",
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "MCP",
+      "url": "https://ted-mcp.eu/mcp"
+    },
+    {
+      "type": "REST API",
+      "url": "https://ted-mcp.eu/api/v1/search"
+    },
+    {
+      "type": "llms.txt",
+      "url": "https://ted-mcp.eu/llms.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pearls and Roses OÜ: TED MCP",
+      "url": "https://ted-mcp.eu/"
+    },
+    {
+      "title": "Pearls and Roses OÜ: TED MCP guide for AI agents",
+      "url": "https://ted-mcp.eu/llms.txt"
+    },
+    {
+      "title": "Pearls and Roses OÜ: About riigihanked.eu",
+      "url": "https://riigihanked.eu/about"
+    }
+  ]
+}

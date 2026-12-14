@@ -30,4 +30,19 @@ How an agent can reach seven Estonian data sources, checked on 14 December 2026.
 
 Waldur is a joint development of the University of Tartu and OpenNode, and the [Waldur guide to its MCP server](https://docs.waldur.com/latest/admin-guide/mcp-server/) describes a read interface that runs in the user's own environment. The [Interoperability Test Bed](https://www.itb.ec.europa.eu/docs/guides/latest/agenticTestDevelopment/) of the European Commission and the [STAC API server](https://code.europa.eu/jrc-dais/mcp-servers/stac-api-mcp-server) of the Joint Research Centre are EU reference examples. These three are not shared MCP servers of the Estonian state.
 
-Nine more servers come from companies, associations and individual developers without a mandate from the data owner. See [community MCP servers](../catalog/community-mcp-servers.md).
+Companies, associations and individual developers have made servers over the same sources, without a mandate from the data owner. Some are hosted and others run on the user's own computer, so read the entry before use.
+
+<!-- generated:communityServers -->
+
+| Source | Community MCP servers |
+| --- | --- |
+| e-Business Register | [ariregister-mcp](../data/entries/community-mcp-servers/ariregister-mcp.json), [Ärikratt MCP](../data/entries/community-mcp-servers/arikratt-mcp.json), [Eesti Data MCP](../data/entries/community-mcp-servers/eesti-data-mcp.json), [@estonia-ai-kit/rik-mcp-server](../data/entries/community-mcp-servers/estonia-ai-kit-business-register-mcp.json), [RIK MCP by Margus Liinev](../data/entries/community-mcp-servers/margusliinev-rik-mcp.json), [Nimistu MCP](../data/entries/community-mcp-servers/nimistu-mcp.json) |
+| Statistics Estonia | [Eesti Data MCP](../data/entries/community-mcp-servers/eesti-data-mcp.json), [@estonia-ai-kit/open-data-mcp-server](../data/entries/community-mcp-servers/estonia-ai-kit-statistics-mcp.json), [Statistics Estonia MCP adapter by Pipeworx](../data/entries/community-mcp-servers/pipeworx-statistics-estonia-mcp.json) |
+| Land and Spatial Development Board | [Eesti Data MCP](../data/entries/community-mcp-servers/eesti-data-mcp.json) |
+| Riigi Teataja (State Gazette) | [Riigi Teataja MCP by dustinest](../data/entries/community-mcp-servers/dustinest-riigi-teataja-mcp.json), [Lahend MCP](../data/entries/community-mcp-servers/lahend-mcp.json), [minutark.ee Riigi Teataja MCP server](../data/entries/community-mcp-servers/minutark-mcp.json), [Riigi Teataja MCP by OJHela](../data/entries/community-mcp-servers/ojhela-riigi-teataja-mcp.json), [Riigi Teataja MCP adapter by Pipeworx](../data/entries/community-mcp-servers/pipeworx-riigi-teataja-mcp.json), [Riigi Teataja Offline](../data/entries/community-mcp-servers/riigi-teataja-offline.json) |
+| Riigikogu (parliament) | [Eesti Data MCP](../data/entries/community-mcp-servers/eesti-data-mcp.json), [Riigikogu MCP adapter by Pipeworx](../data/entries/community-mcp-servers/pipeworx-riigikogu-mcp.json) |
+| Public Procurement Register | [Ärikratt MCP](../data/entries/community-mcp-servers/arikratt-mcp.json), [RHR MCP by Margus Liinev](../data/entries/community-mcp-servers/margusliinev-rhr-mcp.json) |
+
+<!-- /generated:communityServers -->
+
+Other [community MCP servers](../catalog/community-mcp-servers.md) cover EU procurement notices, the document registers of authorities, public transport, accounting and language tools. [Agent skills](../catalog/agent-skills.md) give an agent instructions instead of tools.

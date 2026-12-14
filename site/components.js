@@ -2,6 +2,10 @@ import { formatDate, formatNumber } from '../lib/text.js';
 import { ALTERNATIVE, FACETS, LANGUAGE, LINK, TEXT, TITLE } from './assets/scripts/register-rows.js';
 import { html, raw } from './html.js';
 
+/** Hosts of the addresses of an entry, as people also search by the name of a site. */
+const hostsOf = ({ url, endpoints }) =>
+  new Set([url, ...endpoints.map((endpoint) => endpoint.url)].map((address) => new URL(address).hostname));
+
 /** Words that the search on the catalog page looks at, besides the visible text of a card. */
 const searchWords = (entry, taxonomy) =>
   [
@@ -10,6 +14,7 @@ const searchWords = (entry, taxonomy) =>
     taxonomy.sections[entry.section].label,
     taxonomy.scopes[entry.scope].label,
     ...entry.formats,
+    ...hostsOf(entry),
   ]
     .filter(Boolean)
     .join(' ');

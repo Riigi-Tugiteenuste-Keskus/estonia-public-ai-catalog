@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "lahend-mcp",
+  "name": "Lahend MCP",
+  "org": "Nimistu MTÜ",
+  "kind": "mcp",
+  "scope": "community",
+  "status": "operational",
+  "date": "2026-12-09",
+  "checked": "2026-12-14",
+  "url": "https://lahend.ee/mcp",
+  "description": "Searches Estonian court decisions, sections of legislation and EU law in Estonian, and shows which decisions cite a given provision.",
+  "evidence": "The public server answered an MCP initialize request with HTTP 200 on 14 December 2026 and listed 20 tools. The README of 9 December 2026 counts 572,258 court decisions in full text from Riigi Teataja, and names EUR-Lex and HUDOC as further sources. It also states gaps: companies are linked in about 19% of the decisions, and about 26% have no area of law.",
+  "access": "Free and read-only, without an account or a key. Requests go to the service of Nimistu MTÜ, not to Riigi Teataja. An empty answer does not prove that there is no decision. The official texts are in Riigi Teataja.",
+  "license": "MIT (documentation)",
+  "formats": [
+    "Streamable HTTP",
+    "SSE"
+  ],
+  "endpoints": [
+    {
+      "type": "MCP",
+      "url": "https://lahend.ee/api/lahend-mcp/mcp"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nimistu MTÜ: Lahend MCP",
+      "url": "https://lahend.ee/mcp"
+    },
+    {
+      "title": "Nimistu MTÜ: lahend-mcp README",
+      "url": "https://github.com/Nimistu/lahend-mcp"
+    }
+  ]
+}

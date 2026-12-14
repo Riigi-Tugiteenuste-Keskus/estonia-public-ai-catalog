@@ -2,6 +2,15 @@
 
 Changes to the structure of the data, the site and the registers. Changes to single entries are in the commit history.
 
+## 1.2.0 - 2026-12-14
+
+- Agent skills have a type and a topic of their own.
+- 23 new entries: 17 community MCP servers, four agent skills and two procurement services. The catalog now has 190 entries in 18 topics.
+- The search of the catalog also finds entries by the site that they are on, such as riigihanked.riik.ee.
+- The comparison of data sources names the community MCP servers that reach each source, also in catalog.json.
+- The rules for contributions say when the service of a company belongs in the catalog.
+- The link check asks MCP servers as an MCP client does, because some of them answer nothing else.
+
 ## 1.1.1 - 2026-12-14
 
 - Links to other sites keep characters such as "&" whole when the text is a long address.

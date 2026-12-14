@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "estonian-newspaper-archive-skill",
+  "name": "Estonian newspaper archive skill",
+  "org": "Taivo Pungas",
+  "kind": "skill",
+  "scope": "community",
+  "status": "documented",
+  "date": "2026-07-15",
+  "checked": "2026-12-14",
+  "url": "https://github.com/taivop/marketplace/tree/master/skills/estonian-newspaper-archive",
+  "description": "Teaches an AI agent to search DIGAR Estonian Articles, the newspaper archive of the National Library, and to read texts, clippings and whole issues.",
+  "evidence": "The skill was last changed on 15 July 2026. It describes the addresses for full-text search, article texts, page images and issues as PDF files, and warns of errors in texts that a machine has read from a scan.",
+  "access": "Free, installed as a plugin of Claude Code or as a skill of Codex. Some documents can be found but opened only in permitted networks. The skill asks for a pause of about one second between requests.",
+  "license": "MIT",
+  "formats": [
+    "Markdown",
+    "XML",
+    "JPEG",
+    "PDF"
+  ],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Taivo Pungas: Estonian newspaper archive",
+      "url": "https://github.com/taivop/marketplace/blob/master/skills/estonian-newspaper-archive/SKILL.md"
+    },
+    {
+      "title": "Taivo Pungas: agent skills README",
+      "url": "https://github.com/taivop/marketplace"
+    }
+  ]
+}

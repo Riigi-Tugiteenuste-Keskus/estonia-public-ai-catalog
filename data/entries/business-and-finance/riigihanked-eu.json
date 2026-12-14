@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "riigihanked-eu",
+  "name": "riigihanked.eu",
+  "org": "Pearls and Roses OÜ",
+  "kind": "ai",
+  "scope": "community",
+  "status": "operational",
+  "date": "2026-12-12",
+  "checked": "2026-12-14",
+  "url": "https://riigihanked.eu/",
+  "description": "Commercial service for finding Estonian procurements, reading decisions on procurement disputes and drafting documents with an AI assistant.",
+  "evidence": "The data page names the Public Procurement Register, Riigi Teataja, the Ministry of Finance and the Public Procurement Review Committee as sources. It counted 40,271 procurements on 12 December 2026, and 2949 decisions of the committee. The provider states that the service was made outside the public sector. The maintainer of this catalog is one of the people behind it.",
+  "access": "Searching procurements is free, and a free account adds three alerts. The AI assistant, decisions on disputes and drafting need a paid plan. This is not the official register, which is at riigihanked.riik.ee.",
+  "license": null,
+  "formats": [],
+  "endpoints": [
+    {
+      "type": "Web app",
+      "url": "https://riigihanked.eu/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pearls and Roses OÜ: riigihanked.eu",
+      "url": "https://riigihanked.eu/"
+    },
+    {
+      "title": "Pearls and Roses OÜ: Data and sources",
+      "url": "https://riigihanked.eu/data"
+    },
+    {
+      "title": "Pearls and Roses OÜ: About riigihanked.eu",
+      "url": "https://riigihanked.eu/about"
+    }
+  ]
+}

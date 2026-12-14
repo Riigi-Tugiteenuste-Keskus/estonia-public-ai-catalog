@@ -8,6 +8,7 @@ This page explains the words and short forms of the catalog in plain words. The 
 | --- | --- |
 | Access token | A long code that a program shows to prove what it may do. It works for a limited time. |
 | Agent | A program that plans steps and uses tools to reach a goal. |
+| Agent skill | A set of instructions that teaches an agent how to do one kind of task. |
 | AI client | A program in which people use AI, such as a chat window or a code editor. |
 | Beneficial owner | The person who really owns or controls a company. |
 | Benchmark | A fixed set of tasks that shows how well AI models do. |
@@ -26,6 +27,7 @@ This page explains the words and short forms of the catalog in plain words. The 
 | Metadata | Data about data, such as the title, the owner and the date. |
 | Orthophoto | An aerial photo that is corrected so that it fits a map. |
 | Pilot | A trial with a small group or in a few places. |
+| Plugin | An addition that gives a program new functions. |
 | Prototype | An early version that is built to try out an idea. |
 | Pull request | A change to files on GitHub that others check before it is accepted. |
 | Remote sensing | Watching the land from satellites or aircraft. |
@@ -43,6 +45,7 @@ This page explains the words and short forms of the catalog in plain words. The 
 | --- | --- | --- |
 | AI | Artificial intelligence | Programs that do tasks such as writing, or seeing what is in a picture. |
 | API | Application programming interface | Rules by which one program asks another for data or a task. |
+| GraphQL | Graph Query Language | A kind of API in which the program names the exact data that it wants. |
 | HPC | High-performance computing | Work on very powerful computers. |
 | HTTP, HTTPS | Hypertext Transfer Protocol | Rules by which web pages and data are sent. HTTPS is the protected form. |
 | IP address | Internet Protocol address | The number of a device on the internet. |
@@ -95,6 +98,7 @@ This page explains the words and short forms of the catalog in plain words. The 
 | RDF | Resource Description Framework | A way to describe things and the links between them. |
 | SDMX | Statistical Data and Metadata Exchange | A format for sharing statistics. |
 | SHP | Shapefile | A common file format for map data. |
+| SQLite, PostgreSQL | Names of database programs | Programs that keep data in tables. SQLite keeps all of it in one file. |
 | STAC | SpatioTemporal Asset Catalog | A way to list satellite images by place and time. |
 | WFS | Web Feature Service | A service that gives map data as objects, such as roads or borders. |
 | WMS, WMTS | Web Map Service, Web Map Tile Service | Services that give pictures of maps, whole or in small tiles. |
@@ -142,12 +146,14 @@ This page explains the words and short forms of the catalog in plain words. The 
 | EELIS | Estonian Nature Information System |
 | EHIS | Estonian Education Information System |
 | EMS | Estonian Subject Thesaurus, a list of terms for describing works in libraries |
+| ESTER | Shared catalog of Estonian libraries |
 | ETAK | Estonian Topographic Database, the base data of maps |
 | KAIA | File store of the environmental portal |
 | KeTa | Research infrastructure for language data |
 | MuIS | Information system of Estonian museums |
 | OTT | Tool that helps advisers of the Unemployment Insurance Fund to estimate the chance of finding work |
 | PAI | Information system of family doctors |
+| RHR | Public Procurement Register |
 | RIHA | Catalog of state information systems |
 | SALDO | Application with payment data of the public sector |
 | TARA | Shared sign-in service of the state |
@@ -162,8 +168,10 @@ This page explains the words and short forms of the catalog in plain words. The 
 | DIGIT | Department of the European Commission for digital services |
 | EDIH | European Digital Innovation Hub, a centre that advises companies on digital technology |
 | EU, EUR | European Union, and the euro |
+| HUDOC | Database of judgments of the European Court of Human Rights |
 | HVD | High-value dataset |
 | ITB | Interoperability Test Bed of the European Commission |
 | ITS-NAP | National access point for transport data |
 | JRC | Joint Research Centre of the European Commission |
 | PSTW | Public Sector Tech Watch, a list of AI projects in the public sector |
+| TED | Tenders Electronic Daily, the EU site for public procurement notices |

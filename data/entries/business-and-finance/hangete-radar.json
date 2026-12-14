@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "hangete-radar",
+  "name": "Hangete Radar",
+  "org": "Ando Kivilaid",
+  "kind": "ai",
+  "scope": "community",
+  "status": "documented",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://kivilaid.ee/projects/hangete-radar",
+  "description": "Commercial service that searches Estonian procurements, summarises their documents with AI and sends alerts on matching ones.",
+  "evidence": "The developer's page describes data taken from the Public Procurement Register, summaries in Estonian written by a language model, and analysis of buyers and competitors. The page gives no date.",
+  "access": "The developer's page links to the service. Use needs an account, and after a 14-day trial a paid plan.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Ando Kivilaid: Hangete Radar",
+      "url": "https://kivilaid.ee/projects/hangete-radar"
+    }
+  ]
+}

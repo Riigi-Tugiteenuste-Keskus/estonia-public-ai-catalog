@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "estonian-transport-mcp",
+  "name": "Estonian Transport MCP",
+  "org": "Allan Rank",
+  "kind": "mcp",
+  "scope": "community",
+  "status": "documented",
+  "date": "2026-04-18",
+  "checked": "2026-12-14",
+  "url": "https://github.com/a-rank/estonian-transport-mcp",
+  "description": "Finds public transport stops, departures and routes in Estonia, plans trips and shows where Tallinn buses, trams and trolleybuses are now.",
+  "evidence": "The README documents seven tools over the journey planner Peatus.ee and the vehicle position file of Tallinn. Version 1.4.0 was published on 18 April 2026. Both data addresses answered with HTTP 200 on 14 December 2026.",
+  "access": "Runs on the user's computer with uvx, or on the user's own server. It needs no key, because both data sources are open. The documentation names no hosted public address.",
+  "license": "MIT (code)",
+  "formats": [
+    "GraphQL",
+    "TXT"
+  ],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Allan Rank: estonian-transport-mcp README",
+      "url": "https://github.com/a-rank/estonian-transport-mcp"
+    },
+    {
+      "title": "PyPI: estonian-transport-mcp",
+      "url": "https://pypi.org/project/estonian-transport-mcp/"
+    }
+  ]
+}

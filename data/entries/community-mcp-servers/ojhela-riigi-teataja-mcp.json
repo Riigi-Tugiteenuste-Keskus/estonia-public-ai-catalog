@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "ojhela-riigi-teataja-mcp",
+  "name": "Riigi Teataja MCP by OJHela",
+  "org": "OJHela",
+  "kind": "mcp",
+  "scope": "community",
+  "status": "documented",
+  "date": "2026-09-01",
+  "checked": "2026-12-14",
+  "url": "https://github.com/OJHela/riigiteataja-mcp",
+  "description": "Reads the metadata and full text of a legal act in Riigi Teataja, the Estonian State Gazette, by its identifier or web address.",
+  "evidence": "The README documents two tools and says that the server has not been deployed. The code was last changed on 1 September 2026. The developer left out court decisions, because the site asks robots not to collect them. Riigi Teataja is not the publisher.",
+  "access": "Public source code for the user's own computer or server, with Python 3.12 and without a key. It cannot search by topic, so the user has to know the act. Texts are cut to 6000 characters, unless the request names a search word or a higher limit.",
+  "license": null,
+  "formats": [
+    "JSON",
+    "HTML"
+  ],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "OJHela: riigiteataja-mcp README",
+      "url": "https://github.com/OJHela/riigiteataja-mcp"
+    }
+  ]
+}

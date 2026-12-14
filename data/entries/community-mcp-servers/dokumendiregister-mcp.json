@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "dokumendiregister-mcp",
+  "name": "Dokumendiregister MCP",
+  "org": "Nimistu MTÜ",
+  "kind": "mcp",
+  "scope": "community",
+  "status": "operational",
+  "date": "2026-07-21",
+  "checked": "2026-12-14",
+  "url": "https://dokumendiregister.ee/mcp",
+  "description": "Searches the public document registers of Estonian authorities in one place, reads the text of files and lists the documents that name a company.",
+  "evidence": "The public server answered an MCP initialize request with HTTP 200 on 14 December 2026 and listed six tools. On that day the site counted 53 authorities and 4.1 million documents. Its list has ministries, agencies, courts, prisons and a university. It has no municipalities, although the README of 21 July 2026 names them.",
+  "access": "Free and read-only, without an account or a key. Requests go to the service of Nimistu MTÜ, not to the authorities. Documents with restricted access show only their metadata. The texts can name people, so their use must follow the GDPR.",
+  "license": "MIT (documentation), separate terms for the service",
+  "formats": [
+    "Streamable HTTP",
+    "SSE"
+  ],
+  "endpoints": [
+    {
+      "type": "MCP",
+      "url": "https://dokumendiregister.ee/api/dokreg-mcp/mcp"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nimistu MTÜ: Dokumendiregister MCP",
+      "url": "https://dokumendiregister.ee/mcp"
+    },
+    {
+      "title": "Nimistu MTÜ: Authorities in the index",
+      "url": "https://dokumendiregister.ee/asutused"
+    },
+    {
+      "title": "Nimistu MTÜ: dokumendiregister-mcp README",
+      "url": "https://github.com/Nimistu/dokumendiregister-mcp"
+    }
+  ]
+}

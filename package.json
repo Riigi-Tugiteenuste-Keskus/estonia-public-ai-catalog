@@ -1,6 +1,6 @@
 {
   "name": "estonia-public-ai-catalog",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": true,
   "description": "Structured JSON and Markdown catalog of Estonian public-sector MCP servers, AI agents, open-data APIs, and AI initiatives.",
   "license": "MIT",

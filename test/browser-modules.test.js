@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { mock, test } from 'node:test';
-import { loadTaxonomy } from '../lib/catalog.js';
+import { loadCatalog, loadTaxonomy } from '../lib/catalog.js';
 import { readJson } from '../lib/files.js';
 import { fromRoot } from '../lib/paths.js';
 import { validateEntries } from '../lib/validate.js';
 import { isOneSentence, todayInEstonia, toEntry, toFile, toId } from '../site/assets/scripts/entry.js';
 import { splitLastWord } from '../site/assets/scripts/register-rows.js';
 import { matchesTerms, normalize, toTerms } from '../site/assets/scripts/search.js';
+import { searchText } from '../site/components.js';
 
 test('search ignores case and diacritics, and needs every word', () => {
   const text = normalize('Bürokratt on id.ee, Riigi Infosüsteemi Amet');
@@ -14,6 +15,13 @@ test('search ignores case and diacritics, and needs every word', () => {
   assert.ok(matchesTerms(text, toTerms('  AMET   Bürokratt ')));
   assert.ok(!matchesTerms(text, toTerms('bürokratt tallinn')));
   assert.ok(matchesTerms(text, toTerms('')));
+});
+
+test('entries are found by the sites that they are on', async () => {
+  const { entries, taxonomy } = await loadCatalog();
+  const register = entries.find(({ id }) => id === 'public-procurement-register-open-data');
+  const text = normalize(searchText(register, taxonomy));
+  for (const site of ['andmed.eesti.ee', 'riigihanked']) assert.ok(matchesTerms(text, toTerms(site)), site);
 });
 
 test('identifiers come from names', () => {

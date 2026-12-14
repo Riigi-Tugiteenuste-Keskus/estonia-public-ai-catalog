@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "ester-library-search-skill",
+  "name": "ESTER library search skill",
+  "org": "Taivo Pungas",
+  "kind": "skill",
+  "scope": "community",
+  "status": "documented",
+  "date": "2026-07-15",
+  "checked": "2026-12-14",
+  "url": "https://github.com/taivop/marketplace/tree/master/skills/ester",
+  "description": "Teaches an AI agent to find books in ESTER, the shared catalog of Estonian libraries, and to see which branch has a copy on the shelf.",
+  "evidence": "The skill was last changed on 15 July 2026. It describes the search addresses, the codes of libraries and two scripts that read the pages, and says that ESTER has no public API.",
+  "access": "Free, installed as a plugin of Claude Code or as a skill of Codex. The scripts need Python. They read the web pages of ESTER, so a change of the site can stop them.",
+  "license": "MIT",
+  "formats": [
+    "Markdown",
+    "HTML"
+  ],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Taivo Pungas: ESTER library search",
+      "url": "https://github.com/taivop/marketplace/blob/master/skills/ester/SKILL.md"
+    },
+    {
+      "title": "Taivo Pungas: agent skills README",
+      "url": "https://github.com/taivop/marketplace"
+    }
+  ]
+}

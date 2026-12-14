@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "eesti-ai-events-mcp",
+  "name": "Eesti.ai events MCP by dustinest",
+  "org": "dustinest",
+  "kind": "mcp",
+  "scope": "community",
+  "status": "documented",
+  "date": "2026-06-05",
+  "checked": "2026-12-14",
+  "url": "https://github.com/dustinest/eesti_ee_ai_mcp",
+  "description": "Finds past and upcoming AI workshops and meetups of the Eesti.ai initiative and reads the details of an event.",
+  "evidence": "The README documents three tools over the public event search behind eesti.ai, which has data only in Estonian. The code was last changed on 5 June 2026. GitHub describes the project as unofficial.",
+  "access": "Public source code without sign-in. The user runs it with Node.js or Docker, or on their own Cloudflare account. The documentation names no shared public address.",
+  "license": "MIT (code)",
+  "formats": [
+    "JSON",
+    "Streamable HTTP"
+  ],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "dustinest: eesti_ee_ai_mcp repository",
+      "url": "https://github.com/dustinest/eesti_ee_ai_mcp"
+    },
+    {
+      "title": "dustinest: eesti.ai events MCP server README",
+      "url": "https://github.com/dustinest/eesti_ee_ai_mcp/blob/main/README_en.md"
+    }
+  ]
+}

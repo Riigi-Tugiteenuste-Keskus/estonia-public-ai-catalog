@@ -35,7 +35,7 @@
     },
     "kind": {
       "description": "What the item is. Labels are in data/taxonomy.json.",
-      "enum": ["mcp", "agent", "assistant", "ai", "model", "data", "infra", "programme", "inventory"]
+      "enum": ["mcp", "agent", "skill", "assistant", "ai", "model", "data", "infra", "programme", "inventory"]
     },
     "scope": {
       "description": "Who stands behind the item.",

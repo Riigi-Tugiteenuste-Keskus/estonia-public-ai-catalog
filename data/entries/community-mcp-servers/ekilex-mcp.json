@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "ekilex-mcp",
+  "name": "Ekilex MCP",
+  "org": "TisteAI",
+  "kind": "mcp",
+  "scope": "community",
+  "status": "documented",
+  "date": "2025-12-03",
+  "checked": "2026-12-14",
+  "url": "https://github.com/TisteAI/ekilex_mcp",
+  "description": "Connects an AI client to Ekilex, the dictionary and terminology system of the Institute of the Estonian Language, to look up words and meanings.",
+  "evidence": "The README documents seven tools for words, meanings, datasets and classifiers. The code was last changed on 3 December 2025. The npm package and the Docker image that the README names were not found on 14 December 2026, so the server has to be built from the source code.",
+  "access": "Runs on the user's computer with Node.js 22 or newer. It only reads data, and needs an API key from the user's own profile in Ekilex.",
+  "license": "MIT (code), CC BY 4.0 (data)",
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "TisteAI: Ekilex MCP README",
+      "url": "https://github.com/TisteAI/ekilex_mcp"
+    },
+    {
+      "title": "Institute of the Estonian Language: Ekilex",
+      "url": "https://ekilex.ee/"
+    }
+  ]
+}

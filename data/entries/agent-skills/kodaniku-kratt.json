@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "kodaniku-kratt",
+  "name": "Kodaniku Kratt",
+  "org": "Taivo Pungas",
+  "kind": "skill",
+  "scope": "community",
+  "status": "operational",
+  "date": "2026-08-03",
+  "checked": "2026-12-14",
+  "url": "https://kratt.taivo.ai/",
+  "description": "Instructions with which a person's own AI agent answers questions from Estonian registers and legislation and names the source of each fact.",
+  "evidence": "On 14 December 2026 the site had guides to 50 official sources, contacts of 200 public bodies and help with four kinds of letters to them. In the test of 3 August 2026, a reference agent answered 49, 47 and 49 of 51 control questions correctly in three rounds. The change log runs to 21 September 2026.",
+  "access": "Free and without an account. The user pastes one instruction into an agent that can run code and reach the network, and the author has tried Claude Code and Codex. The site allows free reuse of its guides. The author states that it is not a state service or legal advice, and that answers can have errors.",
+  "license": null,
+  "formats": [
+    "Markdown",
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "llms.txt",
+      "url": "https://kratt.taivo.ai/llms.txt"
+    },
+    {
+      "type": "File",
+      "url": "https://kratt.taivo.ai/authorities.json"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Taivo Pungas: Kodaniku Kratt, about the project",
+      "url": "https://kratt.taivo.ai/about"
+    },
+    {
+      "title": "Taivo Pungas: Kodaniku Kratt, test results",
+      "url": "https://kratt.taivo.ai/quality"
+    },
+    {
+      "title": "Taivo Pungas: Kodaniku Kratt, change log",
+      "url": "https://kratt.taivo.ai/changelog"
+    }
+  ]
+}

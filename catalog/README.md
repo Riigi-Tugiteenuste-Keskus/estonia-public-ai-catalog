@@ -2,7 +2,7 @@
 
 # All entries
 
-167 entries in 17 topics, checked by 14 December 2026. Open a topic for organisations, status and details, or [browse and filter the catalog](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/).
+190 entries in 18 topics, checked by 14 December 2026. Open a topic for organisations, status and details, or [browse and filter the catalog](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/).
 
 ## [Estonian data portal](data-portal.md)
 
@@ -23,13 +23,37 @@
 
 - [@estonia-ai-kit/open-data-mcp-server](https://github.com/stefanoamorelli/estonia-ai-kit/tree/main/mcp/open-data) - Connects an AI client to the Statistics Estonia database to browse tables and query population or economic data with filters.
 - [@estonia-ai-kit/rik-mcp-server](https://github.com/stefanoamorelli/estonia-ai-kit/tree/main/mcp/rik) - Lets an AI agent search Estonian companies by name, registry code or address and query board members and register statistics in a local database.
+- [Ansvar MCP servers for Estonia](https://github.com/Ansvar-Systems/Estonian-law-mcp) - Four MCP servers over Estonian legislation and over decisions and guidance on data protection, cybersecurity and competition.
+- [Ärikratt MCP](https://arikratt.ee/et/mcp) - Gives AI clients public data on Estonian companies, such as taxes, tax debt, annual reports, state aid, permits, open grant calls and procurements.
+- [ariregister-mcp](https://github.com/aanndryyyy/ariregister-mcp) - Looks up Estonian companies, representation rights, annual reports and e-invoice readiness through the official services of the e-Business Register.
+- [Dokumendiregister MCP](https://dokumendiregister.ee/mcp) - Searches the public document registers of Estonian authorities in one place, reads the text of files and lists the documents that name a company.
 - [e-arveldaja MCP server](https://github.com/iseppo/e-arveldaja-mcp) - Connects an AI client to the RIK e-arveldaja (e-Financials) REST API to process invoices, bank transactions and accounting entries.
+- [e-Financials MCP by Werkstatt](https://github.com/werkstatt-jasper/e-financials-mcp) - Connects an AI client to a company's accounts in RIK's e-arveldaja (e-Financials) to read and post invoices, bank transactions and journals.
+- [Eesti Data MCP](https://kivilaid.ee/projects/mcp-servers) - Joins Estonian open data on energy, weather, companies, taxes, parliament, statistics, addresses, roads, transport, schools and nature in one server.
+- [Eesti.ai events MCP by dustinest](https://github.com/dustinest/eesti_ee_ai_mcp) - Finds past and upcoming AI workshops and meetups of the Eesti.ai initiative and reads the details of an event.
+- [Ekilex MCP](https://github.com/TisteAI/ekilex_mcp) - Connects an AI client to Ekilex, the dictionary and terminology system of the Institute of the Estonian Language, to look up words and meanings.
+- [Estonian Transport MCP](https://github.com/a-rank/estonian-transport-mcp) - Finds public transport stops, departures and routes in Estonia, plans trips and shows where Tallinn buses, trams and trolleybuses are now.
 - [estonian-mcp](https://github.com/silly-geese/estonian-mcp) - Gives AI agents that write or edit Estonian text spell checking, morphological analysis, inflected forms, synonyms and style checks.
+- [Lahend MCP](https://lahend.ee/mcp) - Searches Estonian court decisions, sections of legislation and EU law in Estonian, and shows which decisions cite a given provision.
 - [minutark.ee Riigi Teataja MCP server](https://minutark.ee/en/) - Brings provisions and keyword search results from Riigi Teataja, the Estonian State Gazette, to MCP-capable AI clients.
 - [Nimistu MCP](https://nimistu.ee/mcp) - Read-only queries about Estonian companies, links between people and companies, business activities and trademarks.
+- [RHR MCP by Margus Liinev](https://github.com/margusliinev/rhr-mcp) - Lets an AI client query procurements, awards, buyers and winning suppliers of the Estonian Public Procurement Register in a local database.
+- [Riigi Teataja MCP adapter by Pipeworx](https://github.com/pipeworx-io/mcp-estonia-law) - Finds Estonian legal acts by title or abbreviation and returns their consolidated text, whole or one section at a time.
 - [Riigi Teataja MCP by dustinest](https://github.com/dustinest/riigiteataja_ee_ai_mcp) - Read-only MCP server for full-text search of Estonian legislation and retrieval of a single legal act.
+- [Riigi Teataja MCP by OJHela](https://github.com/OJHela/riigiteataja-mcp) - Reads the metadata and full text of a legal act in Riigi Teataja, the Estonian State Gazette, by its identifier or web address.
+- [Riigi Teataja Offline](https://github.com/HeaNimi/riigiteataja-offline) - Searches a local copy of the Riigi Teataja XML archive and gives acts and single sections to an AI client without a network connection.
 - [Riigikogu MCP adapter by Pipeworx](https://github.com/pipeworx-io/mcp-riigikogu-ee) - Finds members of the Riigikogu (Estonian parliament), parliamentary groups and roll-call voting results.
+- [RIK MCP by Margus Liinev](https://github.com/margusliinev/rik-mcp) - Lets an AI client query companies, people in company roles, owners and annual reports from e-Business Register open data in a local database.
+- [South Estonian MCP](https://github.com/south-estonian-nlp/south-estonian-mcp) - Gives AI clients dictionaries, text collections, parallel texts and proofing tools for Võro, Seto, Mulgi and other South Estonian varieties.
 - [Statistics Estonia MCP adapter by Pipeworx](https://github.com/pipeworx-io/mcp-stat-ee) - Finds Statistics Estonia tables by keyword and relays PxWeb queries.
+- [TED MCP](https://ted-mcp.eu/) - Searches EU public procurement notices of all member states, including Estonia, by keyword, sector code, country, value and deadline.
+
+## [Agent skills](agent-skills.md)
+
+- [ESTER library search skill](https://github.com/taivop/marketplace/tree/master/skills/ester) - Teaches an AI agent to find books in ESTER, the shared catalog of Estonian libraries, and to see which branch has a copy on the shelf.
+- [estonia-skills](https://github.com/dmihhailov/estonia-skills) - Eight guides with which an AI agent explains Estonian services, such as tax returns, identity documents, residence, benefits and driving licences.
+- [Estonian newspaper archive skill](https://github.com/taivop/marketplace/tree/master/skills/estonian-newspaper-archive) - Teaches an AI agent to search DIGAR Estonian Articles, the newspaper archive of the National Library, and to read texts, clippings and whole issues.
+- [Kodaniku Kratt](https://kratt.taivo.ai/) - Instructions with which a person's own AI agent answers questions from Estonian registers and legislation and names the source of each fact.
 
 ## [Bürokratt and agents](assistants.md)
 
@@ -169,11 +193,13 @@
 - [e-Business Register open data files](https://avaandmed.ariregister.rik.ee/en/downloading-open-data) - Daily files with general data, registry cards, related persons, shareholders and commercial pledges of Estonian legal entities.
 - [Eesti Pank statistics API](https://statistika.eestipank.ee/en/api) - API for financial sector, external sector and financial account statistics published by the Estonian central bank.
 - [Election open data](https://www.valimised.ee/et/valimiste-arhiiv/valimiste-avaandmed) - Results, candidates, turnout and election metadata as XML, CSV and JSON files.
+- [Hangete Radar](https://kivilaid.ee/projects/hangete-radar) - Commercial service that searches Estonian procurements, summarises their documents with AI and sends alerts on matching ones.
 - [List of tax debtors](https://www.emta.ee/eraklient/amet-uudised-ja-kontakt/uudised-pressiinfo-statistika/statistika-ja-avaandmed) - Daily file of legal entities with tax debt, including disputed and scheduled amounts and due dates.
 - [Public Procurement Register open data](https://andmed.eesti.ee/datasets/riigihangete-register) - Data on procurements, contracts, disputes and procurement plans, with monthly XML exports of contract notices and contract award notices.
 - [Public sector payment data](https://saldo.rtk.ee/saldo-app/avaandmed) - Yearly ZIP files of payment data from the SALDO application for analysing public sector spending.
 - [Riigi Teataja legislation search](https://www.riigiteataja.ee/) - Searches legal acts by title and date and returns JSON with version identifiers and a relative XML address.
 - [Riigi Teataja XML open data](https://www.riigiteataja.ee/avaandmed/ERT/) - Yearly ZIP archives of Estonian legislation in XML from the State Gazette, including separate English files and checksums.
+- [riigihanked.eu](https://riigihanked.eu/) - Commercial service for finding Estonian procurements, reading decisions on procurement disputes and drafting documents with an AI assistant.
 - [Riigikogu open data API](https://www.riigikogu.ee/avaandmed/) - JSON API for public information on the work of the parliament, including votes at sittings and how each member voted.
 - [Riigiraha public finance explorer](https://riigiraha.fin.ee/) - Public analysis application for viewing, comparing and downloading accounting data of general government entities.
 - [Statistics Estonia database API](https://andmed.stat.ee/abi/api-juhend.pdf) - PxWeb API for official statistics and foreign trade tables, with variables, values and time periods.

@@ -1,5 +1,5 @@
 name: Add an entry
-description: Suggest an MCP server, agent, API, model, project or programme.
+description: Suggest an MCP server, agent, agent skill, API, model, project or programme.
 title: 'Add: '
 labels: [new entry]
 body:

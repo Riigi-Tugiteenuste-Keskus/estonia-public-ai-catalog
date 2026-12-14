@@ -14,7 +14,7 @@ The catalog is data first. JSON files are edited by people, and everything else 
 | `npm run lint` | Checks the style and common mistakes in JavaScript, CSS and JSON |
 | `npm run format` | Formats the code and fixes what can be fixed automatically |
 | `npm run check` | Runs the linter, validation, the check of generated lists and the tests |
-| `npm run check:links` | Requests every external link |
+| `npm run check:links` | Requests every external link, and asks MCP servers as an MCP client does |
 | `npm run sync:portal` | Refreshes the data portal registers from the public APIs |
 
 ## Structure

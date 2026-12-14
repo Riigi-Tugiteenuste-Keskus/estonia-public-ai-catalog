@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "ansvar-estonian-mcp-servers",
+  "name": "Ansvar MCP servers for Estonia",
+  "org": "Ansvar Systems AB",
+  "kind": "mcp",
+  "scope": "community",
+  "status": "discontinued",
+  "date": "2026-07-22",
+  "checked": "2026-12-14",
+  "url": "https://github.com/Ansvar-Systems/Estonian-law-mcp",
+  "description": "Four MCP servers over Estonian legislation and over decisions and guidance on data protection, cybersecurity and competition.",
+  "evidence": "GitHub shows all four repositories as archived, three since 5 July 2026 and the one on legislation since 22 July 2026. Its README says that the collection is now served through the company's gateway. On 14 December 2026 the company's site listed Estonian legislation in the gateway, but no Estonian case law.",
+  "access": "The source code can still be read and run, but the repositories leave out the databases. The gateway needs an account, and has a free plan and paid plans.",
+  "license": "Apache 2.0 (code)",
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Ansvar Systems: Estonian Law MCP",
+      "url": "https://github.com/Ansvar-Systems/Estonian-law-mcp"
+    },
+    {
+      "title": "Ansvar Systems: Estonian Data Protection MCP",
+      "url": "https://github.com/Ansvar-Systems/estonian-data-protection-mcp"
+    },
+    {
+      "title": "Ansvar Systems: Estonian Cybersecurity MCP",
+      "url": "https://github.com/Ansvar-Systems/estonian-cybersecurity-mcp"
+    },
+    {
+      "title": "Ansvar Systems: Estonian Competition MCP",
+      "url": "https://github.com/Ansvar-Systems/estonian-competition-mcp"
+    },
+    {
+      "title": "Ansvar Systems: Coverage of Estonia",
+      "url": "https://ansvar.eu/coverage/estonia"
+    }
+  ]
+}

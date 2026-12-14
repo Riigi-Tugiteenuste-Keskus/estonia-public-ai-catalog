@@ -42,13 +42,30 @@ Servers with the scope Community are unofficial. Their authors have no mandate f
 | [STAC API MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/jrc-stac-api-mcp/) | European Commission, Joint Research Centre (JRC) | European Union | [See documentation](https://code.europa.eu/jrc-dais/mcp-servers/stac-api-mcp-server) | Documented |
 | [@estonia-ai-kit/open-data-mcp-server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/estonia-ai-kit-statistics-mcp/) | Stefano Amorelli, Estonia AI Kit | Community | [See documentation](https://github.com/stefanoamorelli/estonia-ai-kit/tree/main/mcp/open-data) | In development |
 | [@estonia-ai-kit/rik-mcp-server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/estonia-ai-kit-business-register-mcp/) | Stefano Amorelli, Estonia AI Kit | Community | [See documentation](https://github.com/stefanoamorelli/estonia-ai-kit/tree/main/mcp/rik) | In development |
+| [Ansvar MCP servers for Estonia](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/ansvar-estonian-mcp-servers/) | Ansvar Systems AB | Community | [See documentation](https://github.com/Ansvar-Systems/Estonian-law-mcp) | Discontinued |
+| [Ärikratt MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/arikratt-mcp/) | R-53 OÜ | Community | `https://arikratt.ee/mcp` | In use |
+| [ariregister-mcp](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/ariregister-mcp/) | Andry Pedak | Community | [See documentation](https://github.com/aanndryyyy/ariregister-mcp) | Documented |
+| [Dokumendiregister MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/dokumendiregister-mcp/) | Nimistu MTÜ | Community | `https://dokumendiregister.ee/api/dokreg-mcp/mcp` | In use |
 | [e-arveldaja MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/e-arveldaja-mcp/) | Indrek Seppo | Community | [See documentation](https://github.com/iseppo/e-arveldaja-mcp) | In development |
+| [e-Financials MCP by Werkstatt](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/e-financials-mcp/) | Werkstatt OÜ | Community | [See documentation](https://github.com/werkstatt-jasper/e-financials-mcp) | Documented |
+| [Eesti Data MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/eesti-data-mcp/) | Ando Kivilaid | Community | `https://eesti-data.myservice.ee/mcp` | In use |
+| [Eesti.ai events MCP by dustinest](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/eesti-ai-events-mcp/) | dustinest | Community | [See documentation](https://github.com/dustinest/eesti_ee_ai_mcp) | Documented |
+| [Ekilex MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/ekilex-mcp/) | TisteAI | Community | [See documentation](https://github.com/TisteAI/ekilex_mcp) | Documented |
+| [Estonian Transport MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/estonian-transport-mcp/) | Allan Rank | Community | [See documentation](https://github.com/a-rank/estonian-transport-mcp) | Documented |
 | [estonian-mcp](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/estonian-mcp/) | Silly Geese Solutions | Community | `https://estonian-mcp.fly.dev/mcp` | In use |
+| [Lahend MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/lahend-mcp/) | Nimistu MTÜ | Community | `https://lahend.ee/api/lahend-mcp/mcp` | In use |
 | [minutark.ee Riigi Teataja MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/minutark-mcp/) | Teststuff OÜ | Community | `https://mcp.minutark.ee/` | In use |
 | [Nimistu MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/nimistu-mcp/) | Nimistu MTÜ | Community | `https://nimistu.ee/api/mcp` | Pilot |
+| [RHR MCP by Margus Liinev](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/margusliinev-rhr-mcp/) | Margus Liinev | Community | [See documentation](https://github.com/margusliinev/rhr-mcp) | Documented |
+| [Riigi Teataja MCP adapter by Pipeworx](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/pipeworx-riigi-teataja-mcp/) | Pipeworx | Community | `https://gateway.pipeworx.io/estonia-law/mcp` | Documented |
 | [Riigi Teataja MCP by dustinest](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/dustinest-riigi-teataja-mcp/) | dustinest | Community | [See documentation](https://github.com/dustinest/riigiteataja_ee_ai_mcp) | Documented |
+| [Riigi Teataja MCP by OJHela](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/ojhela-riigi-teataja-mcp/) | OJHela | Community | [See documentation](https://github.com/OJHela/riigiteataja-mcp) | Documented |
+| [Riigi Teataja Offline](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/riigi-teataja-offline/) | HeaNimi | Community | [See documentation](https://github.com/HeaNimi/riigiteataja-offline) | Documented |
 | [Riigikogu MCP adapter by Pipeworx](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/pipeworx-riigikogu-mcp/) | Pipeworx | Community | `https://gateway.pipeworx.io/riigikogu-ee/mcp` | Documented |
+| [RIK MCP by Margus Liinev](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/margusliinev-rik-mcp/) | Margus Liinev | Community | [See documentation](https://github.com/margusliinev/rik-mcp) | Documented |
+| [South Estonian MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/south-estonian-mcp/) | Leo-Martin Pala | Community | [See documentation](https://github.com/south-estonian-nlp/south-estonian-mcp) | In development |
 | [Statistics Estonia MCP adapter by Pipeworx](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/pipeworx-statistics-estonia-mcp/) | Pipeworx | Community | `https://gateway.pipeworx.io/stat-ee/mcp` | Documented |
+| [TED MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/ted-mcp/) | Pearls and Roses OÜ | Community | `https://ted-mcp.eu/mcp` | In use |
 
 <!-- /generated:mcpServers -->
 
@@ -59,13 +76,14 @@ Servers with the scope Community are unofficial. Their authors have no mandate f
 | Type | Entries | What it covers |
 | --- | ---: | --- |
 | [Data sources](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=data) | 55 | A data source is a place to get data, as a file or straight into another program. |
-| [AI applications](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=ai) | 38 | An AI application is a program or a project that uses AI for a set task. |
+| [AI applications](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=ai) | 40 | An AI application is a program or a project that uses AI for a set task. |
+| [MCP servers](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=mcp) | 30 | An MCP server lets an AI tool read data or do tasks in another system. |
 | [Infrastructure](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=infra) | 22 | Infrastructure is a shared system that other services are built on. |
 | [Programmes](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=programme) | 16 | A programme is a plan, a grant or training that helps others to use data and AI. |
-| [MCP servers](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=mcp) | 13 | An MCP server lets an AI tool read data or do tasks in another system. |
 | [Assistants](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=assistant) | 9 | An assistant is a program that people talk or write to. |
 | [Models](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=model) | 6 | A model is the part of an AI system that has learned from data. This type also covers studies of models. |
 | [Registers](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=inventory) | 6 | A register is a list of other items, such as datasets or AI projects. |
+| [Agent skills](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=skill) | 4 | An agent skill is a set of instructions that teaches an AI agent how to do one kind of task. |
 | [Agents](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=agent) | 2 | An agent is a program that plans steps and uses tools to reach a goal. |
 
 <!-- /generated:typeCounts -->
@@ -80,7 +98,8 @@ Components, services and programmes are separate entries, so these numbers are n
 | --- | ---: | --- |
 | [Estonian data portal](catalog/data-portal.md) | 6 | The portal at andmed.eesti.ee, its MCP server and APIs. |
 | [Waldur and EU MCP servers](catalog/public-mcp-servers.md) | 3 | MCP servers published by a university partnership and by EU institutions. |
-| [Community MCP servers](catalog/community-mcp-servers.md) | 9 | Unofficial MCP servers over Estonian public data and language tools. |
+| [Community MCP servers](catalog/community-mcp-servers.md) | 26 | Unofficial MCP servers over Estonian and EU public data and language tools. |
+| [Agent skills](catalog/agent-skills.md) | 4 | Instructions with which AI agents use Estonian public data and services. |
 | [Bürokratt and agents](catalog/assistants.md) | 8 | Bürokratt, its components and work on agent authority. |
 | [Eesti.ai projects](catalog/eesti-ai.md) | 15 | The 15 projects in the 2026 summary of the Government Office. |
 | [Innovation fund projects](catalog/innovation-fund.md) | 5 | Data and AI projects funded in the autumn 2025 round. |
@@ -91,7 +110,7 @@ Components, services and programmes are separate entries, so these numbers are n
 | [Law and public administration](catalog/law-and-administration.md) | 9 | AI in courts, parliament, tax, customs and statistics. |
 | [Environment, agriculture and energy](catalog/environment-and-transport.md) | 7 | Remote sensing, mapping, weather and power grid projects. |
 | [Cities and municipalities](catalog/local-government.md) | 21 | Pilots, digital twins and open data of Tallinn, Tartu and Pärnu. |
-| [Business, law and public finance data](catalog/business-and-finance.md) | 15 | Company, tax, statistics, legislation, election and procurement data. |
+| [Business, law and public finance data](catalog/business-and-finance.md) | 17 | Company, tax, statistics, legislation, election and procurement data. |
 | [Spatial, weather and mobility data](catalog/geospatial-and-weather.md) | 13 | Maps, addresses, elevation, environment, transport and energy data. |
 | [Health, education and culture data, data exchange](catalog/public-service-data.md) | 17 | Sector statistics, heritage metadata and the state data exchange layer. |
 | [AI use case registers](catalog/use-case-registers.md) | 3 | Public registers that list AI use cases. |
@@ -168,7 +187,8 @@ The catalog stands on the work of others. Every entry links to the people and in
 - the [Government Office](https://riigikantselei.ee/valitsuse-too-planeerimine-ja-korraldamine/eestiai-algatus) and the Ministry of Justice and Digital Affairs for publishing the [Eesti.ai](https://eesti.ai/en) and [Kratid.ee](https://www.kratid.ee/) material,
 - the [Joint Research Centre](https://interoperable-europe.ec.europa.eu/collection/public-sector-tech-watch) of the European Commission for Public Sector Tech Watch and AI Watch,
 - [TartuNLP](https://github.com/TartuNLP), [TalTechNLP](https://huggingface.co/TalTechNLP) and the [Institute of the Estonian Language](https://eki.ee/) for open Estonian language technology,
-- the authors of the [community MCP servers](catalog/community-mcp-servers.md).
+- the authors of the [community MCP servers](catalog/community-mcp-servers.md) and [agent skills](catalog/agent-skills.md),
+- Priit Kallas for the [directory of Estonian MCP servers and skills](https://amperly.com/eesti-mcp-skills/), which led to many entries on community servers and skills.
 
 The map uses [Natural Earth](https://www.naturalearthdata.com/) borders, and the site uses the [Inter](https://rsms.me/inter/) typeface.
 
