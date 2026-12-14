@@ -8,10 +8,14 @@ const attributesOf = (attributes) =>
     value === true ? raw(` ${name}`) : html` ${raw(name)}="${value}"`,
   );
 
+/** Label text that names required fields, which a star alone would not explain. */
+const labelOf = (label, required) =>
+  html`${label}${required && html` <span class="field__required">required</span>`}`;
+
 /** Text field. "lines" turns it into a text area. Other properties become attributes of the control. */
 const field = ({ name, label, hint, lines, ...attributes }) => {
   const shared = html`class="input" id="${name}" name="${name}"${attributesOf(attributes)}${hint && html` aria-describedby="${name}-hint"`}`;
-  return html`<div class="field"><label class="field__label" for="${name}">${label}</label>
+  return html`<div class="field"><label class="field__label" for="${name}">${labelOf(label, attributes.required)}</label>
 ${lines ? html`<textarea ${shared} rows="${lines}"></textarea>` : html`<input ${shared}>`}
 ${hint && html`<p class="field__hint" id="${name}-hint">${hint}</p>`}</div>
 `;
@@ -22,7 +26,7 @@ const choice = (
   name,
   label,
   group,
-) => html`<div class="field"><label class="field__label" for="${name}">${label}</label>
+) => html`<div class="field"><label class="field__label" for="${name}">${labelOf(label, true)}</label>
 <select id="${name}" name="${name}" aria-describedby="${name}-hint" required><option value="">Choose</option>${Object.entries(
   group,
 ).map(
@@ -42,7 +46,11 @@ const limitsOf = ({ minLength, maxLength, pattern, format }) => ({
 
 /** Two controls that belong together, such as the title and the address of a source. */
 const pair = (fields) => html`<div class="field-row" data-row>${fields.map(
-  ({ name, label, ...attributes }) => html`<label class="field"><span class="field__label">${label}</span>
+  ({
+    name,
+    label,
+    ...attributes
+  }) => html`<label class="field"><span class="field__label">${labelOf(label, attributes.required)}</span>
 <input class="input" data-field="${name}"${attributesOf(attributes)}></label>`,
 )}</div>
 `;
@@ -59,11 +67,10 @@ export function renderContribute({ taxonomy, schema }) {
     path: 'contribute/',
     title: 'Add an entry',
     description: 'Form that prepares a catalog entry and opens it on GitHub as a pull request or an issue.',
-    links: [['guides/data-model/', 'Data model']],
     scripts: ['entry-form.js'],
     content: html`<section class="tile tile--parchment tile--compact">
 <h1>Add an entry</h1>
-<p class="lead lead--small">The form stays in your browser until you open GitHub, where you sign in and submit. To correct an existing entry, use the edit link on its page or <a href="${issueUrl('update-entry')}">open an issue</a>.</p>
+<p class="lead lead--small">The form stays in your browser until you open GitHub, where you sign in and submit. To correct an existing entry, use the edit link on its page or <a href="${issueUrl('update-entry')}">open an issue</a>. The <a href="../guides/data-model/">data model</a> explains all fields.</p>
 <div class="entry-form">
 <form id="entry-form" data-repository="${REPOSITORY_URL}" data-branch="${BRANCH}">
 <fieldset>
@@ -116,7 +123,10 @@ ${pair([
 </div>
 <datalist id="address-types">${ADDRESS_TYPES.map((type) => html`<option value="${type}"></option>`)}</datalist>
 </fieldset>
+<div>
 <p class="actions actions--start"><button class="button" type="button" data-action="pull-request">Open a pull request</button> <button class="button button--ghost" type="button" data-action="issue">Send as an issue</button></p>
+<p class="field__hint">GitHub opens in a new tab with the answers filled in. Nothing is sent before you confirm it there.</p>
+</div>
 </form>
 <section class="entry-form__preview" aria-labelledby="preview-title">
 <h2 id="preview-title">Entry file</h2>

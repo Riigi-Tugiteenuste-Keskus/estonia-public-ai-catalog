@@ -1,8 +1,8 @@
 # Data portal MCP server
 
-The Information System Authority (RIA) has supported the Model Context Protocol (MCP) in the Estonian data portal [since 15 October 2026](https://abi.ria.ee/teabevarav/model-context-protocol-mcp-tugi) and [presented it publicly on 2 December](https://www.ria.ee/blogi/andmete-teabevarav-avas-ukse-tehisintellektile-mcp-lihtsustab-andmete-leidmist). An AI client uses MCP to call a fixed set of tools. Each information holder still decides who can see a dataset and on what terms.
+The Information System Authority (RIA) has supported the Model Context Protocol (MCP) in the Estonian data portal since 15 October 2026, according to its [help page on MCP](https://abi.ria.ee/teabevarav/model-context-protocol-mcp-tugi). It presented MCP publicly in a [blog post of 2 December](https://www.ria.ee/blogi/andmete-teabevarav-avas-ukse-tehisintellektile-mcp-lihtsustab-andmete-leidmist). An AI client uses MCP to call a fixed set of tools. Each information holder still decides who can see a dataset and on what terms.
 
-The production server at `https://andmed.eesti.ee/api/mcp` was checked on 14 December 2026 without signing in. It answered `initialize` with HTTP 200 as `text/event-stream` and reported the name `andmete-portaal`, version `1.0.0` and protocol version `2025-03-26`. It listed 15 tools, the same ones as the [access guide in the main branch](https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/main/guides/mcp-access.md). The [development branch](https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/develop/guides/mcp-access.md) also documents `find_information_holders_semantic` and `find_usage_stories_semantic`, which the production server did not list.
+The production server at `https://andmed.eesti.ee/api/mcp` was checked on 14 December 2026 without signing in. It answered `initialize` with HTTP 200 as `text/event-stream` and reported the name `andmete-portaal`, version `1.0.0` and protocol version `2025-03-26`. It listed 15 tools, the same ones as the [access guide in the main branch](https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/main/guides/mcp-access.md). The [access guide in the development branch](https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/develop/guides/mcp-access.md) also documents `find_information_holders_semantic` and `find_usage_stories_semantic`, which the production server did not list.
 
 ## Connect
 
@@ -64,8 +64,8 @@ A search for railway data gave different results through semantic search and thr
 | Step | Checked result | What it means for a client |
 | --- | --- | --- |
 | `find_datasets_semantic` | Intent `transport`, language `en`, limit 1. The search added the filter `itsnap:true`, warned with `LOW_CONFIDENCE_FILTER_MAPPING` and returned no results. | When the answer is empty, look at the filters. |
-| REST [`search=transport`](https://andmed.eesti.ee/api/v3/datasets/search?search=transport&page=1&limit=1) | One record from a list of 51 matches. `metadata.limit` was 20 although one was requested. | Compare the total with the number of rows received. |
-| `get_dataset_overview` | The [same dataset](https://andmed.eesti.ee/api/v3/datasets/47e7352b-2b1f-4e8c-9ada-c036983727f8), requested by UUID with `detailLevel: full`, returned complete metadata. | Use the identifier in later requests, not the title. |
+| [REST search for transport](https://andmed.eesti.ee/api/v3/datasets/search?search=transport&page=1&limit=1) | One record from a list of 51 matches. `metadata.limit` was 20 although one was requested. | Compare the total with the number of rows received. |
+| `get_dataset_overview` | The same dataset, requested by UUID with `detailLevel: full`, returned complete metadata. It is also in the [REST record of the railway dataset](https://andmed.eesti.ee/api/v3/datasets/47e7352b-2b1f-4e8c-9ada-c036983727f8). | Use the identifier in later requests, not the title. |
 | `get_dataset_assets` | The public JSON distribution had its own `distributionId`. | One dataset can have several files or links. |
 | `get_dataset_data_preview` | `isError: false`, but `status: partial`, `mode: link_fallback` and `PARSED_DATA_NOT_AVAILABLE`. | A missing preview does not mean an empty file. |
 | `get_distribution_download_link` | File `Railways.json` with a link valid for 3600 seconds. | Store the record and distribution identifiers. Request the temporary link again when needed. |
@@ -98,12 +98,12 @@ A sample request in an open MCP session. This is a JSON-RPC message, not a REST 
 | OAuth in a browser | PKCE with the registered clients `atv-codex`, `atv-claude` and `atv-mcp-remote` | Access token for 5 minutes, rotating refresh token for 30 days, consent until the key expires and for at most a year |
 | OAuth between servers | `client_credentials`, with a client tied to the organisation and the key | Access token for 5 minutes, no refresh token |
 
-The rights of an institution come from the membership of the key owner. Logging out of the portal does not cancel rights given with a key, and deleting a key does not stop an asynchronous job that was already accepted. These requirements come from the [access guide](https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/main/guides/mcp-access.md) and the tool schemas. No requests or changes were made with an institution's account.
+The rights of an institution come from the membership of the key owner. Logging out of the portal does not cancel rights given with a key, and deleting a key does not stop an asynchronous job that was already accepted. These requirements come from the [access guide in the main branch](https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/main/guides/mcp-access.md) and the tool schemas. No requests or changes were made with an institution's account.
 
 ## REST API
 
-The [Swagger page](https://andmed.eesti.ee/api/dataset-docs/) and the [OpenAPI file](https://andmed.eesti.ee/api/dataset-docs/json) describe 54 address patterns and 57 HTTP operations. A REST `accessToken` does not work in place of an MCP `access_token`. For files, the [REST guide](https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/main/guides/rest-api-examples.md) describes v2 paths, while the published schema also has v3 operations.
+The [Swagger page of the portal API](https://andmed.eesti.ee/api/dataset-docs/) and its [OpenAPI file](https://andmed.eesti.ee/api/dataset-docs/json) describe 54 address patterns and 57 HTTP operations. A REST `accessToken` does not work in place of an MCP `access_token`. For files, the [REST guide of the portal](https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/main/guides/rest-api-examples.md) describes v2 paths, while the published schema also has v3 operations.
 
 ## Source code
 
-The [public source code](https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server) describes a NestJS and TypeScript application with PostgreSQL, pgvector and S3-compatible file storage. The MIT licence covers the server code. Each publisher sets the terms of its own data.
+The [source code of the portal server](https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server) describes a NestJS and TypeScript application with PostgreSQL, pgvector and S3-compatible file storage. The MIT licence covers the server code. Each publisher sets the terms of its own data.

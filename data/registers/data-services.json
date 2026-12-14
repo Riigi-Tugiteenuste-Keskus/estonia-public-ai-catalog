@@ -339,7 +339,7 @@
       "https://teater.ee/teatristatistika/sisukord/"
     ],
     "documentation": [
-      "Eesti teatristatistika andmebaasi kaudu esitavad aasta tegevusülevaateid nii riigilt toetust saavad etendusasutused kui ka kõik teised teatrivallas tegustevad asutused ja organisatsioonid. ",
+      "Eesti teatristatistika andmebaasi kaudu esitavad aasta tegevusülevaateid nii riigilt toetust saavad etendusasutused kui ka kõik teised teatrivallas tegustevad asutused ja organisatsioonid.",
       "https://teater.ee/teatristatistika/"
     ],
     "datasets": [
@@ -712,7 +712,7 @@
       "https://tarktee.mnt.ee/api/v1/datex/restrictions"
     ],
     "documentation": [
-      "Sisendparameetrid: puuduvad\n\nPeamised väljundandmed: viide kirjele ja sisu täpsustav kood (UUID ja SituationRecord type kood), avalik kommentaar (eesti keeles), tee nimi ja number, liikluspiirangu algus ja lõpp-punkt tee algusest (meetrites), joonobjekti (GML line string koordinaadid) või punktobjekti (pikkus- ja laiuskraad) geomeetria, sõidukite tüüp, kellele piirang kehtib, gabariidipiirangu väärtus, ümbersõit, liikluspiirangu põhjus (RoadMaintenanceTypeEnum, PublicEventTypeEnum, SpeedManagementTypeEnum), liikluspiirangu mõju (RoadOrCarriagewayOrLaneManagementTypeEnum, SpeedManagementTypeEnum, GeneralNetworkManagementTypeEnum, ReroutingManagementTypeEnum), kehtivuse aeg.\n\nSituationRecord type – kood: roadOrCarriagewayOrLaneManagement – RCLM, speedManagement – SM, publicEvent – PE, maintenanceWorks – MW, generalNetworkManagement – GNM, reroutingManagement – RM, generalObstruction – GO, environmentalObstruction – EO, animalPresenceObstruction – APO, weatherRelatedRoadConditions – WRRC.\n\nMärkused:\n\nOsa väljundvälju on tingimuslikud ja tagastatakse ainult juhul, kui vastav info on allikaandmetes olemas.",
+      "Sisendparameetrid: puuduvad Peamised väljundandmed: viide kirjele ja sisu täpsustav kood (UUID ja SituationRecord type kood), avalik kommentaar (eesti keeles), tee nimi ja number, liikluspiirangu algus ja lõpp-punkt tee algusest (meetrites), joonobjekti (GML line string koordinaadid) või punktobjekti (pikkus- ja laiuskraad) geomeetria, sõidukite tüüp, kellele piirang kehtib, gabariidipiirangu väärtus, ümbersõit, liikluspiirangu põhjus (RoadMaintenanceTypeEnum, PublicEventTypeEnum, SpeedManagementTypeEnum), liikluspiirangu mõju (RoadOrCarriagewayOrLaneManagementTypeEnum, SpeedManagementTypeEnum, GeneralNetworkManagementTypeEnum, ReroutingManagementTypeEnum), kehtivuse aeg. SituationRecord type – kood: roadOrCarriagewayOrLaneManagement – RCLM, speedManagement – SM, publicEvent – PE, maintenanceWorks – MW, generalNetworkManagement – GNM, reroutingManagement – RM, generalObstruction – GO, environmentalObstruction – EO, animalPresenceObstruction – APO, weatherRelatedRoadConditions – WRRC. Märkused: Osa väljundvälju on tingimuslikud ja tagastatakse ainult juhul, kui vastav info on allikaandmetes olemas.",
       "https://tarktee.mnt.ee/#/en/terms",
       "https://tarktee.mnt.ee/#/et/terms"
     ],
@@ -969,7 +969,7 @@
       "https://tarktee.ee/api/v1/datex/trafficData"
     ],
     "documentation": [
-      "DATEX II v2.3  Sisendparameetrid: puuduvad\n\nPeamised väljundandmed: liiklusloenduri viide (UUID), sõidukite voog (sõidukeid tunnis), keskmine kiirus (km/h), mõõtmise ajatempel\n\nMärkused:\n\nMõõdetakse 15-minutiliste intervallidega.\n\nMõõteandmete interpreteerimiseks on vajalik andmestik “Teeilmajaamade ja liiklusloendurite asukohad”.",
+      "DATEX II v2.3 Sisendparameetrid: puuduvad Peamised väljundandmed: liiklusloenduri viide (UUID), sõidukite voog (sõidukeid tunnis), keskmine kiirus (km/h), mõõtmise ajatempel Märkused: Mõõdetakse 15-minutiliste intervallidega. Mõõteandmete interpreteerimiseks on vajalik andmestik “Teeilmajaamade ja liiklusloendurite asukohad”.",
       "https://tarktee.mnt.ee/#/en/terms",
       "https://tarktee.mnt.ee/#/et/terms"
     ],
@@ -994,7 +994,7 @@
       "https://tarktee.mnt.ee/api/v1/datex/vmsSites"
     ],
     "documentation": [
-      "DATEX II v2.3 Sisendparameetrid: puuduvad. Peamised väljundandmed: seadme nimetus ja asukoha koordinaadid. ",
+      "DATEX II v2.3 Sisendparameetrid: puuduvad. Peamised väljundandmed: seadme nimetus ja asukoha koordinaadid.",
       "https://tarktee.mnt.ee/#/en/terms",
       "https://tarktee.mnt.ee/#/et/terms"
     ],
@@ -1019,7 +1019,7 @@
       "https://tarktee.ee/api/v1/datex/truckParkingSites"
     ],
     "documentation": [
-      "DATEX II v2.3 Sisendparameetrid: puuduvad\n\nPeamised väljundandmed: veokiparkla nimi, kontakt, tee number ja nimi, koordinaadid (pikkus- ja laiuskraad), veokiparkla varustatus (EquipmentTypeEnum), veokiparkla teenused (ServiceFacilityTypeEnum), Veokiparkla turvalisus (ParkingSecurityEnum)\n\nMärkused: \n\nOsa väljundvälju on tingimuslikud ja tagastatakse ainult juhul, kui vastav info on allikaandmetes olemas.",
+      "DATEX II v2.3 Sisendparameetrid: puuduvad Peamised väljundandmed: veokiparkla nimi, kontakt, tee number ja nimi, koordinaadid (pikkus- ja laiuskraad), veokiparkla varustatus (EquipmentTypeEnum), veokiparkla teenused (ServiceFacilityTypeEnum), Veokiparkla turvalisus (ParkingSecurityEnum) Märkused: Osa väljundvälju on tingimuslikud ja tagastatakse ainult juhul, kui vastav info on allikaandmetes olemas.",
       "https://tarktee.mnt.ee/#/en/terms",
       "https://tarktee.mnt.ee/#/et/terms"
     ],
@@ -1121,7 +1121,7 @@
       "https://tarktee.ee/api/v1/datex/roadCameraImages"
     ],
     "documentation": [
-      "DATEX II v2.3 Sisendparameetrid: puuduvad\n\nVäljundandmed: viimase pildi URL iga kaamera kohta, teekaamera viide (UUID)\n\nMärkused: uuendatakse iga 10 minuti tagant.",
+      "DATEX II v2.3 Sisendparameetrid: puuduvad Väljundandmed: viimase pildi URL iga kaamera kohta, teekaamera viide (UUID) Märkused: uuendatakse iga 10 minuti tagant.",
       "https://tarktee.mnt.ee/#/en/terms",
       "https://tarktee.mnt.ee/#/et/terms"
     ],
@@ -1146,7 +1146,7 @@
       "https://tarktee.ee/api/v1/datex/roadCameraLocations"
     ],
     "documentation": [
-      "DATEX II v2.3  Sisendparameetrid: puuduvad\n\nVäljundandmed: teekaamera viide (UUID), koordinaadid (pikkus- ja laiuskraad), tee nimi ja number, kaamera nimi/asukoha nimi",
+      "DATEX II v2.3 Sisendparameetrid: puuduvad Väljundandmed: teekaamera viide (UUID), koordinaadid (pikkus- ja laiuskraad), tee nimi ja number, kaamera nimi/asukoha nimi",
       "https://tarktee.mnt.ee/#/en/terms",
       "https://tarktee.mnt.ee/#/et/terms"
     ],
@@ -1223,7 +1223,7 @@
       "https://tarktee.ee/api/v1/datex/weatherData"
     ],
     "documentation": [
-      "DATEX II v2.3  Sisendparameetrid: puuduvad Väljundandmed: teeilmajaama viide (UUID), mõõtmise aeg, sademete tüüp ja intensiivsus (PrecipitationTypeEnum ja mm/h), õhuniiskus (0–100%), tuule kiirus ja suund (m/s ja kraadid), nähtavus (meetrit), õhutemperatuur (°C), kastepunkti temperatuur (°C), teepinna temperatuur (°C), teepinna seisund (WeatherRelatedRoadConditionTypeEnum), mõõtmise ajatempel. Märkused: \n\nTeepinna seisundid ei ole vastastikku välistatavad. Libeda teekatte seisundi tüüp (*slipperyRoad*) on olemas siis, kui teel on härmatis, lumi, lörts või jää, või kui on madala haarduvuse hoiatus. Teised teekatte seisundid võetakse enamasti otse sensoriandmetest.\n\nAndmed uuendatakse iga 10 minuti tagant.\n\nMõõteandmete interpreteerimiseks on vajalik andmestik “Teeilmajaamade ja liiklusloendurite asukohad”.",
+      "DATEX II v2.3 Sisendparameetrid: puuduvad Väljundandmed: teeilmajaama viide (UUID), mõõtmise aeg, sademete tüüp ja intensiivsus (PrecipitationTypeEnum ja mm/h), õhuniiskus (0–100%), tuule kiirus ja suund (m/s ja kraadid), nähtavus (meetrit), õhutemperatuur (°C), kastepunkti temperatuur (°C), teepinna temperatuur (°C), teepinna seisund (WeatherRelatedRoadConditionTypeEnum), mõõtmise ajatempel. Märkused: Teepinna seisundid ei ole vastastikku välistatavad. Libeda teekatte seisundi tüüp (*slipperyRoad*) on olemas siis, kui teel on härmatis, lumi, lörts või jää, või kui on madala haarduvuse hoiatus. Teised teekatte seisundid võetakse enamasti otse sensoriandmetest. Andmed uuendatakse iga 10 minuti tagant. Mõõteandmete interpreteerimiseks on vajalik andmestik “Teeilmajaamade ja liiklusloendurite asukohad”.",
       "https://tarktee.mnt.ee/#/en/terms",
       "https://tarktee.mnt.ee/#/et/terms"
     ],
@@ -1274,7 +1274,7 @@
       "https://tarktee.ee/api/v1/datex/measurementSites"
     ],
     "documentation": [
-      "DATEX II v2.3 \n\nSisendparameetrid: puuduvad\n\nVäljundandmed: teeilmajaama/liiklusloenduri viide (UUID), mõõtepunkti nimi/asukoha nimi, koordinaadid (pikkus- ja laiuskraad), tee nimi ja number, sõiduradade arv (ainult liiklusloendurid)\n\nMärkused: MeasurementSiteTable ID teeilmajaamade jaoks: WEATHER_STATION_SITES; MeasurementSiteTable ID liiklusloendurite jaoks: TRAFFIC_COUNTER_SITES; Liiklusloendurite ID formaat: UUID + sõidusuuna number (1=põhisuund, 2=vastassuund)",
+      "DATEX II v2.3 Sisendparameetrid: puuduvad Väljundandmed: teeilmajaama/liiklusloenduri viide (UUID), mõõtepunkti nimi/asukoha nimi, koordinaadid (pikkus- ja laiuskraad), tee nimi ja number, sõiduradade arv (ainult liiklusloendurid) Märkused: MeasurementSiteTable ID teeilmajaamade jaoks: WEATHER_STATION_SITES; MeasurementSiteTable ID liiklusloendurite jaoks: TRAFFIC_COUNTER_SITES; Liiklusloendurite ID formaat: UUID + sõidusuuna number (1=põhisuund, 2=vastassuund)",
       "https://tarktee.mnt.ee/#/en/terms",
       "https://tarktee.mnt.ee/#/et/terms"
     ],

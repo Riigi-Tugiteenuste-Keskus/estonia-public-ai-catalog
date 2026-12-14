@@ -90,6 +90,24 @@ test('validation reports broken JSON and repeated names', () => {
   ]);
 });
 
+test('addresses lead to public hosts and hold no passwords', () => {
+  for (const [url, problem] of [
+    ['https://', 'is not a complete address'],
+    ['https://user:secret@example.org/', 'must not have a user name or a password'],
+    ['http://127.0.0.1:8080/', 'must lead to a public host'],
+    ['http://[::1]/', 'must lead to a public host'],
+    ['http://printer.local/', 'must lead to a public host'],
+    ['http://localhost/', 'must lead to a public host'],
+  ]) {
+    assert.deepEqual(problemsOf({ url }), [`url: ${problem}`]);
+    assert.deepEqual(problemsOf({ sources: [{ title: 'Sample', url }] }), [`sources.0.url: ${problem}`]);
+  }
+});
+
+test('spaces at the ends are found in lists as well', () => {
+  assert.deepEqual(problemsOf({ formats: ['JSON', 'CSV '] }), ['formats.1: has spaces at the start or end']);
+});
+
 test('addresses other than http and https are rejected', () => {
   for (const url of ['javascript:alert(1)', 'data:text/html,x', '//example.org', 'ftp://example.org/']) {
     assert.notDeepEqual(problemsOf({ url }), [], url);

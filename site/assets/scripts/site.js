@@ -21,17 +21,24 @@ status.className = 'visually-hidden';
 status.setAttribute('role', 'status');
 document.querySelector('main').append(status);
 
-const CONFIRMATION_MS = 2000;
+const CONFIRMATION_MS = 5000;
 
 /** Buttons that show a confirmation now, with the label and the timer that restores it. */
 const confirming = new Map();
 
+/** Browsers offer the clipboard only on secure pages, and can refuse to use it. */
+async function copyToClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return 'Copied';
+  } catch {
+    return 'Select and copy';
+  }
+}
+
 /** Copies text and confirms it on the button for a moment. */
 export async function copyText(text, button) {
-  const result = await navigator.clipboard.writeText(text).then(
-    () => 'Copied',
-    () => 'Select and copy',
-  );
+  const result = await copyToClipboard(text);
   const { label = [...button.childNodes], timer } = confirming.get(button) ?? {};
   clearTimeout(timer);
   button.replaceChildren(result);

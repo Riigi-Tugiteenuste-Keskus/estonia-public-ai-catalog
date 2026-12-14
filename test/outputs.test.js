@@ -111,6 +111,8 @@ test('guides show raw HTML as text and link only to web pages', () => {
     '- <code><img/src=x></code>',
     '| A |\n| --- |\n| <pre><iframe/src=//example.org></pre> |',
     '## <kbd><svg/onload=alert(1)></kbd>',
+    '![picture](//example.org/pixel.png) and ![<b>](data:image/svg+xml,x)',
+    '[link](https:example.org)',
   ];
   const written = [
     'a',
@@ -138,9 +140,9 @@ test('guides show raw HTML as text and link only to web pages', () => {
 
 test('only links to other sites open in a new tab', () => {
   const page =
-    '<a class="button" href="https://example.org/?a=1&amp;b=2">x</a><a href="../catalog/">y</a><link rel="canonical" href="https://example.org/">';
+    '<a class="button" href="https://example.org/?a=1&amp;b=2">an example</a><a href="../catalog/">y</a><link rel="canonical" href="https://example.org/">';
   assert.equal(
     openExternalLinksInNewTab(page),
-    '<a target="_blank" rel="noopener" class="button" href="https://example.org/?a=1&amp;b=2">x</a><a href="../catalog/">y</a><link rel="canonical" href="https://example.org/">',
+    '<a target="_blank" rel="noopener" class="button" href="https://example.org/?a=1&amp;b=2">an <span class="external">example</span><span class="visually-hidden"> (opens in a new tab)</span></a><a href="../catalog/">y</a><link rel="canonical" href="https://example.org/">',
   );
 });

@@ -11,7 +11,7 @@ import {
   toInformationHolder,
   toUsageStory,
 } from '../lib/portal/registers.js';
-import { FACETS, LINK, TITLE } from '../site/assets/scripts/register-rows.js';
+import { FACETS, LANGUAGE, LINK, TITLE } from '../site/assets/scripts/register-rows.js';
 import { buildIndex, REGISTERS } from '../site/register-index.js';
 
 const EXPORT = `<OAI-PMH><ListRecords><record> <header> <identifier>oai:andmed.eesti.ee:export-1</identifier> </header> <metadata>
@@ -61,6 +61,9 @@ test('entities are decoded once', () => {
   const [record] = parseExport(EXPORT.replace('https://example.org/a?x=1&amp;y=2', address));
   assert.equal(record.distributions[0].url, 'https://example.org/?q=&quot;a&quot;&amp;b=1');
   assert.equal(parseExport(EXPORT.replace('a.csv', 'a &lt; b'))[0].distributions[0].title, 'a &lt; b');
+  const title = (xml) => parseExport(EXPORT.replace('<![CDATA[a.csv]]>', xml))[0].distributions[0].title;
+  assert.equal(title('a &lt; &#228;&#xE4; &#12ab;'), 'a < ää &#12ab;');
+  assert.equal(title('<![CDATA[a]]]]><![CDATA[> &amp;]]>'), 'a]]> &amp;');
 });
 
 test('an export that is not complete is an error', () => {
@@ -145,9 +148,44 @@ test('search indexes keep every record and point to existing values', async () =
   }
 });
 
+test('records with the same title can be told apart', () => {
+  const service = (dataset) => ({ title: 'Gateway', datasets: [{ title: dataset, title_et: 'Andmed' }] });
+  const { rows } = buildIndex(REGISTERS.dataServices, [
+    service('Roads'),
+    service('Signs'),
+    { title: 'Maps' },
+  ]);
+  assert.deepEqual(
+    rows.map((row) => row[TITLE]),
+    ['Gateway (Roads)', 'Gateway (Signs)', 'Maps'],
+  );
+});
+
+test('titles that exist only in Estonian are marked as Estonian', () => {
+  const titles = [
+    { title: 'Roads', title_et: 'Teed' },
+    { title: 'Eesti teed' },
+    { title: 'Corpus of texts' },
+  ];
+  const { rows } = buildIndex(REGISTERS.datasets, titles);
+  assert.deepEqual(
+    rows.map((row) => [row[TITLE], row[LANGUAGE]]),
+    [
+      ['Corpus of texts', ''],
+      ['Eesti teed', 'et'],
+      ['Roads', ''],
+    ],
+  );
+});
+
 test('a register cannot link to anything but web pages', () => {
   const record = { register: 'kratid', title: 'Sample', project_url: 'javascript:alert(1)' };
-  assert.throws(() => buildIndex(REGISTERS.aiUseCases, [record]), /"Sample" links to javascript:/);
+  assert.throws(
+    () => buildIndex(REGISTERS.aiUseCases, [record]),
+    /"Sample" has the unexpected address javascript:/,
+  );
+  const dataset = { title: 'Sample', title_et: 'Näidis', url: 'https://example.org/datasets/a' };
+  assert.throws(() => buildIndex(REGISTERS.datasets, [dataset]), /unexpected address https:\/\/example\.org/);
 });
 
 test('services, holders and stories get English names and public addresses', () => {
@@ -161,7 +199,7 @@ test('services, holders and stories get English names and public addresses', () 
       organizationName: 'Statistikaamet',
       licence: { code: 'CC_BY_4.0' },
       serviceEndpoints: [{ endpointUrl: 'https://example.org/api' }],
-      serviceEndpointDescriptions: [],
+      serviceEndpointDescriptions: [{ endpointDescription: 'Küsi:\n\nmari@example.ee' }],
       serviceQualityUrls: ['https://example.org/docs'],
       relatedDatasets: [{ id: 'd', slug: 'andmed', title: 'Andmed', titleEn: 'Data' }],
       contactPoint: { name: 'Mari Maasikas' },
@@ -177,7 +215,7 @@ test('services, holders and stories get English names and public addresses', () 
     updated: '2026-12-11',
     license: 'CC_BY_4.0',
     endpoints: ['https://example.org/api'],
-    documentation: ['https://example.org/docs'],
+    documentation: ['Küsi: [email removed]', 'https://example.org/docs'],
     datasets: [
       { id: 'catalog-d', title: 'Data', title_et: 'Andmed', url: 'https://andmed.eesti.ee/datasets/andmed' },
     ],

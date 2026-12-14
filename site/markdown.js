@@ -10,7 +10,7 @@ const TOPIC_FILE = /^catalog\/([^/]+)\.md$/;
 
 /** Turns a link between repository files into a link on the site. */
 function resolveLink(href, { source, root }) {
-  if (/^(https?:|mailto:|#)/.test(href)) return href;
+  if (/^(https?:\/\/|mailto:|#)/.test(href)) return href;
   const [file, anchor] = href.split('#');
   const target = path.posix.join(path.posix.dirname(source), file);
   const suffix = anchor ? `#${anchor}` : '';
@@ -22,6 +22,13 @@ function resolveLink(href, { source, root }) {
   const topic = target.match(TOPIC_FILE);
   if (topic) return topic[1] === 'README' ? `${root}catalog/` : `${root}catalog/?topic=${topic[1]}`;
   return viewUrl(target) + suffix;
+}
+
+/** The links of a cell that has nothing else, apart from commas between them. Otherwise an empty list. */
+function linksOfCell({ tokens }) {
+  const links = tokens.filter(({ type }) => type === 'link');
+  const others = tokens.filter(({ type, raw }) => type !== 'link' && raw !== ', ');
+  return others.length === 0 ? links : [];
 }
 
 /**
@@ -39,41 +46,55 @@ const WITHOUT_HTML = { html: () => undefined, tag: () => undefined };
  */
 export function renderGuide(markdown, options) {
   const sections = [];
+  let subject = '';
   const marked = new Marked({
     tokenizer: WITHOUT_HTML,
     renderer: {
       heading({ tokens, depth, text }) {
         const id = slugify(text);
         if (depth === 2) sections.push({ id, title: text });
+        subject = text;
         return `<h${depth} id="${escapeHtml(id)}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
       },
       link({ href, tokens }) {
         return `<a href="${escapeHtml(resolveLink(href, options))}">${this.parser.parseInline(tokens)}</a>`;
       },
+      /** Guides have no pictures, so only the description of one is shown. */
+      image({ text }) {
+        return escapeHtml(text);
+      },
       code({ text }) {
         return `<div class="code" data-copy><pre tabindex="0"><code>${escapeHtml(text)}</code></pre></div>\n`;
       },
+      // The roles repeat the meaning of the elements, because browsers drop it when the style sheet
+      // shows the rows of a table as blocks on small screens.
       table(token) {
-        const cells = (row, tag) =>
-          row
-            .map((cell) => {
-              const align = cell.align === 'right' ? ' class="number"' : '';
-              const scope = tag === 'th' ? ' scope="col"' : '';
-              return `<${tag}${scope}${align}>${this.parser.parseInline(cell.tokens)}</${tag}>`;
-            })
-            .join('');
-        const rows = token.rows.map((row) => `<tr>${cells(row, 'td')}</tr>`).join('\n');
-        const label = escapeHtml(token.header.map((cell) => cell.text).join(', '));
-        return `<section class="table" tabindex="0" aria-label="Table: ${label}"><table>
-<thead><tr>${cells(token.header, 'th')}</tr></thead>
-<tbody>${rows}</tbody></table></section>\n`;
+        const text = (tokens) => this.parser.parseInline(tokens);
+        const align = (cell) => (cell.align === 'right' ? ' class="number"' : '');
+        const header = token.header.map(
+          (cell) => `<th scope="col" role="columnheader"${align(cell)}>${text(cell.tokens)}</th>`,
+        );
+        const rows = token.rows.map((row) =>
+          row.map((cell, position) => {
+            const links = linksOfCell(cell);
+            const name = links.length > 0 ? ' class="links"' : align(cell);
+            const content =
+              links.length > 0 ? links.map((link) => text([link])).join(' ') : text(cell.tokens);
+            return `<td role="cell" data-column="${escapeHtml(token.header[position].text)}"${name}>${content}</td>`;
+          }),
+        );
+        const columns = token.header.map((cell) => cell.text).join(', ');
+        const label = escapeHtml(subject ? `${subject}: ${columns}` : columns);
+        return `<section class="table" tabindex="0" aria-label="Table, ${label}"><table role="table">
+<thead role="rowgroup"><tr role="row">${header.join('')}</tr></thead>
+<tbody role="rowgroup">${rows.map((cells) => `<tr role="row">${cells.join('')}</tr>`).join('\n')}</tbody></table></section>\n`;
       },
     },
   });
 
   const [, title, rest] = markdown.match(/^# (.+)\n([\s\S]*)$/);
   const [intro] = rest.trim().split('\n\n');
-  const body = marked.parse(rest.replace(/<!--[\s\S]*?-->/g, ''));
+  const body = marked.parse(rest.replace(/^<!-- \/?generated:\w+ -->$/gm, ''));
   return { title, intro, body, sections };
 }
 

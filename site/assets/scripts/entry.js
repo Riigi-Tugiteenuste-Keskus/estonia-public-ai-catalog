@@ -30,6 +30,9 @@ const toAddress = (text) => (URL.canParse(clean(text)) ? new URL(clean(text)).hr
 
 const withFullStop = (text) => text && `${text.replace(/[\s.!?]+$/, '')}.`;
 
+/** Today as YYYY-MM-DD. The form and the checks use the date in Estonia, so that they agree after midnight. */
+export const todayInEstonia = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Tallinn' });
+
 /** Type of the address of an MCP server. Lists and downloads look for this exact text. */
 export const MCP = 'MCP';
 

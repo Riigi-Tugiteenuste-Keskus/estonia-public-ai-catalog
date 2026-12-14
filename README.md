@@ -58,15 +58,15 @@ Servers with the scope Community are unofficial. Their authors have no mandate f
 
 | Type | Entries | What it covers |
 | --- | ---: | --- |
-| [Data sources](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=data) | 55 | API, file download or dataset. |
-| [AI applications](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=ai) | 38 | Application, project or trial in which AI does a defined task. |
-| [Infrastructure](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=infra) | 22 | Platform, component or shared service that other systems build on. |
-| [Programmes](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=programme) | 16 | Programme, strategy, grant or training. |
-| [MCP servers](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=mcp) | 13 | Server that exposes tools or data to AI clients over the Model Context Protocol. |
-| [Assistants](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=assistant) | 9 | Chatbot or assistant that a person talks to. |
-| [Models](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=model) | 6 | Trained model or study of a model. |
-| [Registers](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=inventory) | 6 | Register or overview that lists other items. |
-| [Agents](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=agent) | 2 | Software that plans steps and calls tools on the way to a goal. |
+| [Data sources](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=data) | 55 | A data source is a place to get data, as a file or straight into another program. |
+| [AI applications](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=ai) | 38 | An AI application is a program or a project that uses AI for a set task. |
+| [Infrastructure](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=infra) | 22 | Infrastructure is a shared system that other services are built on. |
+| [Programmes](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=programme) | 16 | A programme is a plan, a grant or training that helps others to use data and AI. |
+| [MCP servers](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=mcp) | 13 | An MCP server lets an AI tool read data or do tasks in another system. |
+| [Assistants](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=assistant) | 9 | An assistant is a program that people talk or write to. |
+| [Models](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=model) | 6 | A model is the part of an AI system that has learned from data. This type also covers studies of models. |
+| [Registers](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=inventory) | 6 | A register is a list of other items, such as datasets or AI projects. |
+| [Agents](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=agent) | 2 | An agent is a program that plans steps and uses tools to reach a goal. |
 
 <!-- /generated:typeCounts -->
 
@@ -117,6 +117,8 @@ Snapshots of public registers make the catalog searchable beyond its own entries
 - [Dataset register](docs/dataset-register.md) - What the data portal snapshot counts, and how to read it.
 - [AI use cases and their age](docs/ai-use-cases.md) - Three registers and what their statuses mean.
 - [Data model](docs/data-model.md) - Fields, files and sample queries.
+- [Terms and abbreviations](docs/glossary.md) - Short explanations in plain words.
+- [Accessibility](docs/accessibility.md) - What the site does for all users, and its known limits.
 
 ## Use the data
 
@@ -133,7 +135,7 @@ The same data is available as [CSV](https://riigi-tugiteenuste-keskus.github.io/
 
 Corrections are as welcome as new entries, especially from the people who run the services.
 
-- **Correct an entry.** Open its page on the site and choose "Edit on GitHub" or "Report a change".
+- **Correct an entry.** Open its page on the site and choose "Edit this entry on GitHub" or "Report a change to this entry".
 - **Add an entry.** Fill in the [form](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/contribute/), which prepares the file and opens a pull request or an issue.
 - **Report a broken link.** Use the [issue form](https://github.com/Riigi-Tugiteenuste-Keskus/estonia-public-ai-catalog/issues/new?template=broken-link.yml).
 

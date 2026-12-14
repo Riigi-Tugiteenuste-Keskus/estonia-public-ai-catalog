@@ -87,7 +87,7 @@ test('pages load nothing from other hosts and have no inline code', () => {
   for (const [address, page] of pages) {
     const loaded = [
       ...page.matchAll(
-        /<(?:script|img|iframe|link rel="(?:stylesheet|icon)")[^>]*(?:src|href)="(https?:[^"]+)"/g,
+        /<(?:script|img|iframe|link rel="(?:stylesheet|icon)")[^>]*(?:src|href)="((?:[a-z]+:|\/\/)[^"]+)"/g,
       ),
     ];
     assert.deepEqual(
@@ -96,6 +96,7 @@ test('pages load nothing from other hosts and have no inline code', () => {
       address,
     );
     assert.doesNotMatch(page, /\sstyle="|\son\w+="|<style|<script>/, address);
+    assert.match(page, /<meta name="referrer" content="no-referrer">/, address);
   }
 });
 
@@ -127,12 +128,32 @@ test('the site has its pages and downloads, and no other files', async () => {
   ]);
 });
 
-test('links to other sites open in a new tab, and links within the site do not', () => {
+test('links to other sites open in a new tab and say so, and links within the site do not', () => {
   for (const [address, page] of pages) {
-    for (const [tag] of page.matchAll(/<a [^>]*>/g)) {
-      const { origin } = new URL(attributes(tag, 'href')[0], base);
-      const opensNewTab = tag.includes(' target="_blank" rel="noopener"');
-      assert.equal(opensNewTab, origin !== base.origin, `${address}: ${tag}`);
+    for (const [link, tag, text] of page.matchAll(/(<a [^>]*>)([\s\S]*?)<\/a>/g)) {
+      const isExternal = !new URL(attributes(tag, 'href')[0], new URL(address, base)).href.startsWith(
+        SITE_URL,
+      );
+      assert.equal(tag.includes(' target="_blank" rel="noopener"'), isExternal, `${address}: ${link}`);
+      assert.equal(text.includes('(opens in a new tab)'), isExternal, `${address}: ${link}`);
     }
+  }
+});
+
+test('every page says where it is in the site and links to the list of terms', () => {
+  for (const [address, page] of pages) {
+    const [, trail] = page.match(/<ol class="trail"[^>]*>([\s\S]*?)<\/ol>/);
+    const isFirstLevel = address === '404.html' || address.split('/').length <= 2;
+    assert.equal(trail.includes('aria-current="page"'), isFirstLevel, address);
+    assert.equal(trail.includes('<a href='), !isFirstLevel, address);
+    assert.match(page, /<a href="[^"]*guides\/glossary\/">Terms and abbreviations<\/a>/, address);
+  }
+});
+
+test('every entry is also described in plain words', () => {
+  for (const [address, page] of pages) {
+    if (!/^catalog\/./.test(address)) continue;
+    const [, text] = page.match(/<h2 id="summary">In plain words<\/h2>\s*<p>([^<]+)<\/p>/);
+    assert.equal(text.match(/\.(?:\s|$)/g).length >= 3, true, address);
   }
 });

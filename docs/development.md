@@ -60,7 +60,15 @@ The site ships no packages. Development uses [Ajv](https://ajv.js.org/) for the 
 - Sections are separated by the change of surface: white, light grey and near black.
 - Cards have a thin border and no shadow.
 - Status is always written as text, never shown by colour alone.
-- Text has a contrast of at least 4.5 to 1, and everything works with a keyboard.
+
+The site follows WCAG 2.2 level AAA, and the [accessibility page](accessibility.md) names its limits.
+
+- Text has a contrast of at least 7 to 1, and borders of controls 3 to 1. A test checks the colours in the style sheet.
+- Links and buttons react to at least 44 by 44 pixels, apart from links inside sentences.
+- Text sizes are in `rem`, the line height is 1.5, and `--measure` keeps lines under 80 characters.
+- A link makes sense without the text around it. Links to other sites say that they open a new tab.
+- Small screens show the same content in the same order. Nothing sticks to the edge of the window, because it could cover the element with the focus.
+- New abbreviations belong in the [list of terms](glossary.md).
 
 ## Maintenance
 

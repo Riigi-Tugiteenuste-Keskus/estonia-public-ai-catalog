@@ -22,14 +22,17 @@ export function renderEntry(entry, { entries, taxonomy }) {
   const kind = taxonomy.kinds[entry.kind];
   const topic = taxonomy.sections[entry.section];
   const status = taxonomy.statuses[entry.status];
+  const scope = taxonomy.scopes[entry.scope];
   const related = relatedEntries(entry, entries);
 
   return layout({
     path: `catalog/${entry.id}/`,
     title: entry.name,
     description: entry.description,
-    section: 'Catalog',
-    links: [[`catalog/?topic=${entry.section}`, topic.label]],
+    trail: [
+      ['catalog/', 'Catalog'],
+      [`catalog/?topic=${entry.section}`, topic.label],
+    ],
     structuredData: {
       '@type': 'CreativeWork',
       name: entry.name,
@@ -45,11 +48,15 @@ export function renderEntry(entry, { entries, taxonomy }) {
 <h1>${entry.name}</h1>
 ${entry.name_et && html`<p class="entry-header__original" lang="et">${entry.name_et}</p>`}
 <p class="lead">${entry.description}</p>
-<p class="actions"><a class="button" href="${entry.url}">Open ${hostOf(entry.url)}</a> <a class="button button--ghost" href="${editUrl(entry.file)}">Edit on GitHub</a></p>
+<p class="actions"><a class="button" href="${entry.url}">Open ${hostOf(entry.url)}</a> <a class="button button--ghost" href="${editUrl(entry.file)}">Edit this entry on GitHub</a></p>
 </header>
 <div class="tile tile--parchment tile--compact">
 <div class="entry">
 <div class="entry__main">
+<section aria-labelledby="summary">
+<h2 id="summary">In plain words</h2>
+<p>${kind.description} ${status.description} ${scope.description}</p>
+</section>
 <section aria-labelledby="evidence">
 <h2 id="evidence">What the sources confirm</h2>
 <p>${entry.evidence}</p>
@@ -79,14 +86,14 @@ ${entry.sources.map(({ title, url }) => html`<li><a href="${url}">${title}</a> <
 <dl>
 ${fact('Responsible', entry.org)}
 ${fact('Type', kind.label)}
-${fact('Stage', html`${status.label}<span>${status.description}</span>`)}
-${fact('Scope', taxonomy.scopes[entry.scope].label)}
+${fact('Stage', status.label)}
+${fact('Scope', scope.label)}
 ${fact('Evidence dated', formatDate(entry.date))}
 ${fact('Checked', formatDate(entry.checked))}
 ${fact('Licence', entry.license ?? 'Not named by the sources')}
 ${entry.formats.length > 0 && fact('Formats', entry.formats.join(', '))}
 </dl>
-<p class="entry__links"><a href="${issueUrl('update-entry', { title: `Update: ${entry.name}`, entry: entry.id })}">Report a change</a> <a href="${viewUrl(entry.file)}">View JSON</a></p>
+<p class="entry__links"><a href="${issueUrl('update-entry', { title: `Update: ${entry.name}`, entry: entry.id })}">Report a change to this entry</a> <a href="${viewUrl(entry.file)}">View this entry as JSON</a></p>
 </aside>
 </div>
 </div>

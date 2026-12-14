@@ -29,16 +29,12 @@ ${items.map((entry) => entryCard({ entry, taxonomy, root: ROOT }))}</ul>
     path: 'catalog/',
     title: 'Catalog',
     description: `${plural(entries.length, 'entry', 'entries')} on Estonian public-sector AI and data, with type, stage, sources and access terms.`,
-    links: [
-      ['catalog.json', 'JSON'],
-      ['catalog.csv', 'CSV'],
-    ],
     scripts: ['catalog.js'],
     content: html`<section class="tile tile--parchment tile--compact">
 <h1>Catalog</h1>
 <form class="filters" id="filters" role="search" aria-label="Filter the catalog">
 <label class="visually-hidden" for="query">Search the catalog</label>
-<input class="search" id="query" name="q" type="search" placeholder="Search by name, organisation or keyword" autocomplete="off">
+<input class="search" id="query" name="q" type="search" placeholder="Name, organisation or keyword" autocomplete="off">
 <fieldset class="chips">
 <legend class="visually-hidden">Type</legend>
 <label class="chip"><input type="radio" name="type" value="" checked><span>All types</span></label>

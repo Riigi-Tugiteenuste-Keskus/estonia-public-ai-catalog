@@ -4,7 +4,7 @@ Thank you for helping to keep the catalog correct. You do not need to write code
 
 ## Ways to contribute
 
-1. **Use the site.** Every entry page has the links "Edit on GitHub" and "Report a change". The [form](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/contribute/) prepares a new entry and opens it on GitHub as a pull request or an issue.
+1. **Use the site.** Every entry page has the links "Edit this entry on GitHub" and "Report a change to this entry". The [form](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/contribute/) prepares a new entry and opens it on GitHub as a pull request or an issue.
 2. **Open an issue.** There are [forms](https://github.com/Riigi-Tugiteenuste-Keskus/estonia-public-ai-catalog/issues/new/choose) for new entries, corrections and broken links.
 3. **Send a pull request.** Change one file in [data/entries](data/entries). GitHub makes a copy of the repository for you when you edit a file in the browser.
 

@@ -4,7 +4,7 @@
  * The layout of a row is in assets/scripts/register-rows.js. A facet of a row is a list of positions
  * in the values of that facet, so that repeated names are stored once.
  */
-import { formatDate, plural } from '../lib/text.js';
+import { countBy, formatDate, plural } from '../lib/text.js';
 
 const FORMAT_NAMES = {
   OTHER: 'Other format',
@@ -53,6 +53,9 @@ const shorten = (text, length) =>
     ? `${text.slice(0, text.lastIndexOf(' ', length)).replace(/[,.;:]$/, '')} ...`
     : (text ?? '');
 
+/** A dataset without a separate English title has an Estonian one, apart from a few written in English. */
+const languageOf = ({ title, title_et }) => (title_et || /\b(of|the|for)\b/.test(title) ? 'en' : 'et');
+
 const collections = (dataset) =>
   [dataset.hvd && 'High-value dataset', dataset.itsnap && 'Mobility and transport data'].filter(Boolean);
 
@@ -68,7 +71,15 @@ const collections = (dataset) =>
  * @property {boolean} [copyId] Shows a button that copies the identifier.
  * @property {{ name: string, label: string, all?: string, values: (record: object) => string[] }[]} facets
  *   Facets with "all" become drop-down filters, the others are only shown and searched.
- * @property {(record: object) => { title: string, alternative?: string, url?: string, text?: string }} describe
+ * @property {(record: object) => RecordText} describe
+ *
+ * @typedef {object} RecordText
+ * @property {string} title
+ * @property {string} [alternative] Estonian title next to an English one.
+ * @property {string} [language] Language of the title, English by default.
+ * @property {string} [detail] Tells records with the same title apart.
+ * @property {string} [url]
+ * @property {string} [text]
  */
 
 /** @type {Record<string, Register>} */
@@ -111,12 +122,12 @@ export const REGISTERS = {
       {
         name: 'access',
         label: 'Access',
-        all: 'All access codes',
+        all: 'All codes',
         values: (r) => [ACCESS_NAMES[r.access] ?? 'Access not stated'],
       },
       { name: 'collection', label: 'Collection', all: 'All collections', values: collections },
     ],
-    describe: (r) => ({ title: r.title, alternative: r.title_et, url: r.url }),
+    describe: (r) => ({ title: r.title, alternative: r.title_et, language: languageOf(r), url: r.url }),
   },
   dataServices: {
     slug: 'data-services',
@@ -135,12 +146,16 @@ export const REGISTERS = {
       },
     ],
     describe: (r) => {
-      const dataset = r.datasets?.[0];
+      const [dataset = {}] = r.datasets ?? [];
+      const named = r.title ? r : dataset; // A few services have no name of their own.
+      const title = named.title ?? 'Service without a name of its own';
       const addresses = r.endpoints ?? [];
       return {
-        title: r.title ?? `Service of "${dataset?.title}"`,
-        alternative: r.title_et,
-        url: dataset?.url,
+        title,
+        alternative: named.title_et,
+        language: languageOf({ title, title_et: named.title_et }),
+        detail: dataset.title,
+        url: dataset.url,
         text: addresses.length > 0 ? addresses.slice(0, 2).join(' ') : 'The record gives no service address.',
       };
     },
@@ -215,6 +230,7 @@ export const REGISTERS = {
     describe: (r) => ({
       title: r.title,
       alternative: r.title_et,
+      detail: USE_CASE_REGISTERS[r.register].label,
       url: r.project_url ?? USE_CASE_REGISTERS[r.register].url,
       text: [shorten(r.description, 260), r.note].filter(Boolean).join(' '),
     }),
@@ -238,22 +254,25 @@ export function buildIndex(register, records) {
   });
   const positions = facets.map((facet) => new Map(facet.values.map((value, index) => [value, index])));
 
+  const texts = records.map(register.describe);
+  const titles = countBy(texts, ({ title }) => title);
+
   const rows = records
-    .map((record) => {
-      const { title, alternative = '', url = '', text = '' } = register.describe(record);
-      if (url && !/^https?:\/\//.test(url)) {
-        throw new Error(
-          `data/registers/${register.file}: "${title}" links to ${url}, which is not a web page.`,
-        );
+    .map((record, number) => {
+      const { alternative = '', language = 'en', detail, url = '', text = '' } = texts[number];
+      const isRepeated = detail && titles.get(texts[number].title) > 1;
+      const title = isRepeated ? `${texts[number].title} (${detail})` : texts[number].title;
+      const isExpected = register.baseUrl ? url.startsWith(register.baseUrl) : /^https?:\/\//.test(url);
+      if (url && !isExpected) {
+        throw new Error(`data/registers/${register.file}: "${title}" has the unexpected address ${url}`);
       }
-      const link =
-        register.baseUrl && url.startsWith(register.baseUrl) ? url.slice(register.baseUrl.length) : url;
       return [
         title,
         alternative,
-        link,
+        url.slice(register.baseUrl?.length),
         register.copyId ? record.id : '',
         text,
+        language === 'en' ? '' : language,
         ...register.facets.map(({ values }, index) =>
           values(record).map((value) => positions[index].get(value)),
         ),

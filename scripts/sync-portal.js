@@ -16,6 +16,7 @@ import {
   toInformationHolder,
   toUsageStory,
 } from '../lib/portal/registers.js';
+import { todayInEstonia } from '../site/assets/scripts/entry.js';
 
 const DATASET_SEARCH = '/api/v3/datasets/search';
 
@@ -75,7 +76,7 @@ async function main() {
   await writeJson(register('usage-stories.json'), stories.map((r) => toUsageStory(r, context)).sort(byName));
   await writeJson(register('snapshot.json'), {
     source: 'https://andmed.eesti.ee/',
-    taken: new Date().toISOString().slice(0, 10),
+    taken: todayInEstonia(),
     records: {
       datasets: datasets.length,
       data_services: services.length,

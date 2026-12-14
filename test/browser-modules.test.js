@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { mock, test } from 'node:test';
 import { loadTaxonomy } from '../lib/catalog.js';
 import { readJson } from '../lib/files.js';
 import { fromRoot } from '../lib/paths.js';
 import { validateEntries } from '../lib/validate.js';
-import { isOneSentence, toEntry, toFile, toId } from '../site/assets/scripts/entry.js';
+import { isOneSentence, todayInEstonia, toEntry, toFile, toId } from '../site/assets/scripts/entry.js';
+import { splitLastWord } from '../site/assets/scripts/register-rows.js';
 import { matchesTerms, normalize, toTerms } from '../site/assets/scripts/search.js';
 
 test('search ignores case and diacritics, and needs every word', () => {
@@ -83,6 +84,24 @@ test('addresses are encoded as the schema expects', () => {
   assert.equal(entry.sources[0].url, entry.url);
   assert.deepEqual(problemsOf(entry), []);
   assert.notDeepEqual(problemsOf(toEntry({ ...ANSWERS, url: 'example.org' }, '2026-12-14')), []);
+});
+
+test('the last word of a link is found without cutting a tag', () => {
+  assert.deepEqual(splitLastWord('Open data (CSV)'), ['Open data ', '(CSV)']);
+  assert.deepEqual(splitLastWord('see <code>a b</code>'), ['see <code>a b</code>', '']);
+  assert.equal(splitLastWord(`https://example.org/${'x'.repeat(50)}`)[1].length, 16);
+});
+
+test('a new day starts at midnight in Estonia', () => {
+  for (const [now, date] of [
+    ['2026-12-14T21:59:00Z', '2026-12-14'],
+    ['2026-12-14T22:01:00Z', '2026-12-15'],
+    ['2026-07-01T21:01:00Z', '2026-07-02'],
+  ]) {
+    mock.timers.enable({ apis: ['Date'], now: new Date(now) });
+    assert.equal(todayInEstonia(), date);
+    mock.timers.reset();
+  }
 });
 
 test('a description is one sentence', () => {

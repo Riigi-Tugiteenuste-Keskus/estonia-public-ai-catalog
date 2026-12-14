@@ -12,6 +12,8 @@ export const GUIDES = [
   'dataset-register',
   'ai-use-cases',
   'data-model',
+  'glossary',
+  'accessibility',
 ];
 
 export const readGuide = (slug, markdown) => ({
@@ -55,8 +57,7 @@ export const renderGuidePage = (guide) =>
     path: `guides/${guide.slug}/`,
     title: guide.title,
     description: summaryOf(guide),
-    section: 'Guides',
-    links: [['guides/', 'All guides']],
+    trail: [['guides/', 'Guides']],
     content: html`<article class="tile tile--light tile--compact guide">
 <h1>${guide.title}</h1>
 ${

@@ -2,6 +2,18 @@
 
 Changes to the structure of the data, the site and the registers. Changes to single entries are in the commit history.
 
+## 1.1.0 - 2026-12-14
+
+- The site is built to meet WCAG 2.2 level AAA, with stronger contrast, larger areas for links and buttons, shorter lines and more space. A new page names the known limits.
+- A list of terms explains the words and abbreviations of the catalog.
+- Entry pages describe the item in plain words, and every page shows its place in the site.
+- Tables turn into blocks on phones, and phones show the same links as large screens.
+- The text follows the size that is set in the browser.
+- Register pages load their large index after the page is shown, and keep the place of the reader.
+- Pages send no referrer to other sites.
+- Entries with an incomplete address, a password in the address or a host in a local network are rejected.
+- Free text in the register of data services is cleaned like all other descriptions.
+
 ## 1.0.1 - 2026-12-14
 
 - Links to other sites open in a new tab.

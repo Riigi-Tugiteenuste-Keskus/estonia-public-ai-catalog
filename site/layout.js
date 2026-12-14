@@ -42,12 +42,20 @@ const FOOTER = [
     ],
   ],
   [
-    'Data',
+    'Help',
+    [
+      ['guides/', 'All guides'],
+      ['guides/glossary/', 'Terms and abbreviations'],
+      ['guides/accessibility/', 'Accessibility'],
+      ['guides/data-model/', 'Data model'],
+    ],
+  ],
+  [
+    'Downloads',
     [
       ['catalog.json', 'catalog.json'],
       ['catalog.csv', 'catalog.csv'],
       ['llms.txt', 'llms.txt'],
-      ['guides/data-model/', 'Data model'],
     ],
   ],
   [
@@ -73,8 +81,8 @@ export const rootOf = (pagePath) => '../'.repeat(pagePath.split('/').length - 1)
  * @param {string} page.path Path of the page under the site root, "" for the home page.
  * @param {string} page.title
  * @param {string} page.description
- * @param {string} [page.section] Title in the sticky bar.
- * @param {[string, string][]} [page.links] Links in the sticky bar as [href, label].
+ * @param {string} [page.heading] Title in the bar under the menu, when it differs from the title of the page.
+ * @param {[string, string][]} [page.trail] Links to the pages above this one as [href, label].
  * @param {string[]} [page.scripts] Extra scripts from assets/scripts.
  * @param {object} [page.structuredData] schema.org object.
  * @param {string} [page.root] Replaces the relative root, for pages served from any address.
@@ -84,8 +92,12 @@ export function layout(page) {
   const root = page.root ?? rootOf(page.path);
   const link = (href) => (isExternal(href) ? href : `${root}${href}`);
   const heading = page.title === TITLE ? TITLE : `${page.title} | ${TITLE}`;
+  const trail = page.trail
+    ? page.trail.map(([href, label]) => html`<li><a href="${link(href)}">${label}</a></li>`)
+    : html`<li aria-current="page">${page.heading ?? page.title}</li>`;
+  /** Marks the link to this page with "page", and the link to the part of the site that it is in with "true". */
   const current = (href) =>
-    href === page.path || (href === 'catalog/' && page.path.startsWith(href)) ? 'page' : null;
+    page.path.startsWith(href) && html` aria-current="${href === page.path ? 'page' : 'true'}"`;
   const structuredData =
     page.structuredData &&
     raw(
@@ -101,6 +113,7 @@ export function layout(page) {
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${CONTENT_SECURITY_POLICY}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>${heading}</title>
 <meta name="description" content="${page.description}">
 <link rel="canonical" href="${SITE_URL}${page.path}">
@@ -125,15 +138,14 @@ ${(page.scripts ?? []).map((script) => html`<script type="module" src="${root}as
 <a class="global-nav__home" href="${root}">${TITLE}</a>
 <button class="global-nav__toggle" type="button" aria-expanded="false" aria-controls="global-nav-links">Menu</button>
 <ul class="global-nav__links" id="global-nav-links">
-${NAVIGATION.map(([href, label]) => html`<li><a href="${link(href)}"${raw(current(href) ? ' aria-current="page"' : '')}>${label}</a></li>\n`)}<li><a href="${REPOSITORY_URL}">GitHub</a></li>
+${NAVIGATION.map(([href, label]) => html`<li><a href="${link(href)}"${current(href)}>${label}</a></li>\n`)}<li><a href="${REPOSITORY_URL}">GitHub</a></li>
 </ul>
 </div>
 </nav>
 </header>
 <nav class="sub-nav" aria-label="Section">
 <div class="sub-nav__bar">
-<p class="sub-nav__title">${page.section ?? page.title}</p>
-${page.links && html`<ul class="sub-nav__links">${page.links.map(([href, label]) => html`<li><a href="${link(href)}">${label}</a></li>`)}</ul>`}
+<ol class="trail" aria-label="You are here">${trail}</ol>
 ${page.path !== 'contribute/' && html`<a class="button button--small" href="${root}contribute/">Add an entry</a>`}
 </div>
 </nav>

@@ -23,7 +23,7 @@ function hero({ entries, taxonomy, map }) {
   const cities = CITIES.map((city) => {
     const terms = toTerms(city);
     const count = local.filter((entry) => matchesTerms(normalize(searchText(entry, taxonomy)), terms)).length;
-    return html`<li class="map-link map-link--${normalize(city)}"><a href="catalog/?topic=local-government&amp;q=${encodeURIComponent(city)}">${city} <span>${count}</span></a></li>\n`;
+    return html`<li class="map-link map-link--${normalize(city)}"><a href="catalog/?topic=local-government&amp;q=${encodeURIComponent(city)}">${city} <span>${count}<span class="visually-hidden"> entries</span></span></a></li>\n`;
   });
   return html`<section class="tile tile--light hero">
 <h1>${TITLE}</h1>
@@ -52,7 +52,7 @@ function connect({ entries, reports }) {
 <div class="stack">
 ${Object.entries(CONNECT).map(([client, command]) => codeBlock(command, client))}
 </div>
-<p class="actions"><a class="button" href="guides/data-portal-mcp/">Tools and limits</a> <a class="button button--ghost" href="catalog/?type=mcp">All ${servers} MCP servers</a></p>
+<p class="actions"><a class="button" href="guides/data-portal-mcp/">Read the MCP guide</a> <a class="button button--ghost" href="catalog/?type=mcp">All ${servers} MCP servers</a></p>
 </section>`;
 }
 
@@ -80,7 +80,7 @@ function overview({ entries, taxonomy }) {
         label: labels[value].plural ?? labels[value].label,
         value: count,
         href: `catalog/?${parameter}=${value}`,
-        title: `${count} of ${entries.length} entries, ${share(count, entries.length)}`,
+        meaning: `${count} of ${entries.length} entries, ${share(count, entries.length)}`,
       }));
   return html`<section class="tile tile--light" aria-labelledby="overview">
 <h2 id="overview">What is in the catalog</h2>
@@ -116,7 +116,7 @@ function eestiAi({ entries, reports }) {
       label: names.get(project.entry),
       value: project.planned_2026_eur,
       href: `catalog/${project.entry}/`,
-      title: `${share(project.planned_2026_eur, total)} of the planned total`,
+      meaning: `${formatNumber(project.planned_2026_eur)} euros, ${share(project.planned_2026_eur, total)} of the total`,
     }));
   return html`<section class="tile tile--parchment" aria-labelledby="eesti-ai">
 <h2 id="eesti-ai">Eesti.ai plans ${formatNumber(total)} euros for 2026</h2>
@@ -124,7 +124,7 @@ function eestiAi({ entries, reports }) {
 <div class="wide">
 ${barList(rows)}
 </div>
-<p class="actions"><a class="button" href="guides/eesti-ai-projects/">Results and next steps</a></p>
+<p class="actions"><a class="button" href="guides/eesti-ai-projects/">Results of the Eesti.ai projects</a></p>
 </section>`;
 }
 
@@ -143,11 +143,7 @@ export const renderHome = (context) =>
     path: '',
     title: TITLE,
     description: DESCRIPTION,
-    section: 'Overview',
-    links: [
-      ['catalog/', 'Browse'],
-      ['guides/', 'Guides'],
-    ],
+    heading: 'Overview',
     structuredData: {
       '@type': 'DataCatalog',
       name: TITLE,

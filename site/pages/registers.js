@@ -33,15 +33,12 @@ export function renderRegister(register, index) {
     path: `registers/${register.slug}/`,
     title: register.title,
     description: `${formatNumber(index.rows.length)} ${register.noun}. ${register.summary}`,
-    section: 'Registers',
-    links: [
-      [`guides/${register.guide}/`, 'About the data'],
-      [`registers/${register.file}`, 'Download'],
-    ],
+    trail: [['registers/', 'Registers']],
     scripts: ['register.js'],
     content: html`<section class="tile tile--parchment tile--compact">
 <h1>${register.title}</h1>
 <p class="lead lead--small">${register.summary}</p>
+<p class="actions"><a href="../../guides/${register.guide}/">About this register</a> <a href="../${register.file}">Download this register</a></p>
 <form class="filters" id="filters" role="search" aria-label="Filter ${register.noun}">
 <label class="visually-hidden" for="query">Search ${register.noun}</label>
 <input class="search" id="query" name="q" type="search" placeholder="Search in English or Estonian" autocomplete="off">

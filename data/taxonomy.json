@@ -3,103 +3,103 @@
     "mcp": {
       "label": "MCP server",
       "plural": "MCP servers",
-      "description": "Server that exposes tools or data to AI clients over the Model Context Protocol."
+      "description": "An MCP server lets an AI tool read data or do tasks in another system."
     },
     "agent": {
       "label": "Agent",
       "plural": "Agents",
-      "description": "Software that plans steps and calls tools on the way to a goal."
+      "description": "An agent is a program that plans steps and uses tools to reach a goal."
     },
     "assistant": {
       "label": "Assistant",
       "plural": "Assistants",
-      "description": "Chatbot or assistant that a person talks to."
+      "description": "An assistant is a program that people talk or write to."
     },
     "ai": {
       "label": "AI application",
       "plural": "AI applications",
-      "description": "Application, project or trial in which AI does a defined task."
+      "description": "An AI application is a program or a project that uses AI for a set task."
     },
     "model": {
       "label": "Model",
       "plural": "Models",
-      "description": "Trained model or study of a model."
+      "description": "A model is the part of an AI system that has learned from data. This type also covers studies of models."
     },
     "data": {
       "label": "Data source",
       "plural": "Data sources",
-      "description": "API, file download or dataset."
+      "description": "A data source is a place to get data, as a file or straight into another program."
     },
     "infra": {
       "label": "Infrastructure",
       "plural": "Infrastructure",
-      "description": "Platform, component or shared service that other systems build on."
+      "description": "Infrastructure is a shared system that other services are built on."
     },
     "programme": {
       "label": "Programme",
       "plural": "Programmes",
-      "description": "Programme, strategy, grant or training."
+      "description": "A programme is a plan, a grant or training that helps others to use data and AI."
     },
     "inventory": {
       "label": "Register",
       "plural": "Registers",
-      "description": "Register or overview that lists other items."
+      "description": "A register is a list of other items, such as datasets or AI projects."
     }
   },
   "scopes": {
     "state": {
       "label": "State",
-      "description": "Estonian state institution."
+      "description": "A state body of Estonia stands behind it."
     },
     "local": {
       "label": "Local government",
-      "description": "City or municipality."
+      "description": "A city or a municipality stands behind it."
     },
     "public": {
       "label": "Other public body",
-      "description": "University, hospital, public foundation or joint project."
+      "description": "Another public body stands behind it, such as a university, a hospital or a joint project."
     },
     "eu": {
       "label": "European Union",
-      "description": "EU institution or EU-funded consortium."
+      "description": "An EU body or a project with EU money stands behind it."
     },
     "community": {
       "label": "Community",
-      "description": "Third party without a mandate from the data owner."
+      "description": "Others have made it, without a task from the owner of the data."
     }
   },
   "statuses": {
     "operational": {
       "label": "In use",
-      "description": "The source describes current use."
+      "description": "The sources show that it is in use now."
     },
     "documented": {
       "label": "Documented",
-      "description": "The source documents the option, but does not show current use."
+      "description": "The sources explain how it works, but do not show that it is in use now."
     },
     "pilot": {
       "label": "Pilot",
-      "description": "Trial with a limited group of users or places."
+      "description": "It is being tried out by a small group or in a few places."
     },
     "development": {
       "label": "In development",
-      "description": "Work has started and is not finished."
+      "description": "Work on it has started, but it is not ready."
     },
     "planned": {
       "label": "Planned",
-      "description": "Announced or funded, not started or not shown to have started."
+      "description": "It has been announced or funded, but the sources do not show that work has started."
     },
     "completed": {
       "label": "Completed",
-      "description": "Project or trial has ended."
+      "description": "The project or the trial has ended."
     },
     "historical": {
       "label": "Historical",
-      "description": "Earlier example with no proof of current use."
+      "description": "It is an older example, and no source shows that it is still in use."
     },
     "discontinued": {
       "label": "Discontinued",
-      "description": "The source says that use has ended."
+      "description": "The sources say that it is no longer in use."
     }
   },
   "sections": {

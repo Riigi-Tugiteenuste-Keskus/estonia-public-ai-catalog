@@ -27,7 +27,7 @@ const TYPES = {
   '.xml': 'application/xml; charset=utf-8',
 };
 
-/** Types that are compressed already. The others are sent compressed, as GitHub Pages does. */
+/** Types that are compressed already. Everything else is sent as gzip, like on GitHub Pages. */
 const COMPRESSED = new Set(['.png', '.woff2']);
 
 const HOST = 'localhost';
@@ -45,12 +45,16 @@ async function loadFiles() {
     const file = path.join(entry.parentPath, entry.name);
     const extension = path.extname(file);
     const address = path.relative(OUTPUT, file).split(path.sep).join('/');
-    const body = await readFile(file);
+    const content = await readFile(file);
+    const isCompressed = COMPRESSED.has(extension);
     files.push({
       address: base + address.replace(/(^|\/)index\.html$/, '$1'),
-      type: TYPES[extension] ?? 'application/octet-stream',
-      body,
-      zipped: COMPRESSED.has(extension) ? null : gzipSync(body),
+      body: isCompressed ? content : gzipSync(content),
+      headers: {
+        'content-type': TYPES[extension] ?? 'application/octet-stream',
+        'cache-control': 'no-store',
+        ...(!isCompressed && { 'content-encoding': 'gzip' }),
+      },
     });
   }
   return files;
@@ -67,14 +71,7 @@ const server = createServer((request, response) => {
     return;
   }
   const file = files.find(({ address }) => address === requested) ?? notFound;
-  const { type, body, zipped } = file;
-  const useZipped = zipped && /\bgzip\b/.test(request.headers['accept-encoding']);
-  response.writeHead(file === notFound ? 404 : 200, {
-    'content-type': type,
-    'cache-control': 'no-store',
-    ...(useZipped && { 'content-encoding': 'gzip' }),
-  });
-  response.end(useZipped ? zipped : body);
+  response.writeHead(file === notFound ? 404 : 200, file.headers).end(file.body);
 });
 
 server.on('error', (error) => {

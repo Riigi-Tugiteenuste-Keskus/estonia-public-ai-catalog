@@ -1,12 +1,9 @@
 /** Contribution form: builds the entry file and hands it over to GitHub. */
-import { isOneSentence, toEntry, toFile, toId } from './entry.js';
-import { copyText } from './site.js';
+import { isOneSentence, todayInEstonia, toEntry, toFile, toId } from './entry.js';
 
 const form = document.querySelector('#entry-form');
 const preview = document.querySelector('#entry-preview');
 const { repository, branch } = form.dataset;
-
-const today = () => new Date().toISOString().slice(0, 10);
 
 /** Adds an empty copy of the last row of a repeated group. */
 function addRow(group) {
@@ -16,6 +13,7 @@ function addRow(group) {
     input.value = '';
     input.required = false;
   }
+  for (const mark of row.querySelectorAll('.field__required')) mark.remove();
   rows[rows.length - 1].after(row);
   row.querySelector('input').focus();
 }
@@ -32,7 +30,7 @@ const readEntry = () =>
       endpoints: readRows('endpoints'),
       sources: readRows('sources'),
     },
-    today(),
+    todayInEstonia(),
   );
 
 /** What is wrong with a text as it goes into the file, where spaces at the ends do not count. */
@@ -48,9 +46,11 @@ function problemOf(control, text) {
 /** Adds messages for answers that the browser would accept, but the catalog does not. */
 function checkAnswers(entry) {
   for (const control of form.querySelectorAll('input[name], textarea[name]')) {
-    control.setCustomValidity(problemOf(control, entry[control.name] ?? ''));
+    const value = entry[control.name];
+    control.setCustomValidity(problemOf(control, typeof value === 'string' ? value : control.value.trim()));
   }
-  const { description } = form.elements;
+  const { description, id, name } = form.elements;
+  if (name.value.trim() && !entry.id) id.setCustomValidity('Write an identifier, as the name gives none.');
   if (description.value && !isOneSentence(description.value))
     description.setCustomValidity('Use one sentence.');
 
@@ -109,7 +109,6 @@ function issueUrl(entry) {
 const ACTIONS = {
   'pull-request': (entry) => open(pullRequestUrl(entry), '_blank', 'noopener'),
   issue: (entry) => open(issueUrl(entry), '_blank', 'noopener'),
-  copy: (entry, button) => copyText(toFile(entry), button),
 };
 
 form.addEventListener('input', refresh);
@@ -119,7 +118,7 @@ form.addEventListener('click', (event) => {
   if (!button) return;
   if (button.dataset.add) addRow(form.querySelector(`[data-rows="${button.dataset.add}"]`));
   const action = ACTIONS[button.dataset.action];
-  if (action && form.reportValidity()) action(readEntry(), button);
+  if (action && form.reportValidity()) action(readEntry());
 });
 
 refresh();

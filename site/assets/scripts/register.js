@@ -1,6 +1,17 @@
 /** Searches a register. The index is loaded once and rows are drawn in batches. */
 import { bindFilters } from './filters.js';
-import { ALTERNATIVE, BATCH, FACETS, IDENTIFIER, LINK, TEXT, TITLE } from './register-rows.js';
+import {
+  ALTERNATIVE,
+  BATCH,
+  FACETS,
+  IDENTIFIER,
+  LANGUAGE,
+  LINK,
+  NEW_TAB_HINT,
+  splitLastWord,
+  TEXT,
+  TITLE,
+} from './register-rows.js';
 import { matchesTerms, normalize, toTerms } from './search.js';
 import { copyText } from './site.js';
 
@@ -50,11 +61,14 @@ function addCopyButton(item, row) {
 function drawRow(row) {
   const item = element('li', 'record');
   const title = element('p', 'record__title');
+  if (row[LANGUAGE]) title.lang = row[LANGUAGE];
   if (row[LINK]) {
-    const link = element('a', '', row[TITLE]);
+    const [start, end] = splitLastWord(row[TITLE]);
+    const link = element('a', '', start);
     link.href = index.baseUrl + row[LINK];
     link.target = '_blank';
     link.rel = 'noopener';
+    link.append(element('span', 'external', end), element('span', 'visually-hidden', NEW_TAB_HINT));
     title.append(link);
   } else {
     title.textContent = row[TITLE];

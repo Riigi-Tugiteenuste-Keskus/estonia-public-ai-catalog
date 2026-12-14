@@ -6,7 +6,7 @@ A snapshot of the public registers of the [Estonian data portal](https://andmed.
 
 | Item | Count | How to read it |
 | --- | ---: | --- |
-| Datasets | 8494 | Metadata records from the v3 search, the same number as in the [portal statistics](https://andmed.eesti.ee/api/statistics/counts). They include the third sector and restricted data. |
+| Datasets | 8494 | Metadata records from the v3 search, the same number as in the [statistics of the portal](https://andmed.eesti.ee/api/statistics/counts). They include the third sector and restricted data. |
 | Records with the access code `PUBLIC` | 8435 | `PUBLIC` sets no licence and does not guarantee a working download. |
 | Restricted and undefined access | 19 and 40 | `RESTRICTED` and a missing value. |
 | Information holders | 122 | Profiles, 107 of them with at least one dataset. The record "Ajapaik.ee avaandmed" has no publisher name. |
@@ -24,7 +24,7 @@ Check the licence of the distribution. At least one licence code was present on 
 
 ## English text
 
-English titles and descriptions come from the portal, which [translates Estonian fields by machine](https://abi.ria.ee/teabevarav/andmete-teabevarava-uldjuhend) unless the publisher enters its own text. Some translations are wrong. The Estonian text is next to the English one in the fields ending with `_et`. 295 records have only one title, because the English one is missing or the same.
+English titles and descriptions come from the portal. It translates Estonian fields by machine unless the publisher enters its own text, according to the [general guide of the portal](https://abi.ria.ee/teabevarav/andmete-teabevarava-uldjuhend). Some translations are wrong. The Estonian text is next to the English one in the fields ending with `_et`. 295 records have only one title, because the English one is missing or the same.
 
 ## How records were joined
 

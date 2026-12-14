@@ -1,5 +1,5 @@
 import { formatDate, formatNumber } from '../lib/text.js';
-import { ALTERNATIVE, FACETS, LINK, TEXT, TITLE } from './assets/scripts/register-rows.js';
+import { ALTERNATIVE, FACETS, LANGUAGE, LINK, TEXT, TITLE } from './assets/scripts/register-rows.js';
 import { html, raw } from './html.js';
 
 /** Words that the search on the catalog page looks at, besides the visible text of a card. */
@@ -36,17 +36,18 @@ const LONGEST_BAR = 76;
 /**
  * Ranked bars on one scale. Every row is a link, and the value is printed at the end of the bar.
  *
- * @param {{ label: string, value: number, href: string, title: string }[]} rows
+ * @param {{ label: string, value: number, href: string, meaning: string }[]} rows
+ *   The meaning is the value in words, for people who do not see the bars.
  */
 export function barList(rows) {
   const max = Math.max(...rows.map((row) => row.value));
   return html`<ol class="bars">
-${rows.map(({ label, value, href, title }) => {
+${rows.map(({ label, value, href, meaning }) => {
   const width = ((value / max) * LONGEST_BAR).toFixed(2);
-  return html`<li><a class="bars__row" href="${href}" title="${title}">
+  return html`<li><a class="bars__row" href="${href}">
 <span class="bars__label">${label}</span>
 <svg class="bars__plot" aria-hidden="true">${value > 0 && html`<rect width="${width}%" height="12" rx="4"/><rect width="4" height="12"/>`}<text x="${width}%" dx="${value > 0 ? 8 : 0}" y="10.5">${formatNumber(value)}</text></svg>
-<span class="visually-hidden">${formatNumber(value)}</span>
+<span class="visually-hidden">${meaning}</span>
 </a></li>
 `;
 })}</ol>`;
@@ -57,7 +58,8 @@ export function recordItem(row, index) {
   const values = index.facets.flatMap((facet, position) =>
     row[FACETS + position].map((value) => facet.values[value]),
   );
-  return html`<li class="record"><p class="record__title">${
+  const language = row[LANGUAGE] && html` lang="${row[LANGUAGE]}"`;
+  return html`<li class="record"><p class="record__title"${language}>${
     row[LINK] ? html`<a href="${index.baseUrl}${row[LINK]}">${row[TITLE]}</a>` : row[TITLE]
   }</p>${row[ALTERNATIVE] && html`<p class="record__alternative" lang="et">${row[ALTERNATIVE]}</p>`}${
     row[TEXT] && html`<p class="record__text">${row[TEXT]}</p>`
