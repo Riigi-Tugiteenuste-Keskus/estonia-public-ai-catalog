@@ -3,14 +3,18 @@ import { test } from 'node:test';
 import { loadCatalog, loadReports, loadTaxonomy, readEntryFiles } from '../lib/catalog.js';
 import { readJson } from '../lib/files.js';
 import { fromRoot } from '../lib/paths.js';
-import { validateEntries, validateReferences } from '../lib/validate.js';
+import { validateEntries, validateReferences, validateRepository } from '../lib/validate.js';
 
 const schema = await readJson(fromRoot('schema', 'entry.schema.json'));
 const taxonomy = await loadTaxonomy();
 const files = await readEntryFiles();
 const context = { schema, taxonomy, today: '2026-12-31' };
 
-const valid = JSON.parse(files.find(({ file }) => file.endsWith('/data-portal-mcp.json')).text);
+/** A real entry with a fixed date, so that later changes of the entry do not matter here. */
+const valid = {
+  ...JSON.parse(files.find(({ file }) => file.endsWith('/data-portal-mcp.json')).text),
+  checked: '2026-12-14',
+};
 
 /** Validates one entry with some fields changed. */
 const problemsOf = (changes, file = 'data/entries/data-portal/data-portal-mcp.json') =>
@@ -19,8 +23,8 @@ const problemsOf = (changes, file = 'data/entries/data-portal/data-portal-mcp.js
     context,
   ).map(({ message }) => message);
 
-test('every entry in the catalog is valid', () => {
-  assert.deepEqual(validateEntries(files, { schema, taxonomy }), []);
+test('every entry in the catalog is valid', async () => {
+  assert.deepEqual(await validateRepository(), { count: files.length, problems: [] });
 });
 
 test('the schema and the taxonomy name the same values', () => {
@@ -62,6 +66,9 @@ test('validation explains what is wrong', () => {
     'description: must be one sentence',
   ]);
   assert.deepEqual(problemsOf({ checked: '2027-01-01' }), ['checked: is in the future']);
+  assert.deepEqual(problemsOf({ endpoints: [{ type: 'mcp server', url: 'https://example.org/mcp' }] }), [
+    'endpoints.0.type: write "MCP" for the address of an MCP server',
+  ]);
   assert.deepEqual(problemsOf({ id: 'other-name' }), ['id "other-name" must equal the file name']);
 });
 
@@ -81,4 +88,11 @@ test('validation reports broken JSON and repeated names', () => {
   assert.deepEqual(problems, [
     { file: copy.file, message: `name "${valid.name}" is already used in ${entry.file}` },
   ]);
+});
+
+test('addresses other than http and https are rejected', () => {
+  for (const url of ['javascript:alert(1)', 'data:text/html,x', '//example.org', 'ftp://example.org/']) {
+    assert.notDeepEqual(problemsOf({ url }), [], url);
+    assert.notDeepEqual(problemsOf({ sources: [{ title: 'Sample', url }] }), [], url);
+  }
 });

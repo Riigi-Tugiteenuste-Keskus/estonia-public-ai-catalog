@@ -21,6 +21,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2 # The commit before shows what has changed.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
@@ -32,6 +33,15 @@ jobs:
         run: npx biome ci --reporter=default --reporter=github
       - name: Test the code and the built site
         run: npm test
-      # Contributors edit one JSON file. A maintainer refreshes the lists, so this is only a reminder.
-      - name: Look for outdated lists
-        run: npm run generate -- --check || echo "::warning::Run 'npm run generate' to refresh the Markdown lists."
+      # Contributors edit one JSON file, and a maintainer refreshes the lists later. That is only a reminder.
+      # Edits of the lists themselves have to match, because GitHub collapses them in pull requests.
+      - name: Compare the lists with the entries
+        run: |
+          if npm run generate -- --check; then
+            exit 0
+          elif git diff --quiet HEAD^ -- catalog; then
+            echo "::warning::Run 'npm run generate' to refresh the Markdown lists."
+          else
+            echo "::error::The files in catalog/ are generated. Run 'npm run generate', or leave them unchanged."
+            exit 1
+          fi

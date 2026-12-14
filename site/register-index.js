@@ -241,6 +241,11 @@ export function buildIndex(register, records) {
   const rows = records
     .map((record) => {
       const { title, alternative = '', url = '', text = '' } = register.describe(record);
+      if (url && !/^https?:\/\//.test(url)) {
+        throw new Error(
+          `data/registers/${register.file}: "${title}" links to ${url}, which is not a web page.`,
+        );
+      }
       const link =
         register.baseUrl && url.startsWith(register.baseUrl) ? url.slice(register.baseUrl.length) : url;
       return [

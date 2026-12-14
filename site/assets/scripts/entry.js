@@ -1,4 +1,4 @@
-/** Turns the answers of the contribution form into a catalog entry. Also used by the tests. */
+/** Turns the answers of the contribution form into a catalog entry. The validator and the tests use it too. */
 
 const MAX_ID_LENGTH = 60;
 
@@ -24,7 +24,19 @@ export function toId(name) {
 
 const clean = (text) => (text ?? '').replace(/\s+/g, ' ').trim();
 const orNull = (text) => clean(text) || null;
-const withFullStop = (text) => (text && !/[.!?]$/.test(text) ? `${text}.` : text);
+
+/** Addresses in the encoded form that the schema expects. Anything else is left for the checks to report. */
+const toAddress = (text) => (URL.canParse(clean(text)) ? new URL(clean(text)).href : clean(text));
+
+const withFullStop = (text) => text && `${text.replace(/[\s.!?]+$/, '')}.`;
+
+/** Type of the address of an MCP server. Lists and downloads look for this exact text. */
+export const MCP = 'MCP';
+
+const toType = (type) => (/^mcp( server)?$/i.test(type) ? MCP : type);
+
+/** True when no full stop, question mark or exclamation mark is followed by a new sentence. */
+export const isOneSentence = (text) => !/[.!?]\s+\p{Lu}/u.test(text);
 
 /**
  * @param {Record<string, any>} answers Text fields, and lists of rows for endpoints and sources.
@@ -35,7 +47,7 @@ export function toEntry(answers, today) {
   const estonian = clean(answers.name_et);
   const rows = (list, field) =>
     (list ?? [])
-      .map((row) => ({ [field]: clean(row[field]), url: clean(row.url) }))
+      .map((row) => ({ [field]: clean(row[field]), url: toAddress(row.url) }))
       .filter((row) => row[field] && row.url);
 
   return {
@@ -49,13 +61,13 @@ export function toEntry(answers, today) {
     status: answers.status,
     date: orNull(answers.date),
     checked: today,
-    url: clean(answers.url),
+    url: toAddress(answers.url),
     description: withFullStop(clean(answers.description)),
     evidence: withFullStop(clean(answers.evidence)),
     access: withFullStop(orNull(answers.access)),
     license: orNull(answers.license),
     formats: [...new Set(clean(answers.formats).split(',').map(clean).filter(Boolean))],
-    endpoints: rows(answers.endpoints, 'type'),
+    endpoints: rows(answers.endpoints, 'type').map(({ type, url }) => ({ type: toType(type), url })),
     sources: rows(answers.sources, 'title'),
   };
 }

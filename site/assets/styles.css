@@ -136,6 +136,17 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Links to other sites open in a new tab. The text after the slash is read aloud. */
+a[target="_blank"]::after {
+  content: "" / " (opens in a new tab)";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-left: 0.28em;
+  background: currentColor;
+  mask: url("external.svg") center / contain no-repeat;
+}
+
 :focus-visible {
   outline: 2px solid var(--blue-focus);
   outline-offset: 3px;
@@ -605,7 +616,7 @@ select {
 }
 
 /* The whole card reacts to a click, while the link keeps a short name for assistive technology. */
-.card__title a::after {
+.card__title a::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -616,7 +627,7 @@ select {
   outline: none;
 }
 
-.card__title a:focus-visible::after {
+.card__title a:focus-visible::before {
   outline: 2px solid var(--blue-focus);
   outline-offset: 2px;
 }

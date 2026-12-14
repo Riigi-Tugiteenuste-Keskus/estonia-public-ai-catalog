@@ -35,17 +35,21 @@ The catalog is data first. JSON files are edited by people, and everything else 
 1. `lib/catalog.js` reads the entry files. The folder of a file sets its topic.
 2. `lib/validate.js` checks them with the JSON Schema, and adds rules that a schema cannot express, such as unique names.
 3. `lib/markdown.js` writes the lists, and fills the blocks between `<!-- generated:name -->` and `<!-- /generated:name -->`.
-4. `scripts/build-site.js` renders the pages, the search indexes of the registers and the download files.
+4. `scripts/build-site.js` validates the entries, and then renders the pages, the search indexes of the registers and the download files.
 
 Pages are complete without JavaScript. Browser scripts add filters, copy buttons and the contribution form. Registers are the exception, because their indexes are loaded and searched in the browser.
 
-Templates use the `html` tag from `site/html.js`, which escapes every value. Text from registers reaches the page only through `textContent`. The content security policy blocks inline code and other hosts.
+Templates use the `html` tag from `site/html.js`, which escapes every value. Text from registers reaches the page only through `textContent`. Guides are written in Markdown, and raw HTML in them is shown as text. The content security policy blocks inline code and other hosts. Data files are published by name, so a new one has to be added to the build.
+
+Links to other sites open in a new tab, which `site/external-links.js` adds to every finished page.
+
+The limits of the contribution form come from the JSON Schema, and the form and the validator share their text rules in `site/assets/scripts/entry.js`. Filters use readable values in the address, so that shared links survive a refresh of the registers.
 
 ## Packages and workflows
 
 The site ships no packages. Development uses [Ajv](https://ajv.js.org/) for the schema, [Marked](https://marked.js.org/) for the guides and [Biome](https://biomejs.dev/) for formatting and linting.
 
-- `.npmrc` stops packages from running code of their own during installation.
+- `.npmrc` stops packages from running code of their own during installation, and a test checks that all of them come from the npm registry.
 - GitHub Actions are pinned to a commit, with the version next to it. They have read access only, apart from the job that deploys the site.
 - Dependabot proposes updates of packages and actions once a month, a week after their release at the earliest. A maintainer reviews and merges them.
 - `.nvmrc` sets the Node.js version of the workflows, which is the current long-term support release.
@@ -60,9 +64,9 @@ The site ships no packages. Development uses [Ajv](https://ajv.js.org/) for the 
 
 ## Maintenance
 
-**After merging an entry.** Run `npm run generate` and commit the refreshed lists. The site does not wait for this, as it is built from the entries on every push.
+**After merging an entry.** Run `npm run generate` and commit the refreshed lists. The site does not wait for this, as it is built from the entries on every push. The checks remind you when the lists are out of date, and fail when a pull request edits them by hand.
 
-**Refreshing the registers.** Run `npm run sync:portal`. It takes about two minutes. Review the difference, and update the counts in [dataset-register.md](dataset-register.md). `data/organisations.json` holds the English names of publishers. Add new ones there and run the command again.
+**Refreshing the registers.** Run `npm run sync:portal`. It takes a minute or two. Review the difference, and update the counts in [dataset-register.md](dataset-register.md). `data/organisations.json` holds the English names of publishers. Add new ones there and run the command again.
 
 **Checking the MCP server.** Compare the answer of `tools/list` with [data-portal-mcp.json](../data/data-portal-mcp.json), and update the file and the [guide](data-portal-mcp.md).
 

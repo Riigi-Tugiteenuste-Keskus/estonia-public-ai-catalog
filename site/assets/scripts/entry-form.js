@@ -1,5 +1,5 @@
 /** Contribution form: builds the entry file and hands it over to GitHub. */
-import { toEntry, toFile, toId } from './entry.js';
+import { isOneSentence, toEntry, toFile, toId } from './entry.js';
 import { copyText } from './site.js';
 
 const form = document.querySelector('#entry-form');
@@ -35,9 +35,37 @@ const readEntry = () =>
     today(),
   );
 
-function checkDescription() {
-  const field = form.elements.description;
-  field.setCustomValidity(/[.!?]\s+\p{Lu}/u.test(field.value) ? 'Use one sentence.' : '');
+/** What is wrong with a text as it goes into the file, where spaces at the ends do not count. */
+function problemOf(control, text) {
+  if (!text) return control.required ? 'Fill in this field.' : '';
+  if (text.length < control.minLength) return `Use at least ${control.minLength} characters.`;
+  if (control.maxLength > 0 && text.length > control.maxLength) {
+    return `Use up to ${control.maxLength} characters, counting the full stop.`;
+  }
+  return '';
+}
+
+/** Adds messages for answers that the browser would accept, but the catalog does not. */
+function checkAnswers(entry) {
+  for (const control of form.querySelectorAll('input[name], textarea[name]')) {
+    control.setCustomValidity(problemOf(control, entry[control.name] ?? ''));
+  }
+  const { description } = form.elements;
+  if (description.value && !isOneSentence(description.value))
+    description.setCustomValidity('Use one sentence.');
+
+  for (const row of form.querySelectorAll('[data-row]')) {
+    const inputs = [...row.querySelectorAll('input')];
+    const isPartial =
+      inputs.some((input) => input.value.trim()) && inputs.some((input) => !input.value.trim());
+    for (const input of inputs) {
+      const text = input.value.trim();
+      const isMissing = isPartial && !text;
+      input.setCustomValidity(
+        isMissing ? 'Fill in both fields, or leave both empty.' : problemOf(input, text),
+      );
+    }
+  }
 }
 
 function showDefinitions() {
@@ -47,10 +75,11 @@ function showDefinitions() {
 }
 
 function refresh() {
-  checkDescription();
+  const entry = readEntry();
+  checkAnswers(entry);
   showDefinitions();
   form.elements.id.placeholder = toId(form.elements.name.value) || 'made from the name';
-  preview.textContent = toFile(readEntry());
+  preview.textContent = toFile(entry);
 }
 
 /** GitHub opens its editor with the file filled in, and turns it into a pull request. */

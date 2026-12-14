@@ -25,6 +25,12 @@ function resolveLink(href, { source, root }) {
 }
 
 /**
+ * Leaves raw HTML in guides unrecognised, so that it is escaped and shown like any other text.
+ * Escaping it in the renderer is not enough, because marked prints the text inside some tags as it is.
+ */
+const WITHOUT_HTML = { html: () => undefined, tag: () => undefined };
+
+/**
  * Renders a guide from the repository.
  *
  * @param {string} markdown
@@ -34,6 +40,7 @@ function resolveLink(href, { source, root }) {
 export function renderGuide(markdown, options) {
   const sections = [];
   const marked = new Marked({
+    tokenizer: WITHOUT_HTML,
     renderer: {
       heading({ tokens, depth, text }) {
         const id = slugify(text);
@@ -42,9 +49,6 @@ export function renderGuide(markdown, options) {
       },
       link({ href, tokens }) {
         return `<a href="${escapeHtml(resolveLink(href, options))}">${this.parser.parseInline(tokens)}</a>`;
-      },
-      html({ text }) {
-        return escapeHtml(text);
       },
       code({ text }) {
         return `<div class="code" data-copy><pre tabindex="0"><code>${escapeHtml(text)}</code></pre></div>\n`;

@@ -19,6 +19,9 @@ import {
 
 const DATASET_SEARCH = '/api/v3/datasets/search';
 
+/** Share of datasets that may lack a match in the export. It was 2% in December 2026. */
+const MAX_UNMATCHED_SHARE = 0.1;
+
 const register = (name) => fromRoot('data', 'registers', name);
 const byId = (a, b) => (a.id < b.id ? -1 : 1);
 const byName = (a, b) => (a.name ?? a.title ?? '').localeCompare(b.name ?? b.title ?? '', 'en') || byId(a, b);
@@ -50,6 +53,9 @@ async function main() {
   console.log('export: downloading');
   const exportRecords = parseExport(await fetchExportXml());
   const { matches, counts: matched } = matchExport(searchRecords, exportRecords);
+  if (matched.unmatched > searchRecords.length * MAX_UNMATCHED_SHARE) {
+    throw new Error(`The export lacks ${matched.unmatched} datasets. The registers were left as they were.`);
+  }
   const { links, serviceIds } = linkServices(services, searchRecords);
 
   const context = { organisations, hvdIds, itsnapIds, serviceIds, links };

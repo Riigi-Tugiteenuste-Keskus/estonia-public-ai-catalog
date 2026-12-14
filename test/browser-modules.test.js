@@ -4,7 +4,7 @@ import { loadTaxonomy } from '../lib/catalog.js';
 import { readJson } from '../lib/files.js';
 import { fromRoot } from '../lib/paths.js';
 import { validateEntries } from '../lib/validate.js';
-import { toEntry, toFile, toId } from '../site/assets/scripts/entry.js';
+import { isOneSentence, toEntry, toFile, toId } from '../site/assets/scripts/entry.js';
 import { matchesTerms, normalize, toTerms } from '../site/assets/scripts/search.js';
 
 test('search ignores case and diacritics, and needs every word', () => {
@@ -22,41 +22,70 @@ test('identifiers come from names', () => {
   assert.doesNotMatch(toId('word '.repeat(40)), /-$/);
 });
 
-test('an answered form becomes a valid entry', async () => {
-  const entry = toEntry(
-    {
-      name: ' Sample  API ',
-      name_et: 'Sample API',
-      org: 'Example Board',
-      kind: 'data',
-      scope: 'state',
-      status: 'documented',
-      date: '',
-      url: 'https://example.org/',
-      description: 'Returns sample records for tests as JSON',
-      evidence: 'The guide of 1 December 2026 describes the API',
-      access: '',
-      license: '',
-      formats: 'JSON, CSV, JSON, ',
-      endpoints: [{ type: '', url: '' }],
-      sources: [
-        { title: 'Example Board: guide', url: 'https://example.org/guide' },
-        { title: '', url: '' },
-      ],
-    },
-    '2026-12-14',
+const ANSWERS = {
+  name: ' Sample  API ',
+  name_et: 'Sample API',
+  org: 'Example Board',
+  kind: 'data',
+  scope: 'state',
+  status: 'documented',
+  date: '',
+  url: 'https://example.org/',
+  description: 'Returns sample records for tests as JSON',
+  evidence: 'The guide of 1 December 2026 describes the API',
+  access: '',
+  license: '',
+  formats: 'JSON, CSV, JSON, ',
+  endpoints: [{ type: '', url: '' }],
+  sources: [
+    { title: 'Example Board: guide', url: 'https://example.org/guide' },
+    { title: '', url: '' },
+  ],
+};
+
+const schema = await readJson(fromRoot('schema', 'entry.schema.json'));
+const taxonomy = await loadTaxonomy();
+
+const problemsOf = (entry) =>
+  validateEntries(
+    [{ section: 'data-portal', file: `data/entries/data-portal/${entry.id}.json`, text: toFile(entry) }],
+    { schema, taxonomy, today: '2026-12-14' },
   );
+
+test('an answered form becomes a valid entry', () => {
+  const entry = toEntry(ANSWERS, '2026-12-14');
   assert.deepEqual([entry.id, entry.name, entry.name_et], ['sample-api', 'Sample API', undefined]);
   assert.deepEqual([entry.date, entry.access, entry.license], [null, null, null]);
   assert.deepEqual([entry.formats, entry.endpoints], [['JSON', 'CSV'], []]);
+  assert.deepEqual(problemsOf(entry), []);
+});
 
-  const problems = validateEntries(
-    [{ section: 'data-portal', file: 'data/entries/data-portal/sample-api.json', text: toFile(entry) }],
+test('texts end with one full stop, and MCP addresses get the expected type', () => {
+  const entry = toEntry(
     {
-      schema: await readJson(fromRoot('schema', 'entry.schema.json')),
-      taxonomy: await loadTaxonomy(),
-      today: '2026-12-14',
+      ...ANSWERS,
+      description: 'Returns sample records for tests as JSON!!',
+      access: 'Open to everyone. ',
+      endpoints: [{ type: 'mcp server', url: 'https://example.org/mcp' }],
     },
+    '2026-12-14',
   );
-  assert.deepEqual(problems, []);
+  assert.equal(entry.description, 'Returns sample records for tests as JSON.');
+  assert.equal(entry.access, 'Open to everyone.');
+  assert.deepEqual(entry.endpoints, [{ type: 'MCP', url: 'https://example.org/mcp' }]);
+  assert.deepEqual(problemsOf(entry), []);
+});
+
+test('addresses are encoded as the schema expects', () => {
+  const url = 'https://example.org/õppekava "2026"?q=jäätmed';
+  const entry = toEntry({ ...ANSWERS, url, sources: [{ title: 'Example Board: list', url }] }, '2026-12-14');
+  assert.equal(entry.url, 'https://example.org/%C3%B5ppekava%20%222026%22?q=j%C3%A4%C3%A4tmed');
+  assert.equal(entry.sources[0].url, entry.url);
+  assert.deepEqual(problemsOf(entry), []);
+  assert.notDeepEqual(problemsOf(toEntry({ ...ANSWERS, url: 'example.org' }, '2026-12-14')), []);
+});
+
+test('a description is one sentence', () => {
+  assert.ok(isOneSentence('Reads e.g. maps of andmed.eesti.ee and lists them.'));
+  assert.ok(!isOneSentence('Reads maps. It also lists them.'));
 });

@@ -1,4 +1,5 @@
 import { BRANCH, issueUrl, REPOSITORY_URL } from '../../lib/repository.js';
+import { MCP } from '../assets/scripts/entry.js';
 import { html, raw } from '../html.js';
 import { layout } from '../layout.js';
 
@@ -31,13 +32,29 @@ const choice = (
 <p class="field__hint" id="${name}-hint" aria-live="polite"></p></div>
 `;
 
-const row = (fields) => html`<div class="field-row" data-row>${fields.map(
-  ({ key, label, type, required }) => html`<label class="field"><span class="field__label">${label}</span>
-<input class="input" data-field="${key}" type="${type}"${required && raw(' required')}></label>`,
+/** Lengths and patterns of a property in the entry schema, as attributes of a control. */
+const limitsOf = ({ minLength, maxLength, pattern, format }) => ({
+  ...(minLength && { minlength: minLength }),
+  ...(maxLength && { maxlength: maxLength }),
+  // A pattern attribute has to match the whole text, while the one for addresses only covers the start.
+  ...(pattern && { pattern: format === 'uri' ? 'https?://.+' : pattern }),
+});
+
+/** Two controls that belong together, such as the title and the address of a source. */
+const pair = (fields) => html`<div class="field-row" data-row>${fields.map(
+  ({ name, label, ...attributes }) => html`<label class="field"><span class="field__label">${label}</span>
+<input class="input" data-field="${name}"${attributesOf(attributes)}></label>`,
 )}</div>
 `;
 
-export function renderContribute({ taxonomy }) {
+/** Suggestions for the type of a technical address. Other types can be typed in. */
+const ADDRESS_TYPES = [MCP, 'REST API', 'API', 'OpenAPI', 'Source code', 'Web app', 'File', 'WMS', 'WFS'];
+
+export function renderContribute({ taxonomy, schema }) {
+  const limits = Object.fromEntries(
+    Object.entries(schema.properties).map(([name, property]) => [name, limitsOf(property)]),
+  );
+  const { source, endpoint } = schema.$defs;
   return layout({
     path: 'contribute/',
     title: 'Add an entry',
@@ -51,11 +68,11 @@ export function renderContribute({ taxonomy }) {
 <form id="entry-form" data-repository="${REPOSITORY_URL}" data-branch="${BRANCH}">
 <fieldset>
 <legend>Item</legend>
-${field({ name: 'name', label: 'Name in English, or the product name', type: 'text', required: true, maxlength: 90 })}
-${field({ name: 'name_et', label: 'Estonian name, if different', type: 'text', lang: 'et', maxlength: 120 })}
-${field({ name: 'org', label: 'Responsible organisation or author', type: 'text', required: true, maxlength: 200 })}
-${field({ name: 'description', label: 'What it does', hint: 'One factual sentence of up to 180 characters.', required: true, minlength: 30, maxlength: 180, lines: 3 })}
-${field({ name: 'url', label: 'Main page', type: 'url', required: true, pattern: 'https?://.+', hint: 'Repository, project page or blog post.' })}
+${field({ name: 'name', label: 'Name in English, or the product name', type: 'text', required: true, ...limits.name })}
+${field({ name: 'name_et', label: 'Estonian name, if different', type: 'text', lang: 'et', ...limits.name_et })}
+${field({ name: 'org', label: 'Responsible organisation or author', type: 'text', required: true, ...limits.org })}
+${field({ name: 'description', label: 'What it does', hint: `One factual sentence of up to ${limits.description.maxlength} characters.`, required: true, lines: 3, ...limits.description })}
+${field({ name: 'url', label: 'Main page', type: 'url', required: true, hint: 'Repository, project page or blog post.', ...limits.url })}
 </fieldset>
 <fieldset>
 <legend>Classification</legend>
@@ -65,32 +82,39 @@ ${choice('kind', 'Type', taxonomy.kinds)}
 ${choice('status', 'Stage', taxonomy.statuses)}
 ${choice('scope', 'Scope', taxonomy.scopes)}
 </div>
-${field({ name: 'id', label: 'Identifier', type: 'text', pattern: '[a-z0-9]+(-[a-z0-9]+)*', maxlength: 60, hint: 'Lowercase English words joined by hyphens. Leave it empty to use the name.' })}
+${field({ name: 'id', label: 'Identifier', type: 'text', hint: 'Lowercase English words joined by hyphens. Leave it empty to use the name.', ...limits.id })}
 </fieldset>
 <fieldset>
 <legend>Evidence</legend>
-${field({ name: 'evidence', label: 'What the sources confirm', hint: 'Facts with dates. Name the stage that the sources support.', required: true, minlength: 20, lines: 4 })}
-${field({ name: 'date', label: 'Date of the evidence', type: 'text', inputmode: 'numeric', pattern: '[12][0-9]{3}(-[01][0-9](-[0-3][0-9])?)?', hint: 'YYYY, YYYY-MM or YYYY-MM-DD. Leave it empty when the source has no date.' })}
+${field({ name: 'evidence', label: 'What the sources confirm', hint: 'Facts with dates. Name the stage that the sources support.', required: true, lines: 4, ...limits.evidence })}
+${field({ name: 'date', label: 'Date of the evidence', type: 'text', inputmode: 'numeric', hint: 'YYYY, YYYY-MM or YYYY-MM-DD. Leave it empty when the source has no date.', ...limits.date })}
 <div class="rows" data-rows="sources">
 <p class="rows__title">Sources</p>
-${row([
-  { key: 'title', label: 'Publisher and title', type: 'text', required: true },
-  { key: 'url', label: 'Address', type: 'url', required: true },
+${pair([
+  {
+    name: 'title',
+    label: 'Publisher and title',
+    type: 'text',
+    required: true,
+    ...limitsOf(source.properties.title),
+  },
+  { name: 'url', label: 'Address', type: 'url', required: true, ...limitsOf(source.properties.url) },
 ])}<button class="button button--pearl" type="button" data-add="sources">Add a source</button>
 </div>
 </fieldset>
 <fieldset>
 <legend>Use</legend>
-${field({ name: 'access', label: 'Access and limits', hint: 'Who can use it, how, and with what limits. Leave it empty when the sources do not say.', lines: 4 })}
+${field({ name: 'access', label: 'Access and limits', hint: 'Who can use it, how, and with what limits. Leave it empty when the sources do not say.', lines: 4, ...limits.access })}
 ${field({ name: 'license', label: 'Licence', type: 'text', hint: 'As named by the source.' })}
 ${field({ name: 'formats', label: 'Formats', type: 'text', hint: 'Separated by commas, for example JSON, CSV.' })}
 <div class="rows" data-rows="endpoints">
 <p class="rows__title">Technical addresses</p>
-${row([
-  { key: 'type', label: 'Type, for example MCP or REST API', type: 'text' },
-  { key: 'url', label: 'Address', type: 'url' },
+${pair([
+  { name: 'type', label: 'Type', type: 'text', list: 'address-types', ...limitsOf(endpoint.properties.type) },
+  { name: 'url', label: 'Address', type: 'url', ...limitsOf(endpoint.properties.url) },
 ])}<button class="button button--pearl" type="button" data-add="endpoints">Add an address</button>
 </div>
+<datalist id="address-types">${ADDRESS_TYPES.map((type) => html`<option value="${type}"></option>`)}</datalist>
 </fieldset>
 <p class="actions actions--start"><button class="button" type="button" data-action="pull-request">Open a pull request</button> <button class="button button--ghost" type="button" data-action="issue">Send as an issue</button></p>
 </form>

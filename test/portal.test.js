@@ -2,8 +2,16 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadRegisters } from '../lib/catalog.js';
 import { parseExport } from '../lib/portal/export-parser.js';
-import { cleanText, linkServices, matchExport, toDataset } from '../lib/portal/registers.js';
-import { FACETS, TITLE } from '../site/assets/scripts/register-rows.js';
+import {
+  cleanText,
+  linkServices,
+  matchExport,
+  toDataService,
+  toDataset,
+  toInformationHolder,
+  toUsageStory,
+} from '../lib/portal/registers.js';
+import { FACETS, LINK, TITLE } from '../site/assets/scripts/register-rows.js';
 import { buildIndex, REGISTERS } from '../site/register-index.js';
 
 const EXPORT = `<OAI-PMH><ListRecords><record> <header> <identifier>oai:andmed.eesti.ee:export-1</identifier> </header> <metadata>
@@ -48,6 +56,19 @@ test('the export parser reads a record', () => {
   ]);
 });
 
+test('entities are decoded once', () => {
+  const address = 'https://example.org/?q=&amp;quot;a&amp;quot;&amp;amp;b=1';
+  const [record] = parseExport(EXPORT.replace('https://example.org/a?x=1&amp;y=2', address));
+  assert.equal(record.distributions[0].url, 'https://example.org/?q=&quot;a&quot;&amp;b=1');
+  assert.equal(parseExport(EXPORT.replace('a.csv', 'a &lt; b'))[0].distributions[0].title, 'a &lt; b');
+});
+
+test('an export that is not complete is an error', () => {
+  assert.throws(() => parseExport('<OAI-PMH><error code="badArgument">x</error></OAI-PMH>'), /badArgument/);
+  assert.throws(() => parseExport('<OAI-PMH><ListRecords></ListRecords></OAI-PMH>'), /no records/);
+  assert.throws(() => parseExport(`${EXPORT}<resumptionToken>next</resumptionToken>`), /in parts/);
+});
+
 test('records join by page, title and publisher when identifiers differ', () => {
   const { matches, counts } = matchExport([SEARCH_RECORD], parseExport(EXPORT));
   assert.deepEqual(counts, { by_identifier: 0, by_page_title_publisher: 1, unmatched: 0 });
@@ -75,6 +96,15 @@ test('records join by page, title and publisher when identifiers differ', () => 
 
 test('contact details do not reach the register', () => {
   assert.equal(cleanText(SEARCH_RECORD.dct_descriptionEn), 'Ask [email removed] for more.');
+  assert.equal(
+    cleanText('Küsi õie.mägi@tallinn.ee või jüri@äripäev.ee.'),
+    'Küsi [email removed] või [email removed].',
+  );
+  assert.equal(
+    cleanText('Saatke (mari.maasikas [ät] example.ee) or mari (at) example.org'),
+    'Saatke ([email removed]) or [email removed]',
+  );
+  assert.equal(cleanText('Meet at example.org [at 10.30]'), 'Meet at example.org [at 10.30]');
   const dataset = toDataset(SEARCH_RECORD, undefined, {
     organisations: {},
     hvdIds: new Set(),
@@ -87,7 +117,11 @@ test('contact details do not reach the register', () => {
 test('committed registers have no email addresses and match the snapshot', async () => {
   const registers = await loadRegisters();
   const { snapshot, ...records } = registers;
-  assert.doesNotMatch(JSON.stringify(records), /[\w.%+-]+@[\w-]+\.[a-z]{2,}/i);
+  for (const [name, register] of Object.entries(records)) {
+    const text = JSON.stringify(register);
+    assert.doesNotMatch(text, /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+\.\p{L}{2,}/u, name);
+    assert.doesNotMatch(text, /\p{L}\s*[[({]\s*(?:at|ät|@)\s*[\])}]\s*\p{L}/iu, name);
+  }
   assert.equal(records.datasets.length, snapshot.records.datasets);
   assert.equal(records.dataServices.length, snapshot.records.data_services);
   assert.equal(records.informationHolders.length, snapshot.records.information_holders);
@@ -101,9 +135,84 @@ test('search indexes keep every record and point to existing values', async () =
     assert.equal(index.rows.length, registers[name].length);
     for (const row of index.rows) {
       assert.ok(row[TITLE], `${name} has a row without a title`);
+      if (row[LINK]) assert.match(index.baseUrl + row[LINK], /^https?:\/\//, `${name}: ${row[TITLE]}`);
       index.facets.forEach((facet, position) => {
         for (const value of row[FACETS + position]) assert.ok(facet.values[value], `${name} ${facet.name}`);
+        // Filters compare whole values, and spaces at the ends are lost in the address.
+        for (const value of facet.values) assert.equal(value, value.trim(), `${name} ${facet.name}`);
       });
     }
   }
+});
+
+test('a register cannot link to anything but web pages', () => {
+  const record = { register: 'kratid', title: 'Sample', project_url: 'javascript:alert(1)' };
+  assert.throws(() => buildIndex(REGISTERS.aiUseCases, [record]), /"Sample" links to javascript:/);
+});
+
+test('services, holders and stories get English names and public addresses', () => {
+  const organisations = { Statistikaamet: 'Statistics Estonia' };
+  const service = toDataService(
+    {
+      id: 's',
+      title: 'Teenus',
+      titleEn: 'Service',
+      updatedAt: '2026-12-11T16:42:46.013Z',
+      organizationName: 'Statistikaamet',
+      licence: { code: 'CC_BY_4.0' },
+      serviceEndpoints: [{ endpointUrl: 'https://example.org/api' }],
+      serviceEndpointDescriptions: [],
+      serviceQualityUrls: ['https://example.org/docs'],
+      relatedDatasets: [{ id: 'd', slug: 'andmed', title: 'Andmed', titleEn: 'Data' }],
+      contactPoint: { name: 'Mari Maasikas' },
+    },
+    { organisations, links: new Map([['s/d', 'catalog-d']]) },
+  );
+  assert.deepEqual(service, {
+    id: 's',
+    title: 'Service',
+    title_et: 'Teenus',
+    publisher: 'Statistics Estonia',
+    publisher_et: 'Statistikaamet',
+    updated: '2026-12-11',
+    license: 'CC_BY_4.0',
+    endpoints: ['https://example.org/api'],
+    documentation: ['https://example.org/docs'],
+    datasets: [
+      { id: 'catalog-d', title: 'Data', title_et: 'Andmed', url: 'https://andmed.eesti.ee/datasets/andmed' },
+    ],
+  });
+
+  const holder = toInformationHolder(
+    {
+      id: 'h',
+      name: ' Statistikaamet ',
+      slug: 'statistikaamet',
+      description: '',
+      datasetCount: 2,
+      usageStoryCount: 0,
+    },
+    { organisations },
+  );
+  assert.deepEqual(
+    [holder.name, holder.name_et, holder.datasets],
+    ['Statistics Estonia', 'Statistikaamet', 2],
+  );
+  assert.equal(holder.url, 'https://andmed.eesti.ee/information-holders/statistikaamet');
+
+  const story = toUsageStory(
+    {
+      id: 'u',
+      name: 'Lugu',
+      nameEn: 'Story',
+      description: 'Kirjeldus',
+      descriptionEn: 'Text',
+      slug: 'lugu',
+      organizationName: 'Uus Asutus',
+      organizationNameEn: 'New Board',
+      themes: [{ nameEn: 'Environment' }],
+    },
+    { organisations },
+  );
+  assert.deepEqual([story.title, story.publisher, story.themes], ['Story', 'New Board', ['Environment']]);
 });

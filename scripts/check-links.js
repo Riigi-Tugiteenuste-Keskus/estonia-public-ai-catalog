@@ -7,12 +7,10 @@
  */
 import { appendFile, readdir, readFile } from 'node:fs/promises';
 import { loadCatalog } from '../lib/catalog.js';
-import { checkLink, collectLinks, forEachByHost } from '../lib/links.js';
+import { checkLinks, collectLinks } from '../lib/links.js';
 import { table } from '../lib/markdown.js';
 import { fromRoot } from '../lib/paths.js';
 import { REPOSITORY_URL, SITE_URL } from '../lib/repository.js';
-
-const HOSTS_AT_ONCE = 16;
 
 /** The site and the repository are tested separately, and may not be public yet. */
 const OWN_ADDRESSES = [SITE_URL, REPOSITORY_URL];
@@ -27,18 +25,23 @@ const { entries } = await loadCatalog();
 const links = collectLinks({ entries, documents });
 const urls = [...links.keys()].filter((url) => !OWN_ADDRESSES.some((own) => url.startsWith(own)));
 
-const results = { ok: [], refused: [], broken: [] };
-await forEachByHost(urls, HOSTS_AT_ONCE, async (url) => {
-  const { state, detail } = await checkLink(url);
-  results[state].push([url, detail, links.get(url).join(', ')]);
-});
+const results = await checkLinks(urls);
+
+const rowsOf = (state) =>
+  results
+    .filter((result) => result.state === state)
+    .map(({ url, detail }) => [url, detail, links.get(url).join(', ')])
+    .sort();
+const broken = rowsOf('broken');
+const refused = rowsOf('refused');
+
+const section = (title, rows) =>
+  rows.length > 0 && `## ${title}\n\n${table(['Address', 'Result', 'Used in'], rows)}`;
 
 const report = [
-  `${urls.length} links: ${results.ok.length} answer, ${results.refused.length} refuse automated requests, ${results.broken.length} are broken.`,
-  results.broken.length > 0 &&
-    `## Broken\n\n${table(['Address', 'Result', 'Used in'], results.broken.sort())}`,
-  results.refused.length > 0 &&
-    `## Refused\n\n${table(['Address', 'Result', 'Used in'], results.refused.sort())}`,
+  `${urls.length} links: ${rowsOf('ok').length} answer, ${refused.length} refuse automated requests, ${broken.length} are broken.`,
+  section('Broken', broken),
+  section('Refused', refused),
 ]
   .filter(Boolean)
   .join('\n\n');
@@ -46,4 +49,4 @@ const report = [
 console.log(report);
 if (process.env.GITHUB_STEP_SUMMARY)
   await appendFile(process.env.GITHUB_STEP_SUMMARY, `# Links\n\n${report}\n`);
-if (results.broken.length > 0) process.exitCode = 1;
+if (broken.length > 0) process.exitCode = 1;

@@ -21,19 +21,27 @@ status.className = 'visually-hidden';
 status.setAttribute('role', 'status');
 document.querySelector('main').append(status);
 
-/** Copies text and confirms it on the button for two seconds. */
+const CONFIRMATION_MS = 2000;
+
+/** Buttons that show a confirmation now, with the label and the timer that restores it. */
+const confirming = new Map();
+
+/** Copies text and confirms it on the button for a moment. */
 export async function copyText(text, button) {
-  const label = [...button.childNodes];
   const result = await navigator.clipboard.writeText(text).then(
     () => 'Copied',
     () => 'Select and copy',
   );
+  const { label = [...button.childNodes], timer } = confirming.get(button) ?? {};
+  clearTimeout(timer);
   button.replaceChildren(result);
   status.textContent = result;
-  setTimeout(() => {
+  const restore = () => {
     button.replaceChildren(...label);
     status.textContent = '';
-  }, 2000);
+    confirming.delete(button);
+  };
+  confirming.set(button, { label, timer: setTimeout(restore, CONFIRMATION_MS) });
 }
 
 for (const block of document.querySelectorAll('[data-copy]')) {

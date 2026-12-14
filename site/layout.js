@@ -1,4 +1,5 @@
 import { REPOSITORY_URL, SITE_URL, TITLE } from '../lib/repository.js';
+import { openExternalLinksInNewTab } from './external-links.js';
 import { html, raw } from './html.js';
 
 /** The site loads nothing from other hosts and runs no inline code. */
@@ -94,7 +95,7 @@ export function layout(page) {
       }).replaceAll('<', '\\u003c')}</script>`,
     );
 
-  return html`<!DOCTYPE html>
+  const document = html`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -154,5 +155,6 @@ ${FOOTER.map(
 </footer>
 </body>
 </html>
-`.toString();
+`;
+  return openExternalLinksInNewTab(document.toString());
 }

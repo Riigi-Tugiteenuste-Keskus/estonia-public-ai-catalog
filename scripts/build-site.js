@@ -7,11 +7,13 @@
  */
 import { cp, readFile, rm } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { formatProblem } from '../lib/annotations.js';
 import { loadCatalog, loadRegisters, loadReports } from '../lib/catalog.js';
 import { toCatalogJson, toCsv, toLlmsTxt } from '../lib/exports.js';
-import { writeText } from '../lib/files.js';
+import { readJson, writeText } from '../lib/files.js';
 import { fromRoot } from '../lib/paths.js';
 import { SITE_URL } from '../lib/repository.js';
+import { validateRepository } from '../lib/validate.js';
 import { renderCatalog } from '../site/pages/catalog.js';
 import { renderContribute } from '../site/pages/contribute.js';
 import { renderEntry } from '../site/pages/entry.js';
@@ -22,6 +24,13 @@ import { renderRegister, renderRegistersOverview } from '../site/pages/registers
 import { buildIndex, REGISTERS } from '../site/register-index.js';
 
 export const OUTPUT = fromRoot('_site');
+
+/** Data files that the site offers for download. They are copied by name, so that no other file is published. */
+const DOWNLOADS = new Map([
+  ['schema/entry.schema.json', 'schema/entry.schema.json'],
+  ['data/registers/snapshot.json', 'registers/snapshot.json'],
+  ...Object.values(REGISTERS).map(({ file }) => [`data/registers/${file}`, `registers/${file}`]),
+]);
 
 async function renderPages(context, guides, output) {
   const pages = new Map([
@@ -47,16 +56,26 @@ ${[...paths].map((path) => `<url><loc>${SITE_URL}${path}</loc></url>`).join('\n'
 </urlset>
 `;
 
+/** Identifiers become folders, so nothing is written before the entries are known to be valid. */
+async function assertValid() {
+  const { problems } = await validateRepository();
+  if (problems.length === 0) return;
+  const list = problems.map((problem) => formatProblem(problem, false)).join('\n');
+  throw new Error(`The site was not built, because of these problems:\n${list}`);
+}
+
 /** @param {string} [folder] Folder for the site. Its previous content is deleted. */
 export async function buildSite(folder = OUTPUT) {
+  await assertValid();
   const output = (file) => `${folder}/${file}`;
-  const [catalog, reports, registers, map] = await Promise.all([
+  const [catalog, reports, registers, schema, map] = await Promise.all([
     loadCatalog(),
     loadReports(),
     loadRegisters(),
+    readJson(fromRoot('schema', 'entry.schema.json')),
     readFile(fromRoot('site', 'images', 'estonia-map.svg'), 'utf8'),
   ]);
-  const context = { ...catalog, reports, registers, map };
+  const context = { ...catalog, reports, registers, schema, map };
   const guides = await Promise.all(
     GUIDES.map(async (slug) => readGuide(slug, await readFile(fromRoot('docs', `${slug}.md`), 'utf8'))),
   );
@@ -65,11 +84,7 @@ export async function buildSite(folder = OUTPUT) {
   await rm(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   await Promise.all([
     cp(fromRoot('site', 'assets'), output('assets'), { recursive: true }),
-    cp(fromRoot('schema'), output('schema'), { recursive: true }),
-    cp(fromRoot('data', 'registers'), output('registers'), {
-      recursive: true,
-      filter: (file) => !file.endsWith('.md'),
-    }),
+    ...[...DOWNLOADS].map(([file, target]) => cp(fromRoot(file), output(target))),
   ]);
   await cp(fromRoot('.github', 'assets', 'social-preview.png'), output('assets/social-preview.png'));
 

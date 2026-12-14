@@ -99,15 +99,40 @@ test('pages load nothing from other hosts and have no inline code', () => {
   }
 });
 
-test('download files are published', () => {
-  for (const file of [
-    'catalog.json',
+test('the site has its pages and downloads, and no other files', async () => {
+  const sitemap = await readFile(path.join(folder, 'sitemap.xml'), 'utf8');
+  const addresses = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) =>
+    url.slice(SITE_URL.length),
+  );
+  assert.deepEqual([...pages.keys()].sort(), [...addresses, '404.html'].sort());
+
+  const others = [...files].filter((file) => !file.endsWith('.html') && !file.startsWith('assets/'));
+  assert.deepEqual(others.sort(), [
     'catalog.csv',
+    'catalog.json',
     'llms.txt',
-    'sitemap.xml',
-    '404.html',
+    'registers/ai-use-cases.json',
+    'registers/ai-use-cases/index.json',
+    'registers/data-services.json',
+    'registers/data-services/index.json',
+    'registers/datasets.jsonl',
+    'registers/datasets/index.json',
+    'registers/information-holders.json',
+    'registers/information-holders/index.json',
+    'registers/snapshot.json',
+    'registers/usage-stories.json',
+    'registers/usage-stories/index.json',
     'schema/entry.schema.json',
-  ]) {
-    assert.ok(files.has(file), file);
+    'sitemap.xml',
+  ]);
+});
+
+test('links to other sites open in a new tab, and links within the site do not', () => {
+  for (const [address, page] of pages) {
+    for (const [tag] of page.matchAll(/<a [^>]*>/g)) {
+      const { origin } = new URL(attributes(tag, 'href')[0], base);
+      const opensNewTab = tag.includes(' target="_blank" rel="noopener"');
+      assert.equal(opensNewTab, origin !== base.origin, `${address}: ${tag}`);
+    }
   }
 });

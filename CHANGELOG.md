@@ -2,6 +2,16 @@
 
 Changes to the structure of the data, the site and the registers. Changes to single entries are in the commit history.
 
+## 1.0.1 - 2026-12-14
+
+- Links to other sites open in a new tab.
+- Filters of the registers use names in the address, so that shared links survive a refresh.
+- The contribution form has the same limits as the checks, and points out half-filled rows.
+- Register pages keep what is typed while they load, and say when the register could not be loaded.
+- A refresh of the registers stops when the data portal returns incomplete data.
+- Raw HTML in guides is shown as text, and only known data files are published.
+- Email addresses written in the form "name [at] example.org" are removed from the registers.
+
 ## 1.0.0 - 2026-12-14
 
 First public release.

@@ -3,7 +3,6 @@
 *.png binary
 *.woff2 binary
 
-# Collapsed in pull requests, because they are built from other files or taken from other registers.
+# Collapsed in pull requests, because they are built from other files. A check compares them with the source.
 catalog/** linguist-generated
-data/registers/** linguist-generated
 package-lock.json linguist-generated

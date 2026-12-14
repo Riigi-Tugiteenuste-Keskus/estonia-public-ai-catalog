@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 /**
- * Builds the site and serves it under the same path as GitHub Pages.
+ * Builds the site and serves it to this computer, under the same path as GitHub Pages.
+ * It is a preview for development. GitHub Pages serves the public site over HTTPS.
  *
  * Usage: npm start
  * PORT changes the port, 4173 by default.
  */
-import { createReadStream } from 'node:fs';
-import { stat } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import path from 'node:path';
-import { pipeline } from 'node:stream';
-import { createGzip } from 'node:zlib';
+import { gzipSync } from 'node:zlib';
 import { SITE_URL } from '../lib/repository.js';
 import { buildSite, OUTPUT } from './build-site.js';
 
@@ -28,45 +27,54 @@ const TYPES = {
   '.xml': 'application/xml; charset=utf-8',
 };
 
-const base = new URL(SITE_URL).pathname;
+/** Types that are compressed already. The others are sent compressed, as GitHub Pages does. */
+const COMPRESSED = new Set(['.png', '.woff2']);
+
+const HOST = 'localhost';
 const port = Number(process.env.PORT ?? 4173);
+const base = new URL(SITE_URL).pathname;
 
-/** Finds the file for a request, or null. Addresses outside the output folder are rejected. */
-async function findFile(pathname) {
-  if (!pathname.startsWith(base)) return null;
-  const file = path.join(OUTPUT, decodeAddress(pathname.slice(base.length)));
-  if (file !== OUTPUT && !file.startsWith(OUTPUT + path.sep)) return null;
-  const target = pathname.endsWith('/') ? path.join(file, 'index.html') : file;
-  const info = await stat(target).catch(() => null);
-  return info?.isFile() ? target : null;
-}
-
-/** Decodes %20 and the like. A malformed address is used as it is, and leads to the 404 page. */
-function decodeAddress(address) {
-  try {
-    return decodeURIComponent(address);
-  } catch {
-    return address;
+/**
+ * Reads every file of the built site. Requests are only compared with the addresses of these files and
+ * never become file paths, so nothing outside the site can be requested.
+ */
+async function loadFiles() {
+  const files = [];
+  for (const entry of await readdir(OUTPUT, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile()) continue;
+    const file = path.join(entry.parentPath, entry.name);
+    const extension = path.extname(file);
+    const address = path.relative(OUTPUT, file).split(path.sep).join('/');
+    const body = await readFile(file);
+    files.push({
+      address: base + address.replace(/(^|\/)index\.html$/, '$1'),
+      type: TYPES[extension] ?? 'application/octet-stream',
+      body,
+      zipped: COMPRESSED.has(extension) ? null : gzipSync(body),
+    });
   }
+  return files;
 }
 
-const server = createServer(async (request, response) => {
-  const { pathname } = new URL(request.url, 'http://localhost');
-  if (pathname === '/') {
+console.log(`Built ${await buildSite()} pages.`);
+const files = await loadFiles();
+const notFound = files.find(({ address }) => address === `${base}404.html`);
+
+const server = createServer((request, response) => {
+  const [requested] = request.url.split('?');
+  if (requested === '/') {
     response.writeHead(302, { location: base }).end();
     return;
   }
-  const found = await findFile(pathname);
-  const file = found ?? path.join(OUTPUT, '404.html');
-  const headers = {
-    'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream',
+  const file = files.find(({ address }) => address === requested) ?? notFound;
+  const { type, body, zipped } = file;
+  const useZipped = zipped && /\bgzip\b/.test(request.headers['accept-encoding']);
+  response.writeHead(file === notFound ? 404 : 200, {
+    'content-type': type,
     'cache-control': 'no-store',
-  };
-  const compress = /\bgzip\b/.test(request.headers['accept-encoding'] ?? '') && !/\.(png|woff2)$/.test(file);
-  if (compress) headers['content-encoding'] = 'gzip';
-  response.writeHead(found ? 200 : 404, headers);
-  const streams = [createReadStream(file), ...(compress ? [createGzip()] : []), response];
-  pipeline(streams, () => {});
+    ...(useZipped && { 'content-encoding': 'gzip' }),
+  });
+  response.end(useZipped ? zipped : body);
 });
 
 server.on('error', (error) => {
@@ -75,5 +83,4 @@ server.on('error', (error) => {
   process.exitCode = 1;
 });
 
-console.log(`Built ${await buildSite()} pages.`);
-server.listen(port, 'localhost', () => console.log(`http://localhost:${port}${base}`));
+server.listen(port, HOST, () => console.log(`http://${HOST}:${port}${base}`));

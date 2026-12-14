@@ -51,10 +51,7 @@ ${filters.map(({ name, label, all, values, counts }) =>
     name,
     label,
     all,
-    options: values.map((value, position) => [
-      String(position),
-      `${value} (${formatNumber(counts[position])})`,
-    ]),
+    options: values.map((value, position) => [value, `${value} (${formatNumber(counts[position])})`]),
   }),
 )}</div>
 </form>

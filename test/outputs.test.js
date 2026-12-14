@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { formatProblem } from '../lib/annotations.js';
 import { loadCatalog, loadReports } from '../lib/catalog.js';
-import { toCatalogJson, toCsv } from '../lib/exports.js';
-import { fillGeneratedBlocks, table } from '../lib/markdown.js';
+import { toCatalogJson, toCsv, toLlmsTxt } from '../lib/exports.js';
+import { fillGeneratedBlocks, renderIndexPage, renderSectionPage, table } from '../lib/markdown.js';
 import { formatDate, slugify } from '../lib/text.js';
+import { openExternalLinksInNewTab } from '../site/external-links.js';
 import { html } from '../site/html.js';
+import { renderGuide } from '../site/markdown.js';
 
 const catalog = await loadCatalog();
 const context = { ...catalog, ...(await loadReports()) };
@@ -48,6 +51,11 @@ test('CSV quotes cells and disarms formulas', () => {
   assert.ok(row.includes(",'@example,"));
 });
 
+test('CSV disarms formulas after a semicolon, where some spreadsheets start a new cell', () => {
+  const entry = { ...catalog.entries[0], evidence: 'Open; =1+1;@x;\t-2; a-b; +372' };
+  assert.ok(toCsv({ entries: [entry] }).includes("Open; '=1+1;'@x;\t'-2; a-b; '+372"));
+});
+
 test('templates escape values and keep nested markup', () => {
   const list = ['<b>', '"q"'].map((text) => html`<li title="${text}">${text}</li>`);
   assert.equal(
@@ -66,4 +74,73 @@ test('dates keep the precision of the source', () => {
 test('heading anchors match the ones of GitHub', () => {
   assert.equal(slugify('One query, step by step'), 'one-query-step-by-step');
   assert.equal(slugify('What is in the "Bürokratt" list?'), 'what-is-in-the-bürokratt-list');
+});
+
+test('every entry is in the list of its topic and in the index', () => {
+  const index = renderIndexPage(context);
+  const pages = Object.keys(catalog.taxonomy.sections).map((section) => renderSectionPage(section, context));
+  for (const { id, url, description } of catalog.entries) {
+    assert.ok(index.includes(`](${url}) - ${description}`), `${id} is missing in the index`);
+    assert.equal(pages.filter((page) => page.includes(`/catalog/${id}/)`)).length, 1, id);
+  }
+});
+
+test('llms.txt names every MCP server with a public address', () => {
+  const text = toLlmsTxt(catalog, [{ slug: 'data-model', title: 'Data model' }]);
+  const addresses = catalog.entries
+    .filter((entry) => entry.kind === 'mcp')
+    .flatMap((entry) => entry.endpoints.filter((endpoint) => endpoint.type === 'MCP'));
+  assert.ok(addresses.length >= 7);
+  for (const { url } of addresses) assert.ok(text.includes(`: ${url} (`), url);
+});
+
+test('problems cannot start workflow commands of their own', () => {
+  const problem = { file: 'data/entries/a,b.json', message: 'unknown field "x\n::set-env name=A::1"' };
+  assert.equal(
+    formatProblem(problem, true),
+    '::error file=data/entries/a%2Cb.json::unknown field "x%0A::set-env name=A::1"',
+  );
+  assert.equal(formatProblem({ file: 'a.json', message: 'wrong' }, false), 'a.json: wrong');
+});
+
+test('guides show raw HTML as text and link only to web pages', () => {
+  const hostile = [
+    'Text <img src=x onerror=alert(1)> and [link](javascript:alert(1))',
+    '<script>alert(1)</script>',
+    '<kbd>Ctrl <meta/http-equiv=refresh content=0;url=//example.org/></kbd>',
+    '- <code><img/src=x></code>',
+    '| A |\n| --- |\n| <pre><iframe/src=//example.org></pre> |',
+    '## <kbd><svg/onload=alert(1)></kbd>',
+  ];
+  const written = [
+    'a',
+    'code',
+    'h2',
+    'li',
+    'p',
+    'section',
+    'table',
+    'tbody',
+    'td',
+    'th',
+    'thead',
+    'tr',
+    'ul',
+  ];
+  for (const markdown of hostile) {
+    const { body } = renderGuide(`# Title\n\n${markdown}\n`, { source: 'docs/test.md', root: '../../' });
+    const tags = [...body.matchAll(/<\/?([a-z][^\s>]*)/gi)].map(([, name]) => name);
+    const foreign = tags.filter((name) => !written.includes(name));
+    assert.deepEqual(foreign, [], markdown);
+    assert.doesNotMatch(body, /href="(?!https:)/, markdown);
+  }
+});
+
+test('only links to other sites open in a new tab', () => {
+  const page =
+    '<a class="button" href="https://example.org/?a=1&amp;b=2">x</a><a href="../catalog/">y</a><link rel="canonical" href="https://example.org/">';
+  assert.equal(
+    openExternalLinksInNewTab(page),
+    '<a target="_blank" rel="noopener" class="button" href="https://example.org/?a=1&amp;b=2">x</a><a href="../catalog/">y</a><link rel="canonical" href="https://example.org/">',
+  );
 });
