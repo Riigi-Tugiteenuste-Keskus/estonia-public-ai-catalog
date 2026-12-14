@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question about the Estonian data portal
+    url: https://abi.ria.ee/teabevarav
+    about: RIA answers questions about the portal, its MCP server and its datasets.
+  - name: Security problem or personal data in the catalog
+    url: https://github.com/Riigi-Tugiteenuste-Keskus/estonia-public-ai-catalog/security/advisories/new
+    about: Report it privately to the maintainer.

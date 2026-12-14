@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tallinn-building-permit-agent",
+  "name": "AI agent pilot integrated with the building register",
+  "name_et": "Ehitisregistriga integreeritud AI-agendi piloot",
+  "org": "Tallinn City Government, Tehisintellekt OÜ",
+  "kind": "agent",
+  "scope": "local",
+  "status": "pilot",
+  "date": "2026-06-19",
+  "checked": "2026-12-14",
+  "url": "https://www.tallinn.ee/et/tallinnovatsioon/testimisprojektid",
+  "description": "Agent for city officials, connected to the building register, that validates building permit applications and drafts design conditions.",
+  "evidence": "Tallinn's test projects page, changed on 19 June 2026, says Tehisintellekt OÜ is developing and piloting the agent in the city government. The page gives no measured time savings.",
+  "access": "Used in a city government pilot. No public agent API or licence for application data is published.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Tallinn: test projects",
+      "url": "https://www.tallinn.ee/et/tallinnovatsioon/testimisprojektid"
+    }
+  ]
+}

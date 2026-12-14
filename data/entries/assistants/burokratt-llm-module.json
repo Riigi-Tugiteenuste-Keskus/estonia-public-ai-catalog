@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "burokratt-llm-module",
+  "name": "Bürokratt LLM Module",
+  "name_et": "Bürokrati keelemoodul (LLM Module)",
+  "org": "Information System Authority (RIA) and Bürokratt development partners",
+  "kind": "agent",
+  "scope": "state",
+  "status": "documented",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://github.com/buerokratt/LLM-Module",
+  "description": "Module that classifies a user question and routes it to conversation, knowledge base retrieval, a service call, API tools or an out-of-domain refusal.",
+  "evidence": "The README of the official public source code documents separate Service, Context, RAG, API Tool and Out-of-Domain workflows and their switches. It does not show a named public institution completing a real transaction for a citizen through tool use.",
+  "access": "Developers can install the module from public source code. The institution configures the model provider, knowledge base, services, API tools and guardrails. The documentation gives no ready-to-use central API address.",
+  "license": null,
+  "formats": [
+    "JSON",
+    "YAML"
+  ],
+  "endpoints": [
+    {
+      "type": "Source code",
+      "url": "https://github.com/buerokratt/LLM-Module"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RIA, Bürokratt: LLM Module repository",
+      "url": "https://github.com/buerokratt/LLM-Module"
+    },
+    {
+      "title": "RIA, Bürokratt: API tool calling, architecture and implementation",
+      "url": "https://github.com/buerokratt/LLM-Module/blob/main/docs/API_TOOL_CALLING.md"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "dynamic-line-rating-pilot",
+  "name": "Dynamic line rating pilot (DLR)",
+  "name_et": "Elektriliinide dünaamilise läbilaskevõime piloot (DLR)",
+  "org": "Elering, Gridraven",
+  "kind": "ai",
+  "scope": "public",
+  "status": "historical",
+  "date": "2025-01-23",
+  "checked": "2026-12-14",
+  "url": "https://www.gridraven.com/resources/news/customers/estonia-full-network",
+  "description": "Machine learning weather models that forecast the permitted load of power lines from local weather conditions.",
+  "evidence": "Results published by Gridraven on 23 January 2025 checked forecasts for an Elering 110 kV line at eight measuring points up to 48 hours ahead. From September to November 2024 the forecast line capacity was one third higher than with the earlier method. A notice of 3 November 2024 described a pilot covering a 5500 km network.",
+  "access": "Working tool of the grid operator in a pilot. The result concerns the forecast capacity of the test line, not a proven increase in transmission across the network. The sources publish no pilot API.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Gridraven: Dynamic ratings on Estonia's full network",
+      "url": "https://www.gridraven.com/resources/news/customers/estonia-full-network"
+    },
+    {
+      "title": "Gridraven: Expansion to the United States and 4 million euro funding",
+      "url": "https://www.gridraven.com/resources/news/press/gridraven-expands-to-the-united-states-and-secures-eu4-million-funding"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "keta-language-data-infrastructure",
+  "name": "Research infrastructure for language data (KeTa)",
+  "name_et": "Keeleandmete Teadustaristu (KeTa)",
+  "org": "Institute of the Estonian Language, University of Tartu, Tallinn University of Technology, Estonian Literary Museum",
+  "kind": "infra",
+  "scope": "public",
+  "status": "development",
+  "date": "2026-12-03",
+  "checked": "2026-12-14",
+  "url": "https://eki.ee/teadus-ja-arendustegevus/teadustaristu/",
+  "description": "Infrastructure for collecting, preserving, sharing and reusing Estonian language data, including for training and evaluating language models.",
+  "evidence": "An EKI article of 3 December 2026 confirms that EKI coordinates the development of KeTa. The official description says the central repository is under development, the funded period runs from 1 January 2025 to 31 December 2029, and the consortium belongs to the CLARIN ERIC network.",
+  "access": "Services and resources are aimed at researchers, students, companies and others. The sources describe no single public API or common licence for all data, so access and reuse rights must be checked per resource. The repository is not presented as a finished open data service.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "EKI: research infrastructure for language data",
+      "url": "https://eki.ee/teadus-ja-arendustegevus/teadustaristu/"
+    },
+    {
+      "title": "EKI: A small language makes AI that reads piece by piece work harder",
+      "url": "https://eki.ee/uudis/vaikekeel-sunnib-tukkhaaval-lugevat-tehisaru-rohkem-pingutama/"
+    }
+  ]
+}

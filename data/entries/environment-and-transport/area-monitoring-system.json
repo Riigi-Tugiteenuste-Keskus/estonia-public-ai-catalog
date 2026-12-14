@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "area-monitoring-system",
+  "name": "Area monitoring system",
+  "name_et": "Pinnaseiresüsteem",
+  "org": "Agricultural Registers and Information Board (PRIA)",
+  "kind": "ai",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-04-09",
+  "checked": "2026-12-14",
+  "url": "https://www.pria.ee/infokeskus/pinnaseiresusteem",
+  "description": "Analyses Sentinel-1 and Sentinel-2 image time series and declared field boundaries to check compliance with area-based support rules.",
+  "evidence": "According to the PRIA guide updated on 9 April 2026, monitoring covers 100% of farmland in applications for area-based and animal-based rural development support. A possible mismatch leads to a photo task or an on-site check. PRIA described machine learning in an earlier mowing detection application on 19 June 2019.",
+  "access": "Working tool for processing PRIA support. Applicants enter field data in e-PRIA and may get a photo task. Satellite monitoring does not measure field area or always find the exact date of an activity.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "PRIA: area monitoring system and photo monitoring",
+      "url": "https://www.pria.ee/infokeskus/pinnaseiresusteem"
+    },
+    {
+      "title": "PRIA: Satellite service for monitoring grassland maintenance",
+      "url": "https://www.pria.ee/uudised/pria-kasutab-rohumaade-hooldamise-jalgimiseks-satelliiditeenust"
+    }
+  ]
+}

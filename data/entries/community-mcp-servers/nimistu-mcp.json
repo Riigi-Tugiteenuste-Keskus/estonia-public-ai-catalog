@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "nimistu-mcp",
+  "name": "Nimistu MCP",
+  "org": "Nimistu MTÜ",
+  "kind": "mcp",
+  "scope": "community",
+  "status": "pilot",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://nimistu.ee/mcp",
+  "description": "Read-only queries about Estonian companies, links between people and companies, business activities and trademarks.",
+  "evidence": "The provider labels the interface a beta version and documents a Streamable HTTP connection. The server answered an MCP initialize request with HTTP 200 on 14 December 2026.",
+  "access": "Read-only, without an API key. Requests go to the Nimistu service, not directly to RIK.",
+  "license": null,
+  "formats": [
+    "Streamable HTTP"
+  ],
+  "endpoints": [
+    {
+      "type": "MCP",
+      "url": "https://nimistu.ee/api/mcp"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nimistu MTÜ: Nimistu MCP",
+      "url": "https://nimistu.ee/mcp"
+    }
+  ]
+}

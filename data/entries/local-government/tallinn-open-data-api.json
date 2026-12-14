@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tallinn-open-data-api",
+  "name": "Tallinn universal open data API",
+  "name_et": "Tallinna universaalne avaandmete API",
+  "org": "City of Tallinn",
+  "kind": "data",
+  "scope": "local",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://avaandmed.tallinn.ee/",
+  "description": "GET interface that returns chosen columns and filtered rows from Tallinn's open data tables as JSON.",
+  "evidence": "The public service guide and OpenAPI document describe the /data/ request and JSON response, with at most 1000 rows per page. The documents carry no publication date.",
+  "access": "Public HTTP interface that requires the table parameter. Five simultaneous requests and 20 seconds per request are allowed. Table descriptions are in the Estonian data portal. Check the licence of each dataset.",
+  "license": null,
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "API",
+      "url": "https://avaandmed.tallinn.ee/data/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tallinn: Universal API for Tallinn city open data",
+      "url": "https://avaandmed.tallinn.ee/"
+    },
+    {
+      "title": "Tallinn: open data OpenAPI description",
+      "url": "https://avaandmed.tallinn.ee/openapi.json"
+    }
+  ]
+}

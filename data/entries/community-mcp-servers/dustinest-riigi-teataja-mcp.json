@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "dustinest-riigi-teataja-mcp",
+  "name": "Riigi Teataja MCP by dustinest",
+  "org": "dustinest",
+  "kind": "mcp",
+  "scope": "community",
+  "status": "documented",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://github.com/dustinest/riigiteataja_ee_ai_mcp",
+  "description": "Read-only MCP server for full-text search of Estonian legislation and retrieval of a single legal act.",
+  "evidence": "The developer describes a remote server intended only for reading.",
+  "access": "The code repository describes the interface. Riigi Teataja is not the publisher of this adapter.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "dustinest: riigiteataja_ee_ai_mcp repository",
+      "url": "https://github.com/dustinest/riigiteataja_ee_ai_mcp"
+    }
+  ]
+}

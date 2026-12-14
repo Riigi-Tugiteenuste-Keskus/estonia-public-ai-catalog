@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "open-access-language-corpus",
+  "name": "Open access language corpus",
+  "name_et": "Vaba juurdepääsuga keelekorpus",
+  "org": "National Library of Estonia, University of Tartu",
+  "kind": "data",
+  "scope": "public",
+  "status": "documented",
+  "date": "2026-04-16",
+  "checked": "2026-12-14",
+  "url": "https://digilab.rara.ee/andmestikud/vaba-juurdepaasuga-keelekorpus/",
+  "description": "Corpus of 526 million tokens from DIGAR books, newspapers, magazines, standards and serials for Estonian and Finno-Ugric language research.",
+  "evidence": "The library's dataset catalog dates the introduction to 16 April 2026. The official description confirms that the corpus is complete, its size and the origin of the texts.",
+  "access": "The description is public, but the checked page gives no direct download or API address. Metadata is CC0, and the rights statement of each work applies to texts. Text recognition may contain errors, and older texts use different spelling. Finnish and Hungarian are not included.",
+  "license": "CC0 (metadata)",
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "National Library DigiLab: open access language corpus",
+      "url": "https://digilab.rara.ee/andmestikud/vaba-juurdepaasuga-keelekorpus/"
+    },
+    {
+      "title": "National Library DigiLab: datasets",
+      "url": "https://digilab.rara.ee/andmestikud/"
+    }
+  ]
+}

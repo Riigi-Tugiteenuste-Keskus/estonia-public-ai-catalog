@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "burokratt-centops",
+  "name": "Bürokratt Central Operations (CentOps)",
+  "org": "Information System Authority (RIA) and Bürokratt development partners",
+  "kind": "infra",
+  "scope": "state",
+  "status": "development",
+  "date": "2026-10-20",
+  "checked": "2026-12-14",
+  "url": "https://github.com/buerokratt/CentOps",
+  "description": "Manages the register of Bürokratt network members, knowledge base download links, checksums and API keys for infrastructure administrators.",
+  "evidence": "The implementation status of 20 October 2026 confirms integration interfaces for network members and knowledge bases in the CentOps development branch. The Global Classifier was not yet connected to CentOps at that time.",
+  "access": "Public source code allows local development and installation. Managing network members and knowledge base records is restricted by keys and institutional rights, and the sources give no public central API address.",
+  "license": null,
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "Source code",
+      "url": "https://github.com/buerokratt/CentOps"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RIA, Bürokratt: CentOps repository",
+      "url": "https://github.com/buerokratt/CentOps"
+    },
+    {
+      "title": "RIA, Bürokratt: onboarding repository",
+      "url": "https://github.com/buerokratt/Buerokratt-onboarding"
+    },
+    {
+      "title": "RIA, Bürokratt: implementation status, reviewed 20 October 2026",
+      "url": "https://github.com/buerokratt/Buerokratt-onboarding/blob/main/docs/architecture/implementation-status.md"
+    }
+  ]
+}

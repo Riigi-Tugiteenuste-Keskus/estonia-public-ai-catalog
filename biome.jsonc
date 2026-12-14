@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  // Entries are checked by "npm run validate", and their format is up to the contributor.
+  "files": { "includes": ["**/*.js", "**/*.css", "**/*.json", "!data", "!package-lock.json"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 110 },
+  "javascript": { "formatter": { "quoteStyle": "single" } },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      // The style sheet is ordered by component, not by specificity.
+      "style": { "noDescendingSpecificity": "off" }
+    }
+  }
+}

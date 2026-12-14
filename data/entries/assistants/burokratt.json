@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "burokratt",
+  "name": "Bürokratt",
+  "org": "Information System Authority (RIA) and participating institutions",
+  "kind": "assistant",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-05-25",
+  "checked": "2026-12-14",
+  "url": "https://www.ria.ee/riigi-infosusteem/tehisaru/burokratt",
+  "description": "Virtual assistant on public-sector websites that answers questions about public services in Estonian and hands over to a human agent when needed.",
+  "evidence": "RIA's service page, updated on 25 May 2026, names 20 institutions or websites that use Bürokratt, including eesti.ee, id.ee, the Tax and Customs Board and Rae municipality. The same page lists joining the bots into one network as work for 2026, not as completed. Applications and bookings are described as a future vision.",
+  "access": "People use the chat window on a participating website. The software is free for institutions, which pay for hosting and language model use and maintain the answer sources with onboarding support from RIA. The public buerokratt.ee site is a test environment. A risk assessment of 30 September 2026 requires the location, roles and retention periods of data processing to be assessed and significant answers to be checked. It does not cover deployments on an institution's own infrastructure.",
+  "license": null,
+  "formats": [
+    "XLSX"
+  ],
+  "endpoints": [
+    {
+      "type": "Source code",
+      "url": "https://github.com/buerokratt/Buerokratt-onboarding"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RIA: Bürokratt",
+      "url": "https://www.ria.ee/riigi-infosusteem/tehisaru/burokratt"
+    },
+    {
+      "title": "Ministry of Justice and Digital Affairs: Bürokratt",
+      "url": "https://www.kratid.ee/burokratt"
+    },
+    {
+      "title": "RIA: Bürokratt test environment",
+      "url": "https://buerokratt.ee/"
+    },
+    {
+      "title": "Ministry of Justice and Digital Affairs, RIT: Bürokratt trustworthiness assessment, 30 September 2026",
+      "url": "https://www.kratid.ee/_files/ugd/980182_948907d792664aca8fa56d9632139f0b.pdf"
+    }
+  ]
+}

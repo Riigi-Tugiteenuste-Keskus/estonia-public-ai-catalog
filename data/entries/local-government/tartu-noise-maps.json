@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tartu-noise-maps",
+  "name": "Tartu noise maps",
+  "name_et": "Tartu mürakaartide avaandmed",
+  "org": "Tartu City Government",
+  "kind": "data",
+  "scope": "local",
+  "status": "operational",
+  "date": "2026-12-08",
+  "checked": "2026-12-14",
+  "url": "https://avaandmed.tartulv.ee/maps/078d4e3bd84049bdbfb9435db5da95b9",
+  "description": "Strategic and national noise map layers for road, rail and industrial noise in Tartu, quiet areas and areas where limits may be exceeded.",
+  "evidence": "Metadata of the public ArcGIS item GI_myrakaart_avaandmed was changed on 8 December 2026. The service answers public requests and allows the Query operation and JSON output.",
+  "access": "Public use without login, with credit to Tartu City Government. The service structure and address may change. A response returns at most 2000 objects, so larger datasets need several requests.",
+  "license": "CC BY 4.0",
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "ArcGIS REST API",
+      "url": "https://gis.tartulv.ee/arcgis/rest/services/Keskkond/GI_myrakaart_avaandmed/FeatureServer"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tartu City Government: open data",
+      "url": "https://avaandmed.tartulv.ee/"
+    },
+    {
+      "title": "Tartu geoHUB: GI_myrakaart_avaandmed",
+      "url": "https://avaandmed.tartulv.ee/maps/078d4e3bd84049bdbfb9435db5da95b9"
+    },
+    {
+      "title": "Tartu: GI_myrakaart_avaandmed service description",
+      "url": "https://gis.tartulv.ee/arcgis/rest/services/Keskkond/GI_myrakaart_avaandmed/FeatureServer?f=pjson"
+    }
+  ]
+}

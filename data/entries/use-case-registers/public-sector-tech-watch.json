@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "public-sector-tech-watch",
+  "name": "Public Sector Tech Watch (PSTW)",
+  "org": "European Commission, Joint Research Centre (JRC)",
+  "kind": "inventory",
+  "scope": "eu",
+  "status": "documented",
+  "date": "2026-09-30",
+  "checked": "2026-12-14",
+  "url": "https://interoperable-europe.ec.europa.eu/collection/public-sector-tech-watch/pstw-cases-viewer-data-download",
+  "description": "European register of AI and other new technology use in the public sector, with descriptions, responsible organisations and project stages.",
+  "evidence": "The download page dates the latest release to 30 September 2026. The CSV has 2351 records, 87 of them from Estonia and 77 of those with Artificial Intelligence as the primary technology.",
+  "access": "CSV and XLSX files download under CC BY 4.0. It is a register of selected cases, and its release date does not confirm the current state of each project.",
+  "license": "CC BY 4.0",
+  "formats": [
+    "CSV",
+    "XLSX"
+  ],
+  "endpoints": [
+    {
+      "type": "File",
+      "url": "https://interoperable-europe.ec.europa.eu/sites/default/files/custom-page/attachment/2026-09/pstw_dataset.csv"
+    },
+    {
+      "type": "File",
+      "url": "https://interoperable-europe.ec.europa.eu/sites/default/files/custom-page/attachment/2026-09/pstw_dataset.xlsx"
+    }
+  ],
+  "sources": [
+    {
+      "title": "European Commission: PSTW Cases Viewer, data download",
+      "url": "https://interoperable-europe.ec.europa.eu/collection/public-sector-tech-watch/pstw-cases-viewer-data-download"
+    }
+  ]
+}

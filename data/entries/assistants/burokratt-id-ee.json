@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "burokratt-id-ee",
+  "name": "Bürokratt on id.ee",
+  "name_et": "Bürokratt id.ee veebilehel",
+  "org": "Information System Authority (RIA), electronic identity department",
+  "kind": "assistant",
+  "scope": "state",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://www.id.ee/",
+  "description": "Bürokratt instance that answers questions about electronic identity with a language model that uses sources chosen by the institution.",
+  "evidence": "The undated Bürokratt page of the Ministry of Justice and Digital Affairs names the RIA electronic identity department as the first to deploy a large language model solution, through id.ee, and confirms real end-user queries. RIA's user list of 25 May 2026 includes id.ee.",
+  "access": "Public chat help for id.ee visitors. The confirmed use is answering questions, not using an identity document or performing register operations on a person's behalf.",
+  "license": null,
+  "formats": [],
+  "endpoints": [
+    {
+      "type": "Web chat",
+      "url": "https://www.id.ee/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ministry of Justice and Digital Affairs: Bürokratt",
+      "url": "https://www.kratid.ee/burokratt"
+    },
+    {
+      "title": "RIA: Bürokratt",
+      "url": "https://www.ria.ee/riigi-infosusteem/tehisaru/burokratt"
+    }
+  ]
+}

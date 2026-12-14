@@ -1,0 +1,49 @@
+name: Add an entry
+description: Suggest an MCP server, agent, API, model, project or programme.
+title: 'Add: '
+labels: [new entry]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The [form on the site](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/contribute/) can fill this in for you.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: In English, or the product name.
+    validations:
+      required: true
+  - type: input
+    id: org
+    attributes:
+      label: Responsible organisation or author
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Main page
+      description: Repository, project page or blog post.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: What it does
+      description: One factual sentence.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Public pages that confirm what it is and what stage it is at. One per line, official pages first.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Stage, dates, access terms, licence and technical addresses, as far as you know them.

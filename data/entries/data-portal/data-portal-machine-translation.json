@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "data-portal-machine-translation",
+  "name": "Data portal machine translation",
+  "name_et": "Andmete teabevärava automaattõlge",
+  "org": "Information System Authority (RIA)",
+  "kind": "ai",
+  "scope": "state",
+  "status": "documented",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://abi.ria.ee/teabevarav/andmete-teabevarava-uldjuhend",
+  "description": "Machine translation of Estonian metadata fields for the English view of the data portal.",
+  "evidence": "The RIA user guide confirms that Estonian fields are translated automatically and that manually entered English text can be used instead. The page gives no publication date for the guide.",
+  "access": "Applies when a dataset is described, and publishing requires being a representative of an information holder. The guide names neither the translation model nor a separate public translation API.",
+  "license": null,
+  "formats": [
+    "text"
+  ],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "RIA: data portal user guide",
+      "url": "https://abi.ria.ee/teabevarav/andmete-teabevarava-uldjuhend"
+    },
+    {
+      "title": "RIA: Mirroring Jobs API V2 documentation",
+      "url": "https://abi.ria.ee/teabevarav/atv-mirroring-jobs-api-v2"
+    }
+  ]
+}

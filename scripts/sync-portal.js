@@ -1,0 +1,94 @@
+#!/usr/bin/env node
+/**
+ * Refreshes the registers in data/registers from the public APIs of the Estonian data portal.
+ *
+ * Usage: npm run sync:portal
+ */
+import { readJson, writeJson, writeJsonLines } from '../lib/files.js';
+import { fromRoot } from '../lib/paths.js';
+import { fetchAllPages, fetchExportXml, fetchPortalJson } from '../lib/portal/api.js';
+import { parseExport } from '../lib/portal/export-parser.js';
+import {
+  linkServices,
+  matchExport,
+  toDataService,
+  toDataset,
+  toInformationHolder,
+  toUsageStory,
+} from '../lib/portal/registers.js';
+
+const DATASET_SEARCH = '/api/v3/datasets/search';
+
+const register = (name) => fromRoot('data', 'registers', name);
+const byId = (a, b) => (a.id < b.id ? -1 : 1);
+const byName = (a, b) => (a.name ?? a.title ?? '').localeCompare(b.name ?? b.title ?? '', 'en') || byId(a, b);
+
+const searchDatasets = (params, label) =>
+  fetchAllPages(DATASET_SEARCH, {
+    params: { lang: 'en', sortBy: 'title', sortOrder: 'ASC', ...params },
+    pageSize: 75,
+    idField: 'dct_identifier',
+    onPage: (read, total) => console.log(`${label}: ${read} of ${total}`),
+  });
+
+const listAll = (name) =>
+  fetchAllPages(`/api/${name}/search`, { params: { lang: 'et' }, pageSize: 50, idField: 'id' });
+
+const idSet = (records) => new Set(records.map((record) => record.dct_identifier));
+
+async function main() {
+  const organisations = await readJson(fromRoot('data', 'organisations.json'));
+
+  const counters = await fetchPortalJson('/api/statistics/counts');
+  const searchRecords = await searchDatasets({ type: 'dataset' }, 'datasets');
+  const hvdIds = idSet(await searchDatasets({ hvd: true }, 'high-value datasets'));
+  const itsnapIds = idSet(await searchDatasets({ itsnap: true }, 'mobility datasets'));
+  const services = await listAll('data-services');
+  const holders = await listAll('information-holders');
+  const stories = await listAll('usage-stories');
+
+  console.log('export: downloading');
+  const exportRecords = parseExport(await fetchExportXml());
+  const { matches, counts: matched } = matchExport(searchRecords, exportRecords);
+  const { links, serviceIds } = linkServices(services, searchRecords);
+
+  const context = { organisations, hvdIds, itsnapIds, serviceIds, links };
+  const datasets = searchRecords
+    .map((record) => toDataset(record, matches.get(record.dct_identifier), context))
+    .sort(byId);
+
+  await writeJsonLines(register('datasets.jsonl'), datasets);
+  await writeJson(
+    register('data-services.json'),
+    services.map((r) => toDataService(r, context)).sort(byName),
+  );
+  await writeJson(
+    register('information-holders.json'),
+    holders.map((r) => toInformationHolder(r, context)).sort(byName),
+  );
+  await writeJson(register('usage-stories.json'), stories.map((r) => toUsageStory(r, context)).sort(byName));
+  await writeJson(register('snapshot.json'), {
+    source: 'https://andmed.eesti.ee/',
+    taken: new Date().toISOString().slice(0, 10),
+    records: {
+      datasets: datasets.length,
+      data_services: services.length,
+      information_holders: holders.length,
+      usage_stories: stories.length,
+    },
+    portal_counters: Object.fromEntries(
+      counters
+        .filter(({ code }) => !code.endsWith('_CHANGES'))
+        .map(({ code, count }) => [code.toLowerCase(), Number(count)]),
+    ),
+    export: {
+      records: exportRecords.length,
+      distributions: exportRecords.reduce((sum, record) => sum + record.distributions.length, 0),
+      ...matched,
+    },
+  });
+
+  console.log(`matched with the export: ${JSON.stringify(matched)}`);
+}
+
+await main();

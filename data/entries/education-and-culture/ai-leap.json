@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "ai-leap",
+  "name": "AI Leap",
+  "name_et": "TI-Hüpe",
+  "org": "AI Leap Foundation, Ministry of Education and Research",
+  "kind": "programme",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-09-01",
+  "checked": "2026-12-14",
+  "url": "https://tihupe.ee/",
+  "description": "Education programme that gives teachers AI tools, training and materials, and students a learning app and AI literacy lessons.",
+  "evidence": "The ministry reported on 1 September 2026 that 154 schools, about 5000 teachers and 20,000 students took part in the first year. In the first-year survey over 90% of responding teachers used AI at work and 63% had changed their teaching methods. These are survey results, not proof that learning outcomes improved.",
+  "access": "For schools that joined the programme and its defined target groups, while general video training and materials are open to all teachers. In 2026/27 it covers all of upper secondary school and expands to basic school teachers and vocational secondary education. Basic school students get no ITI licences, and teachers of grades 1 to 4 get no tool licences at first.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Ministry of Education and Research: AI Leap reaches vocational education and basic school teachers in autumn",
+      "url": "https://hm.ee/uudised/ti-hupe-jouab-sugisest-kutseharidusse-ja-pohikooliopetajateni"
+    },
+    {
+      "title": "AI Leap: studies and summaries",
+      "url": "https://tihupe.ee/kokkuvotted/"
+    }
+  ]
+}

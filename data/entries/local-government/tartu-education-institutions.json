@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tartu-education-institutions",
+  "name": "Tartu education institutions",
+  "name_et": "Tartu haridusasutuste avalikud andmed",
+  "org": "Tartu City Government",
+  "kind": "data",
+  "scope": "local",
+  "status": "operational",
+  "date": "2026-12-08",
+  "checked": "2026-12-14",
+  "url": "https://avaandmed.tartulv.ee/maps/1800c5ffb19641cf82411c19c57bb4bc",
+  "description": "Locations of education institutions in Tartu with tables of class sets and breakdowns by education level.",
+  "evidence": "Metadata of the public ArcGIS item LU_haridus_avalik was changed on 8 December 2026. The service answers public requests and allows the Query operation and JSON output.",
+  "access": "Public use without login, with credit to Tartu City Government. The service structure and address may change. A response returns at most 2000 objects, so larger datasets need several requests.",
+  "license": "CC BY 4.0",
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "ArcGIS REST API",
+      "url": "https://gis.tartulv.ee/arcgis/rest/services/Haridus/LU_haridus_avalik/FeatureServer"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tartu City Government: open data",
+      "url": "https://avaandmed.tartulv.ee/"
+    },
+    {
+      "title": "Tartu geoHUB: LU_haridus_avalik",
+      "url": "https://avaandmed.tartulv.ee/maps/1800c5ffb19641cf82411c19c57bb4bc"
+    },
+    {
+      "title": "Tartu: LU_haridus_avalik service description",
+      "url": "https://gis.tartulv.ee/arcgis/rest/services/Haridus/LU_haridus_avalik/FeatureServer?f=pjson"
+    }
+  ]
+}

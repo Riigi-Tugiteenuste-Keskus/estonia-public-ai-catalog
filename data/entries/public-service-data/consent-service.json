@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "consent-service",
+  "name": "Consent service",
+  "name_et": "Andmenõusolekuteenus",
+  "org": "Information System Authority (RIA), connected databases and service providers",
+  "kind": "infra",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-07-21",
+  "checked": "2026-12-14",
+  "url": "https://www.ria.ee/riigi-infosusteem/inimkeskne-andmehaldus/andmenousolekuteenus",
+  "description": "Lets a person allow personal data from a state database to be passed to a specific service provider for a specific service.",
+  "evidence": "RIA's page updated on 21 July 2026 dates the start of development to July 2020, the first pilot with a database to the end of 2021 and more than 20 companies as users in 2024.",
+  "access": "People use strong eID, and consent covers a specific purpose and dataset and can be viewed and withdrawn. A provider must join X-tee and agree with the database owner. Personal data from the prescription centre and the health insurance register are examples of restricted, consent-based use, not open data.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "RIA: Consent service",
+      "url": "https://www.ria.ee/riigi-infosusteem/inimkeskne-andmehaldus/andmenousolekuteenus"
+    }
+  ]
+}

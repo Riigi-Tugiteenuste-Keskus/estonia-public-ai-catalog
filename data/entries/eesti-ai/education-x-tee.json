@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "education-x-tee",
+  "name": "X-tee for education",
+  "name_et": "Hariduse X-tee",
+  "org": "Ministry of Education and Research",
+  "kind": "infra",
+  "scope": "state",
+  "status": "development",
+  "date": "2026-12",
+  "checked": "2026-12-14",
+  "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=9",
+  "description": "Common data exchange rules for schools and education software providers, including for the electronic student record.",
+  "evidence": "Mapping of data sources and interfaces has started, and the terms of reference were refined.",
+  "access": null,
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Government Office: Eesti.ai 2026 summary, p. 9",
+      "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=9"
+    }
+  ]
+}

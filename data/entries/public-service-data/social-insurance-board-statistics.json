@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "social-insurance-board-statistics",
+  "name": "Social Insurance Board statistics",
+  "name_et": "Sotsiaalkindlustusameti statistika ja aruanded",
+  "org": "Social Insurance Board",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-11-06",
+  "checked": "2026-12-14",
+  "url": "https://sotsiaalkindlustusamet.ee/asutus-uudised-ja-kontakt/praktiline-teave/statistika",
+  "description": "Tables of aggregate statistics on pensions, family benefits, disability, social welfare and state social insurance.",
+  "evidence": "The statistics page updated on 6 November 2026 has a summary report for nine months of 2026, and its XLSX file was available over public HTTP. On 7 October 2026 the board announced that it had removed a file with more detailed source data and was reviewing its publication controls.",
+  "access": "Public XLSX and older XLS reports. Exact numbers of small groups may be hidden as \"up to 5\". The officially published summary tables should be used, not the removed file or identifiable pension and benefit data.",
+  "license": null,
+  "formats": [
+    "XLSX",
+    "XLS"
+  ],
+  "endpoints": [
+    {
+      "type": "File",
+      "url": "https://sotsiaalkindlustusamet.ee/sites/default/files/documents/2026-11/RSK_koond_2026_9_kuud.xlsx"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Social Insurance Board: statistics",
+      "url": "https://sotsiaalkindlustusamet.ee/asutus-uudised-ja-kontakt/praktiline-teave/statistika"
+    },
+    {
+      "title": "Social Insurance Board: review of statistics publication practices",
+      "url": "https://sotsiaalkindlustusamet.ee/uudised/sotsiaalkindlustusamet-vaatab-ule-statistika-avaldamise-toovotted"
+    }
+  ]
+}

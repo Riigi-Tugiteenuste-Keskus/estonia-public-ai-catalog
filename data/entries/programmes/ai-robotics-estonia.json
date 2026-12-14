@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "ai-robotics-estonia",
+  "name": "AI & Robotics Estonia (AIRE)",
+  "org": "Tallinn University of Technology, University of Tartu, Estonian University of Life Sciences, Tallinn University, Tehnopol, Tartu Science Park, IMECC",
+  "kind": "programme",
+  "scope": "public",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://aire-edih.eu/en/about-us/",
+  "description": "European Digital Innovation Hub that helps mainly Estonian manufacturers assess AI and robotics and test solutions before investing.",
+  "evidence": "AIRE's official pages describe active advisory and testing services, co-funded by the EU EDIH programme and the Ministry of Economic Affairs and Communications through project 101256226. The European Commission catalog confirms the TalTech-led consortium and its test-before-invest services. The pages carry no publication date.",
+  "access": "Confirm service fit and funding terms with AIRE at info@aire-edih.eu. The main audience is manufacturers, and digital maturity assessment and state aid conditions may apply. Infrastructure advice helps find European services but does not guarantee access to every computing centre.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "AIRE: About us",
+      "url": "https://aire-edih.eu/en/about-us/"
+    },
+    {
+      "title": "European Commission: AIRE in the European Digital Innovation Hubs Network",
+      "url": "https://european-digital-innovation-hubs.ec.europa.eu/edih-catalogue/aire"
+    },
+    {
+      "title": "AIRE: AI infrastructure",
+      "url": "https://aire-edih.eu/teenus/tehisaru-taristu/"
+    }
+  ]
+}

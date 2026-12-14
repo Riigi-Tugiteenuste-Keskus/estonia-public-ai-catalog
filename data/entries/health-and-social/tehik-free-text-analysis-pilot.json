@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tehik-free-text-analysis-pilot",
+  "name": "Data mining and free-text analysis pilot",
+  "name_et": "Andmekaeve ja vabateksti analüüsi pilootprojekt",
+  "org": "Health and Welfare Information Systems Centre (TEHIK), Ministry of Social Affairs",
+  "kind": "ai",
+  "scope": "state",
+  "status": "planned",
+  "date": "2026-02-20",
+  "checked": "2026-12-14",
+  "url": "https://s3-web-1a.tehik.ee/tehik-live-web-prd/s3fs-public/2026-08/terviseinfosusteemide_rakenduskava_0.pdf",
+  "description": "Planned pilot to extract structured data from free-text health records with AI and to identify technical and legal obstacles.",
+  "evidence": "Activity Ü5.2.2 is planned as an AI pilot in version 1.0 of the health information systems implementation plan 2025-2030, dated 20 February 2026. The table marks its priority as missing, and the document gives no results of a completed trial.",
+  "access": "Planned central test capability for health data, not a public general-purpose text analysis service. Data protection and the legal basis must be resolved during the pilot. No model, output schema or public API is described.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "TEHIK: Health information systems implementation plan 2025-2030, version 1.0",
+      "url": "https://s3-web-1a.tehik.ee/tehik-live-web-prd/s3fs-public/2026-08/terviseinfosusteemide_rakenduskava_0.pdf"
+    }
+  ]
+}

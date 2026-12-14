@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "thinfacility-indoor-climate-pilot",
+  "name": "ThinFacility smart indoor climate pilot",
+  "name_et": "ThinFacility nutika sisekliima piloot",
+  "org": "City of Tallinn, ThinFacility, Aerefy",
+  "kind": "ai",
+  "scope": "local",
+  "status": "pilot",
+  "date": "2026-06-19",
+  "checked": "2026-12-14",
+  "url": "https://www.tallinn.ee/et/tallinnovatsioon/testimisprojektid",
+  "description": "AI-based control that adjusts ventilation in Tallinn schools and kindergartens from sensor data and smart valves.",
+  "evidence": "The test projects page, changed on 19 June 2026, lists ThinFacility among the 2025 projects. It describes integration of the solution and the valves, not measured energy savings.",
+  "access": "Trial for managers of city buildings. No public control interface or open sensor dataset is named.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Tallinn: test projects",
+      "url": "https://www.tallinn.ee/et/tallinnovatsioon/testimisprojektid"
+    }
+  ]
+}

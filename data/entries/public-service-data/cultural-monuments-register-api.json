@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "cultural-monuments-register-api",
+  "name": "Register of Cultural Monuments open data",
+  "name_et": "Kultuurimälestiste registri avaandmed",
+  "org": "National Heritage Board",
+  "kind": "data",
+  "scope": "state",
+  "status": "documented",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://register.muinas.ee/public.php?menuID=open-data",
+  "description": "REST JSON interface for monuments, archive materials, photos, regulations and shipwrecks in the national register.",
+  "evidence": "The official open data page names the root address of the REST API, and a public API browser lists the list and view methods. A direct request to the root address returned a 403 security check. The documentation has no publication date.",
+  "access": "Officially described public interface, where automated requests may be stopped by web protection. Submitting applications and reports to the register requires separate authentication. The checked page gives no specific licence.",
+  "license": null,
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "REST API (documented)",
+      "url": "https://register.muinas.ee/rest/v1"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Heritage Board: Register of Cultural Monuments open data",
+      "url": "https://register.muinas.ee/public.php?menuID=open-data"
+    },
+    {
+      "title": "National Heritage Board: REST API browser",
+      "url": "https://register.muinas.ee/rest/v1/browser.php"
+    }
+  ]
+}

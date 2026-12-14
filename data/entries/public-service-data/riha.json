@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "riha",
+  "name": "RIHA, catalog of state information systems",
+  "name_et": "Riigi infosüsteemi haldussüsteem RIHA",
+  "org": "Information System Authority (RIA) and public sector database owners",
+  "kind": "inventory",
+  "scope": "state",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://www.riha.ee/",
+  "description": "Catalog and management environment for state information systems, their data, responsible controllers and legal basis.",
+  "evidence": "The RIHA front page offers a public catalog of information systems and management of descriptions. RIA's guide states clearly that RIHA cannot be used to establish a legal basis for data processing.",
+  "access": "Descriptions can be browsed publicly and are managed by institutions. A catalog record gives no access to the content of a database and does not replace permission from the data controller or a basis in law.",
+  "license": null,
+  "formats": [],
+  "endpoints": [
+    {
+      "type": "Portal",
+      "url": "https://www.riha.ee/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RIA: nature and principles of RIHA",
+      "url": "https://abi.ria.ee/riha/riha-olemus-ja-pohimotted"
+    },
+    {
+      "title": "RIHA: overview of the state information system",
+      "url": "https://www.riha.ee/"
+    }
+  ]
+}

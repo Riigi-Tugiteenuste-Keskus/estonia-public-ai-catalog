@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "kratid-ee-use-cases",
+  "name": "Kratid.ee use cases",
+  "name_et": "Kratid.ee kasutuslood",
+  "org": "Ministry of Justice and Digital Affairs, Information System Authority (RIA)",
+  "kind": "inventory",
+  "scope": "state",
+  "status": "historical",
+  "date": "2025-08-12",
+  "checked": "2026-12-14",
+  "url": "https://www.kratid.ee/kasutuslood-kratid",
+  "description": "Public register of AI projects in Estonian institutions with technology, start year and project status.",
+  "evidence": "The website collection \"Kasutuslood kratid 2023\" has 131 records, the last of them updated on 12 August 2025. The response gave totalCount=131 and hasNext=false.",
+  "access": "Use cases on the website are public. The full extract was taken from the site's public collection in a visitor session, and is not presented as a documented or permanent public API. The register page names no licence.",
+  "license": null,
+  "formats": [
+    "HTML"
+  ],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Ministry of Justice and Digital Affairs: use cases",
+      "url": "https://www.kratid.ee/kasutuslood-kratid"
+    },
+    {
+      "title": "Kratid.ee: AI use cases",
+      "url": "https://www.kratid.ee/ai-use-cases"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "riigikogu-open-data-api",
+  "name": "Riigikogu open data API",
+  "name_et": "Riigikogu Kantselei avaandmete API",
+  "org": "Chancellery of the Riigikogu",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://www.riigikogu.ee/avaandmed/",
+  "description": "JSON API for public information on the work of the parliament, including votes at sittings and how each member voted.",
+  "evidence": "The official guide documents a sample request for votes at the sitting of 15 January 2013, which returned a JSON response. The date of the sample data is not the publication date of the API.",
+  "access": "Public API with one request a second per IP address and up to 12 requests a minute per path. Data from before 2012 may be incomplete. UUID identifiers may need an extra request to find what they refer to.",
+  "license": "CC BY-SA 3.0 EE",
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "API",
+      "url": "https://api.riigikogu.ee/api/votings?startDate=2013-01-15&endDate=2013-01-15&lang=et"
+    },
+    {
+      "type": "API",
+      "url": "https://api.riigikogu.ee/api/votings/db57ca8d-7fe4-44cb-ab47-a68e46a683d5?lang=et"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Riigikogu: open data",
+      "url": "https://www.riigikogu.ee/avaandmed/"
+    }
+  ]
+}

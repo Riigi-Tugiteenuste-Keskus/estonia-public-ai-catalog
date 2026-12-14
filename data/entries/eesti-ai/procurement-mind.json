@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "procurement-mind",
+  "name": "Procurement Mind (Hankearu)",
+  "name_et": "Hankearu",
+  "org": "Ministry of Finance and State Shared Service Centre (RTK)",
+  "kind": "assistant",
+  "scope": "state",
+  "status": "pilot",
+  "date": "2026-12",
+  "checked": "2026-12-14",
+  "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=15",
+  "description": "Tools for contracting authorities and tenderers, including the Säde support chatbot of the Public Procurement Register and an assistant for value-based procurement.",
+  "evidence": "The National Institute for Health Development, the Ministry of Education and Research, TalTech and Kohila municipality took part in creating the prototype. Companies also tested it in November 2026.",
+  "access": null,
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Government Office: Eesti.ai 2026 summary, p. 15",
+      "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=15"
+    }
+  ]
+}

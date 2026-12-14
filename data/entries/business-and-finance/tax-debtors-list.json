@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tax-debtors-list",
+  "name": "List of tax debtors",
+  "name_et": "Maksuvõlglaste nimekiri",
+  "org": "Estonian Tax and Customs Board",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-12-14",
+  "checked": "2026-12-14",
+  "url": "https://www.emta.ee/eraklient/amet-uudised-ja-kontakt/uudised-pressiinfo-statistika/statistika-ja-avaandmed",
+  "description": "Daily file of legal entities with tax debt, including disputed and scheduled amounts and due dates.",
+  "evidence": "The checked CSV file showed data as of 14 December 2026. The tax board describes daily updates and publication of debts of at least 100 euros.",
+  "access": "Public CSV and XLSX download. The list also includes deferred or disputed debts with exceptions, and absence from the list does not mean that there are no obligations. The user is responsible for lawful and secure further processing.",
+  "license": null,
+  "formats": [
+    "CSV",
+    "XLSX"
+  ],
+  "endpoints": [
+    {
+      "type": "File",
+      "url": "https://ncfailid.emta.ee/s/XKJLjtynFeYdGyC/download/maksuvolglaste_nimekiri.csv"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tax and Customs Board: statistics and open data",
+      "url": "https://www.emta.ee/eraklient/amet-uudised-ja-kontakt/uudised-pressiinfo-statistika/statistika-ja-avaandmed"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "environment-and-weather-api",
+  "name": "Environment and weather data services",
+  "name_et": "Keskkonna ja ilma valdkonna andmeteenused",
+  "org": "Estonian Environment Agency",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-03-13",
+  "checked": "2026-12-14",
+  "url": "https://keskkonnaportaal.ee/et/avaandmed/keskkonna-ja-ilma-valdkonna-andmeteenused",
+  "description": "Read-only PostgREST API for climate, hydrological monitoring, environmental monitoring and EELIS tables in JSON.",
+  "evidence": "The documentation updated on 13 March 2026 confirms the public API and its active development. The root address returned an OpenAPI description, and a climate elements request returned JSON. EELIS distributions and the full hydrological history are still being added.",
+  "access": "Public read-only API without a JWT. One request returns at most 20,000 rows, and measurement requests must use filters. Recommended headers are Accept-Profile: apijahialad and Accept: application/json. Paging of environmental monitoring data has documented problems. Check the licence of each distribution.",
+  "license": null,
+  "formats": [
+    "JSON",
+    "OpenAPI",
+    "CSV"
+  ],
+  "endpoints": [
+    {
+      "type": "OpenAPI",
+      "url": "https://keskkonnaandmed.envir.ee/"
+    },
+    {
+      "type": "API",
+      "url": "https://keskkonnaandmed.envir.ee/f_kliima_element?limit=1"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Estonian Environment Agency: environment and weather data services",
+      "url": "https://keskkonnaportaal.ee/et/avaandmed/keskkonna-ja-ilma-valdkonna-andmeteenused"
+    },
+    {
+      "title": "Estonian Environment Agency: open data",
+      "url": "https://keskkonnaportaal.ee/et/avaandmed"
+    }
+  ]
+}

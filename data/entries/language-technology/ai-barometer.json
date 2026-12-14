@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "ai-barometer",
+  "name": "AI Barometer",
+  "name_et": "Tehisaru baromeeter",
+  "org": "University of Tartu, Tallinn University of Technology, Tallinn University, Institute of the Estonian Language",
+  "kind": "ai",
+  "scope": "public",
+  "status": "operational",
+  "date": "2026-11-23",
+  "checked": "2026-12-14",
+  "url": "https://baromeeter.tartunlp.ai/",
+  "description": "Web app that sends the same Estonian question to two anonymous language models and turns user preferences into a public ranking.",
+  "evidence": "The public ranking was updated on 23 November 2026 and shows 60 models and 17,687 votes. The platform was created in a research project of the national language technology programme and is based on an adapted ChatBotArena.",
+  "access": "Open to everyone. Personal information must not be entered. Conversations are collected and may be distributed under CC BY or a similar licence, which does not prove a licence for the platform code. The ranking accounts for uncertainty, and a single rating does not show a model's general reliability.",
+  "license": null,
+  "formats": [],
+  "endpoints": [
+    {
+      "type": "Web app",
+      "url": "https://baromeeter.tartunlp.ai/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AI Barometer team: about, ranking and terms of use",
+      "url": "https://baromeeter.tartunlp.ai/"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Entries, site and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Validate entries
+        run: npm run validate
+      - name: Lint the code
+        run: npx biome ci --reporter=default --reporter=github
+      - name: Test the code and the built site
+        run: npm test
+      # Contributors edit one JSON file. A maintainer refreshes the lists, so this is only a reminder.
+      - name: Look for outdated lists
+        run: npm run generate -- --check || echo "::warning::Run 'npm run generate' to refresh the Markdown lists."

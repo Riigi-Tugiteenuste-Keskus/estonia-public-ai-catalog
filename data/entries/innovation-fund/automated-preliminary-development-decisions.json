@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "automated-preliminary-development-decisions",
+  "name": "Data interoperability and automated preliminary decisions for developments",
+  "name_et": "Andmete koosvõime ja automaatsed arenduste eelotsused",
+  "org": "Land and Spatial Development Board, Ministry of Economic Affairs and Communications, KeMIT",
+  "kind": "infra",
+  "scope": "state",
+  "status": "planned",
+  "date": "2026-02-20",
+  "checked": "2026-12-14",
+  "url": "https://riigikantselei.ee/tehisaru-agentide-prototuubist-kuni-plastjaatmetest-teekatte-katsetuseni-uued-innofondi-projektid",
+  "description": "Plan to link planning and construction data with the land cadastre, the land register and environmental impact assessment data.",
+  "evidence": "The project received funding in the autumn 2025 round of the innovation fund.",
+  "access": null,
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Government Office: projects selected by the innovation fund, 20 February 2026",
+      "url": "https://riigikantselei.ee/tehisaru-agentide-prototuubist-kuni-plastjaatmetest-teekatte-katsetuseni-uued-innofondi-projektid"
+    }
+  ]
+}

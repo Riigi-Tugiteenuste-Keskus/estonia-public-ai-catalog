@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "riigikogu-live-subtitles",
+  "name": "Riigikogu live subtitles",
+  "name_et": "Riigikogu istungite subtiitrid, Kiirkirjutaja",
+  "org": "Chancellery of the Riigikogu, Tallinn University of Technology",
+  "kind": "ai",
+  "scope": "state",
+  "status": "historical",
+  "date": "2021-12-13",
+  "checked": "2026-12-14",
+  "url": "https://www.riigikogu.ee/pressiteated/riigikogu-istungitel-kirjutab-subtiitrid-tehisintellekt/",
+  "description": "Speech recognition that turned speech at sittings of the Riigikogu into live subtitles for the webcast.",
+  "evidence": "The Riigikogu announced the AI-written subtitles on 13 December 2021 and stressed that the Chancellery is not responsible for their full accuracy. The source does not show whether they were used later.",
+  "access": "Subtitles could be followed in the public webcast of the Riigikogu. The verbatim record must be used to check the exact content of a sitting.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Riigikogu: AI writes subtitles for Riigikogu sittings",
+      "url": "https://www.riigikogu.ee/pressiteated/riigikogu-istungitel-kirjutab-subtiitrid-tehisintellekt/"
+    }
+  ]
+}

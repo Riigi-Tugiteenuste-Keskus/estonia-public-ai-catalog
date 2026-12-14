@@ -1,0 +1,25 @@
+{
+  "source": "https://andmed.eesti.ee/",
+  "taken": "2026-12-14",
+  "records": {
+    "datasets": 8494,
+    "data_services": 55,
+    "information_holders": 122,
+    "usage_stories": 141
+  },
+  "portal_counters": {
+    "datasets": 8494,
+    "information_holders": 107,
+    "stories": 141,
+    "data_services": 55,
+    "hvd_datasets": 18,
+    "itsnap_datasets": 19
+  },
+  "export": {
+    "records": 8343,
+    "distributions": 9557,
+    "by_identifier": 5614,
+    "by_page_title_publisher": 2729,
+    "unmatched": 151
+  }
+}

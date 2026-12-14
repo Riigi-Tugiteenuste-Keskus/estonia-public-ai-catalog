@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "eu-interoperability-test-bed-mcp",
+  "name": "Interoperability Test Bed MCP server",
+  "org": "European Commission, DIGIT",
+  "kind": "mcp",
+  "scope": "eu",
+  "status": "operational",
+  "date": "2026-06-18",
+  "checked": "2026-12-14",
+  "url": "https://www.itb.ec.europa.eu/docs/guides/latest/agenticTestDevelopment/",
+  "description": "Gives AI agents the official Interoperability Test Bed documentation, code samples, schema references and test authoring rules.",
+  "evidence": "The European Commission ITB team announced the official MCP server on 18 June 2026. The public server answered an MCP initialize request with HTTP 200 and the name itb-mcp.",
+  "access": "Public stateless HTTP MCP server with no account, API key or authentication. The user brings an MCP client and a language model. The server provides documentation, not direct rights to change the ITB test environment.",
+  "license": null,
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "MCP",
+      "url": "https://www.itb.ec.europa.eu/mcp"
+    }
+  ],
+  "sources": [
+    {
+      "title": "European Commission: New ITB MCP server for AI-powered test development",
+      "url": "https://interoperable-europe.ec.europa.eu/collection/interoperability-test-bed-repository/solution/interoperability-test-bed/news/new-itb-mcp-server-ai-powered-test-development"
+    },
+    {
+      "title": "ITB: Using the ITB MCP server for AI-powered test development",
+      "url": "https://www.itb.ec.europa.eu/docs/guides/latest/agenticTestDevelopment/"
+    }
+  ]
+}

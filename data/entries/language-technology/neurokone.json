@@ -1,0 +1,59 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "neurokone",
+  "name": "Neurokõne speech synthesis",
+  "name_et": "Neurokõne",
+  "org": "University of Tartu, Institute of the Estonian Language",
+  "kind": "ai",
+  "scope": "public",
+  "status": "operational",
+  "date": "2023-10-20",
+  "checked": "2026-12-14",
+  "url": "https://github.com/TartuNLP/text-to-speech-worker",
+  "description": "Estonian text-to-speech with a choice of voice and speed, as a web demo and an API that returns WAV audio.",
+  "evidence": "A University of Tartu notice of 20 October 2023 confirms use on the ERR news portal from 14 October of that year. The demo still calls the solution a prototype. The public OpenAPI description documents version 3.0.2 without a publication date.",
+  "access": "The web demo and public API are available and the code can be self-hosted. The API limits input to 10,000 characters and forbids commercial use without prior written consent, as well as political, military and unethical use. Input is stored for research and development. MIT covers the code, not unrestricted use of the public service.",
+  "license": "MIT (code), separate terms for the public API",
+  "formats": [
+    "JSON",
+    "WAV",
+    "text",
+    "OpenAPI"
+  ],
+  "endpoints": [
+    {
+      "type": "Web app",
+      "url": "https://neurokone.ee/"
+    },
+    {
+      "type": "API",
+      "url": "https://api.tartunlp.ai/text-to-speech/v2"
+    },
+    {
+      "type": "OpenAPI",
+      "url": "https://api.tartunlp.ai/text-to-speech/openapi.json"
+    },
+    {
+      "type": "Source code",
+      "url": "https://github.com/TartuNLP/text-to-speech-worker"
+    }
+  ],
+  "sources": [
+    {
+      "title": "University of Tartu: Neurokõne reads out articles on the ERR news portal",
+      "url": "https://ut.ee/et/sisu/neurokone-abil-saab-kuulata-err-i-uudisteportaali-artikleid"
+    },
+    {
+      "title": "TartuNLP: Neurokõne API",
+      "url": "https://neurokone.ee/api"
+    },
+    {
+      "title": "TartuNLP: Text-to-Speech API OpenAPI description and terms of use",
+      "url": "https://api.tartunlp.ai/text-to-speech/openapi.json"
+    },
+    {
+      "title": "TartuNLP: text-to-speech-worker repository",
+      "url": "https://github.com/TartuNLP/text-to-speech-worker"
+    }
+  ]
+}

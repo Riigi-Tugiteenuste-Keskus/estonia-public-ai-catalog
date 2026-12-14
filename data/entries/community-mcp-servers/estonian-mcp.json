@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "estonian-mcp",
+  "name": "estonian-mcp",
+  "org": "Silly Geese Solutions",
+  "kind": "mcp",
+  "scope": "community",
+  "status": "operational",
+  "date": "2026-12-05",
+  "checked": "2026-12-14",
+  "url": "https://github.com/silly-geese/estonian-mcp",
+  "description": "Gives AI agents that write or edit Estonian text spell checking, morphological analysis, inflected forms, synonyms and style checks.",
+  "evidence": "The developer's changelog dates version 1.2.0 to 5 December 2026, which fixed compound words being wrongly flagged as invented. The documented public MCP address answered an initialize request with HTTP 200.",
+  "access": "Public HTTPS MCP server without authentication, with local stdio installation or self-hosting as alternatives. A fully local installation processes text without sending it to a third party, while the remote service receives the text. It uses EstNLTK, Vabamorf, WordNet, EKI spelling rules and Riigi Teataja texts, and is not an official EKI service.",
+  "license": null,
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "MCP",
+      "url": "https://estonian-mcp.fly.dev/mcp"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Silly Geese Solutions: estonian-mcp README",
+      "url": "https://github.com/silly-geese/estonian-mcp"
+    },
+    {
+      "title": "Silly Geese Solutions: estonian-mcp changelog",
+      "url": "https://github.com/silly-geese/estonian-mcp/blob/master/CHANGELOG.md"
+    }
+  ]
+}

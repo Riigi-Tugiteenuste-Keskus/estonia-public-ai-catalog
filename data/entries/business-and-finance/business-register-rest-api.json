@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "business-register-rest-api",
+  "name": "Business Register REST API",
+  "name_et": "Äriregistri REST API",
+  "org": "Centre of Registers and Information Systems (RIK)",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://avaandmed.ariregister.rik.ee/et/ariregistri-rest-api/ariregistri-rest-api-teenuste-tutvustus",
+  "description": "Contract-based real-time API for company and related person data from the business register in JSON.",
+  "evidence": "The official introduction points to live service documentation, and the public OpenAPI file returned API version 1.5.0. The documentation shows no publication date.",
+  "access": "A contract with RIK and an API key are generally required, and GET /keyLogin/ returns a bearer token for later requests. The limit is 50,000 requests a day per contract partner and per API key. Access and visible data depend on the service and the contract.",
+  "license": null,
+  "formats": [
+    "JSON",
+    "OpenAPI"
+  ],
+  "endpoints": [
+    {
+      "type": "OpenAPI",
+      "url": "https://ar-rest.rik.ee/openapi.json"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RIK: Business Register REST API introduction",
+      "url": "https://avaandmed.ariregister.rik.ee/et/ariregistri-rest-api/ariregistri-rest-api-teenuste-tutvustus"
+    },
+    {
+      "title": "RIK: REST API OpenAPI description",
+      "url": "https://ar-rest.rik.ee/openapi.json"
+    }
+  ]
+}

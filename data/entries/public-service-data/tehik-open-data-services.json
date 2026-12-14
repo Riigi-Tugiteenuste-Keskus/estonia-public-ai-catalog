@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tehik-open-data-services",
+  "name": "TEHIK open data services",
+  "name_et": "TEHIKu avaandmete andmeteenused",
+  "org": "Health and Welfare Information Systems Centre (TEHIK)",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-01-12",
+  "checked": "2026-12-14",
+  "url": "https://teabekeskus.tehik.ee/et/avaandmed/kasutusjuhend",
+  "description": "Aggregate COVID-19 and seasonal influenza data on hospitalisation, infections and vaccination over REST and OData.",
+  "evidence": "The guide updated on 12 January 2026 describes PostgREST and OData v4 use. The influenza REST interface returns an OpenAPI description and the COVID-19 OData interface a public list of datasets.",
+  "access": "Public GET requests. REST responses and CSV files have a row limit, so full extracts need paging, and OData returns 4096 rows per page. Methods, structure and corrected data may change. Source documents of the health information system are not accessible.",
+  "license": null,
+  "formats": [
+    "JSON",
+    "CSV",
+    "XML",
+    "OpenAPI",
+    "OData v4"
+  ],
+  "endpoints": [
+    {
+      "type": "REST API",
+      "url": "https://rest-avaandmed.tehik.ee/flu/"
+    },
+    {
+      "type": "OData API",
+      "url": "https://odata-avaandmed.tehik.ee/odata/covid19/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "TEHIK: using open data",
+      "url": "https://teabekeskus.tehik.ee/et/avaandmed/kasutusjuhend"
+    }
+  ]
+}

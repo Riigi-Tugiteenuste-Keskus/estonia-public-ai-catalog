@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tartu-detailed-plans",
+  "name": "Tartu detailed plans",
+  "name_et": "Tartu detailplaneeringute avalikud andmed",
+  "org": "Tartu City Government",
+  "kind": "data",
+  "scope": "local",
+  "status": "operational",
+  "date": "2026-12-08",
+  "checked": "2026-12-14",
+  "url": "https://avaandmed.tartulv.ee/maps/e23ca8e6c33c4088881bc0cbe8deb9e0",
+  "description": "Planning areas, plots, building areas and building lines of Tartu detailed plans, with related events and legal acts.",
+  "evidence": "Metadata of the public ArcGIS item PL_detailplaneeringud_avalik was changed on 8 December 2026. The service answers public requests and allows the Query operation and JSON output.",
+  "access": "Public use without login, with credit to Tartu City Government. The service structure and address may change. A response returns at most 2000 objects, so larger datasets need several requests.",
+  "license": "CC BY 4.0",
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "ArcGIS REST API",
+      "url": "https://gis.tartulv.ee/arcgis/rest/services/Planeeringud/PL_detailplaneeringud_avalik/FeatureServer"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tartu City Government: open data",
+      "url": "https://avaandmed.tartulv.ee/"
+    },
+    {
+      "title": "Tartu geoHUB: PL_detailplaneeringud_avalik",
+      "url": "https://avaandmed.tartulv.ee/maps/e23ca8e6c33c4088881bc0cbe8deb9e0"
+    },
+    {
+      "title": "Tartu: PL_detailplaneeringud_avalik service description",
+      "url": "https://gis.tartulv.ee/arcgis/rest/services/Planeeringud/PL_detailplaneeringud_avalik/FeatureServer?f=pjson"
+    }
+  ]
+}

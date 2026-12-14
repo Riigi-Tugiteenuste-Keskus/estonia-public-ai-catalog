@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "public-transport-register-gtfs",
+  "name": "Public transport register open data",
+  "name_et": "Ühistranspordiregistri avaandmed",
+  "org": "Ministry of Regional Affairs and Agriculture",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-06-15",
+  "checked": "2026-12-14",
+  "url": "https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed",
+  "description": "Simplified GTFS extract with domestic public transport lines, timetables and stop locations.",
+  "evidence": "The ministry page updated on 15 June 2026 confirms public use and the GTFS structure, and points to the peatus.ee service description for current file links.",
+  "access": "The data is public. The current file link is published in the peatus.ee service description.",
+  "license": null,
+  "formats": [
+    "GTFS",
+    "TXT"
+  ],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Ministry of Regional Affairs and Agriculture: public transport register open data",
+      "url": "https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
+    }
+  ]
+}

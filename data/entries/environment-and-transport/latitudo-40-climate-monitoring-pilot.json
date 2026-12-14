@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "latitudo-40-climate-monitoring-pilot",
+  "name": "Latitudo 40 climate monitoring pilot",
+  "name_et": "Latitudo 40 kliimanäitajate seire piloot",
+  "org": "City of Tallinn, Latitudo 40",
+  "kind": "ai",
+  "scope": "local",
+  "status": "pilot",
+  "date": "2025",
+  "checked": "2026-12-14",
+  "url": "https://www.tallinn.ee/et/tallinnovatsioon/testimisprojektid",
+  "description": "Uses satellite remote sensing and AI to map surface temperature, heat islands, vegetation and possible flood areas in Tallinn.",
+  "evidence": "Tallinn's official list of test projects describes the Latitudo 40 solution among its 2025 projects. The list confirms the goals of the test, but gives no finished mapping results or permanent use.",
+  "access": "Pilot for Tallinn's urban planners and decision-makers. The project description publishes no public service, data download or API terms.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Tallinn: test projects",
+      "url": "https://www.tallinn.ee/et/tallinnovatsioon/testimisprojektid"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "taltech-grading-assistant",
+  "name": "AI Grading Assistant for Practical Work",
+  "org": "Tallinn University of Technology, robotics and autonomous vehicles research group",
+  "kind": "assistant",
+  "scope": "public",
+  "status": "pilot",
+  "date": "2026-10-06",
+  "checked": "2026-12-14",
+  "url": "https://ai.taltech.ee/en/before-the-lector-reviews-the-assignment-it-is-evaluated-by-an-ai-assessor/",
+  "description": "Gives students a provisional score and criteria-based feedback on practical work reports before the oral defence with the lecturer.",
+  "evidence": "A TalTech overview of 5 June 2026 says the solution was tested in two courses with 67 students in the spring semester, and 90% of survey respondents rated it positively. The limits were varying grades and weak understanding of graphical material. An article of 6 October 2026 still calls it a pilot.",
+  "access": "For students and lecturers of the pilot courses. In the test a report needed at least 51% of the maximum score before the lecturer assessed it. AI did not replace the oral defence or the final grade. No public API or service address is published.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "TalTech: Before the lecturer reviews the assignment, it is evaluated by an AI assessor",
+      "url": "https://ai.taltech.ee/en/before-the-lector-reviews-the-assignment-it-is-evaluated-by-an-ai-assessor/"
+    },
+    {
+      "title": "TalTech: How AI supports learning, teaching, research and leadership",
+      "url": "https://ai.taltech.ee/en/kuidas-ai-toetab-taltechis-oppimist-opetamist-teadust-ja-juhtimist/"
+    },
+    {
+      "title": "TalTech: AI use cases at TalTech",
+      "url": "https://ai.taltech.ee/en/ai-use-cases-at-taltech/"
+    }
+  ]
+}

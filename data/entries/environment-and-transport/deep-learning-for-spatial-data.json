@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "deep-learning-for-spatial-data",
+  "name": "Deep learning for spatial data capture",
+  "name_et": "Süvaõppe kasutusvõimalused ruumiandmete hõivel",
+  "org": "Land and Spatial Development Board, Rescue Board",
+  "kind": "ai",
+  "scope": "state",
+  "status": "development",
+  "date": "2026-02-26",
+  "checked": "2026-12-14",
+  "url": "https://maaruum.ee/blogi/kuidas-aitab-tehisaru-kaarti-luua",
+  "description": "Project on automatic detection of watercourses, roads and buildings from orthophotos, LiDAR, oblique images and register data.",
+  "evidence": "The board announced the start of the project, funded by the innovation fund, on 10 July 2025. Its AI roadmap of 26 February 2026 names deep learning models for orthophoto and spatial data as a development area for 2026. Tests also cover the number of floors and the location of entrances to support rescue work.",
+  "access": "Map production development between institutions, not a public self-service. A cartographer must check model results, and the sources publish no public API or model licence.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Land and Spatial Development Board: How does AI help to make a map?",
+      "url": "https://maaruum.ee/blogi/kuidas-aitab-tehisaru-kaarti-luua"
+    },
+    {
+      "title": "Land and Spatial Development Board: AI roadmap 2026-2027",
+      "url": "https://www.maaruum.ee/blogi/maru-votab-fookusesse-tehisaru-ai-teekaart-2026-2027"
+    },
+    {
+      "title": "Land and Spatial Development Board: Looking for a partner to map deep learning options for spatial data",
+      "url": "https://maaruum.ee/uudised/osale-hankes-otsime-koostoopartnerit-suvaoppe-voimaluste-kaardistamiseks-ruumiandmete"
+    },
+    {
+      "title": "Land and Spatial Development Board: 2025 yearbook",
+      "url": "https://maaruum.ee/sites/default/files/documents/2026-05/Maa-%20ja%20Ruumiameti%20aastaraamat_2025.pdf"
+    }
+  ]
+}

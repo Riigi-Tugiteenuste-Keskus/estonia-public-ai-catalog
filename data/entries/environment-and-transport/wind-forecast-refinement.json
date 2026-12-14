@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "wind-forecast-refinement",
+  "name": "Wind forecast refinement with machine learning",
+  "name_et": "Tuuleprognooside täpsustamine masinõppega",
+  "org": "Estonian Environment Agency, Gridraven",
+  "kind": "model",
+  "scope": "state",
+  "status": "historical",
+  "date": "2024-02-27",
+  "checked": "2026-12-14",
+  "url": "https://www.gridraven.com/resources/news/customers/cooperation-signed-with-estonias-meteorological-agency",
+  "description": "Project to develop machine learning methods that refine the wind forecast of a numerical weather model for a specific location.",
+  "evidence": "Gridraven announced a one-year cooperation agreement with the agency on 27 February 2024. The source describes development and expected use in weather forecasting and road safety, not a finished model in the agency's daily forecast.",
+  "access": "Development took place between the partners. The notice publishes no public interface or model download.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Gridraven: Cooperation signed with Estonia's meteorological agency",
+      "url": "https://www.gridraven.com/resources/news/customers/cooperation-signed-with-estonias-meteorological-agency"
+    }
+  ]
+}

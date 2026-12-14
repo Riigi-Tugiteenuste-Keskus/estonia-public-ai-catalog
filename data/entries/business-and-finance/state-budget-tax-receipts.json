@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "state-budget-tax-receipts",
+  "name": "Taxes and payments received in the state budget",
+  "name_et": "Riigieelarvesse laekunud maksud ja maksed",
+  "org": "Estonian Tax and Customs Board",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-12-02",
+  "checked": "2026-12-14",
+  "url": "https://www.emta.ee/eraklient/amet-uudised-ja-kontakt/uudised-pressiinfo-statistika/statistika-ja-avaandmed",
+  "description": "Monthly file of taxes and payments received in the state budget, in euros by type of tax.",
+  "evidence": "The public CSV answered with HTTP 200 and was last modified on 2 December 2026. The tax board describes updates on the 2nd day of each month or the next working day.",
+  "access": "Files are free to use and share. They show actual tax receipts, not all state budget revenue and expenditure or a forecast. The latest data month is in the file header.",
+  "license": null,
+  "formats": [
+    "CSV",
+    "XLSX"
+  ],
+  "endpoints": [
+    {
+      "type": "File",
+      "url": "https://ncfailid.emta.ee/s/5tgiCTBtD63NC86/download/riigieelarvesse_laekunud_maksud_ja_maksed.csv"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tax and Customs Board: statistics and open data",
+      "url": "https://www.emta.ee/eraklient/amet-uudised-ja-kontakt/uudised-pressiinfo-statistika/statistika-ja-avaandmed"
+    }
+  ]
+}

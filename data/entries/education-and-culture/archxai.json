@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "archxai",
+  "name": "ArchXAI, AI enhanced cross-border archives",
+  "org": "National Archives of Estonia, Xamk, National Archives of Finland, National Archives of Latvia",
+  "kind": "programme",
+  "scope": "eu",
+  "status": "development",
+  "date": "2026-10-06",
+  "checked": "2026-12-14",
+  "url": "https://centralbaltic.eu/project/archxai/",
+  "description": "Estonian, Finnish and Latvian archives develop AI tools for cataloguing and indexing records and for answering information requests.",
+  "evidence": "Interreg project data updated on 6 October 2026 marks the project as ongoing from 1 June 2025 to 31 May 2028. Results of the first reporting period show that the indexing work led by the National Archives of Estonia started ahead of plan. First categories were defined, AI and NLP models selected and sample data collected.",
+  "access": "Development is done by the partner institutions. The goal is to publish open source tools for the public and archivists, but the sources do not confirm finished tools or give a usable API or MCP address.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Interreg Central Baltic: ArchXAI",
+      "url": "https://centralbaltic.eu/project/archxai/"
+    },
+    {
+      "title": "Interreg keep.eu: AI enhanced cross-border archives",
+      "url": "https://keep.eu/projects/34914/AI-enhanced-cross-border-ar-EN/"
+    }
+  ]
+}

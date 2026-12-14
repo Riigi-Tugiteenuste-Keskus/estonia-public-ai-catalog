@@ -1,0 +1,20 @@
+name: Problem with the site or the data files
+description: Something does not work, is hard to use, or is not accessible.
+title: 'Site: '
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, and what did you see?
+    validations:
+      required: true
+  - type: input
+    id: address
+    attributes:
+      label: Address of the page or file
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device or assistive technology

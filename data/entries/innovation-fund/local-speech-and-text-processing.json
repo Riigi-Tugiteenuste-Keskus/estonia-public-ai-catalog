@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "local-speech-and-text-processing",
+  "name": "Estonian speech and text processing on a local server",
+  "name_et": "Eestikeelse kõne ja teksti töötlemine kohalikus serveris",
+  "org": "Ministry of Foreign Affairs",
+  "kind": "ai",
+  "scope": "state",
+  "status": "planned",
+  "date": "2026-02-20",
+  "checked": "2026-12-14",
+  "url": "https://riigikantselei.ee/tehisaru-agentide-prototuubist-kuni-plastjaatmetest-teekatte-katsetuseni-uued-innofondi-projektid",
+  "description": "Planned tool to detect the spoken language, transcribe Estonian speech and draft a memo and action list from a conversation.",
+  "evidence": "The project received funding in the autumn 2025 round of the innovation fund.",
+  "access": null,
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Government Office: projects selected by the innovation fund, 20 February 2026",
+      "url": "https://riigikantselei.ee/tehisaru-agentide-prototuubist-kuni-plastjaatmetest-teekatte-katsetuseni-uued-innofondi-projektid"
+    }
+  ]
+}

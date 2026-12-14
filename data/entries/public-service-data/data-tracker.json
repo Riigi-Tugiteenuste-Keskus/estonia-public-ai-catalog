@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "data-tracker",
+  "name": "Data Tracker",
+  "name_et": "Andmejälgija",
+  "org": "Information System Authority (RIA) and owners of connected databases",
+  "kind": "infra",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-12-02",
+  "checked": "2026-12-14",
+  "url": "https://www.ria.ee/riigi-infosusteem/inimkeskne-andmehaldus/andmejalgija",
+  "description": "Shows a person in the state portal how their personal data in connected databases has been used.",
+  "evidence": "RIA's page updated on 2 December 2026 confirms use of protocol v2 and publication of the v3 specification. Wider integration is planned for 2027. The 31 December 2030 deadline on the page is linked to a bill still in progress and may change.",
+  "access": "People log in to eesti.ee to see their own usage history. An institution needs X-tee and a service that follows the protocol. Usage history is not open data or an API for third parties.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "RIA: Data Tracker",
+      "url": "https://www.ria.ee/riigi-infosusteem/inimkeskne-andmehaldus/andmejalgija"
+    }
+  ]
+}

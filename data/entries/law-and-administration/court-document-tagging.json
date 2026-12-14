@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "court-document-tagging",
+  "name": "Automatic tagging of court documents",
+  "name_et": "Kohtudokumentide automaatne märgendamine",
+  "org": "Centre of Registers and Information Systems (RIK), Estonian courts",
+  "kind": "ai",
+  "scope": "state",
+  "status": "documented",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://www.rik.ee/en/international/ai-solutions",
+  "description": "Tags offence classifications, subjects, objects and addresses in court texts to support data analysis, case comparison and legal statistics.",
+  "evidence": "RIK's undated official page says that automatic tagging has started to improve the quality of court document data. The page's wider list of automation options does not prove that all of them are in use.",
+  "access": "Described as a data processing tool of RIK and the courts. The source gives no public service, API, number of users or accuracy figures.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "RIK: AI solutions",
+      "url": "https://www.rik.ee/en/international/ai-solutions"
+    }
+  ]
+}

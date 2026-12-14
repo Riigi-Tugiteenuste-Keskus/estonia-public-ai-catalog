@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "health-statistics-database",
+  "name": "Health statistics and health research database",
+  "name_et": "Tervisestatistika ja terviseuuringute andmebaas",
+  "org": "National Institute for Health Development (TAI)",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026",
+  "checked": "2026-12-14",
+  "url": "https://statistika.tai.ee/",
+  "description": "Aggregate statistics on health, illness, health services and health behaviour in PxWeb tables with an API.",
+  "evidence": "The TAI user guide for 2026 confirms free use, continuous updates and machine-readable API output. A request to the public API root returned the list of databases.",
+  "access": "Public and free, with credit to TAI and the specific data source and table. The API URL and JSON input are shown in the table view. The database publishes statistics, not identifiable patient data.",
+  "license": null,
+  "formats": [
+    "JSON",
+    "JSON-stat",
+    "CSV",
+    "XML",
+    "XLSX",
+    "PX"
+  ],
+  "endpoints": [
+    {
+      "type": "API",
+      "url": "https://statistika.tai.ee/api/v1/et"
+    }
+  ],
+  "sources": [
+    {
+      "title": "TAI: Health Statistics and Health Research Database user guide, 2026",
+      "url": "https://statistika.tai.ee/Resources/Info/juhend_en.pdf"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "digital-society-development-plan-2035",
+  "name": "Digital Society Development Plan 2035",
+  "name_et": "Digiühiskonna arengukava 2035",
+  "org": "Ministry of Justice and Digital Affairs, Government of Estonia",
+  "kind": "programme",
+  "scope": "state",
+  "status": "documented",
+  "date": "2026-05-08",
+  "checked": "2026-12-14",
+  "url": "https://www.justdigi.ee/uudised/valitsus-kinnitas-eesti-digiuhiskonna-arengukava-aastani-2035",
+  "description": "National strategy for digital government, systematic AI adoption, transparent data use and sovereign computing capacity up to 2035.",
+  "evidence": "A notice of 8 May 2026 says the government approved the plan. For 2030 it targets AI use in 75% of companies and public institutions, and at least 425 million euros in lower costs of public sector services, development and processes. This is a target, not an achieved saving.",
+  "access": "Public PDF and policy guidance, not a call for applications or an AI service open to users. Implementation depends on programmes, budgets and the work of the responsible institutions.",
+  "license": null,
+  "formats": [
+    "PDF"
+  ],
+  "endpoints": [
+    {
+      "type": "File",
+      "url": "https://www.justdigi.ee/sites/default/files/documents/2026-05/D%C3%9CAK%202035%20arengukava.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ministry of Justice and Digital Affairs: Government approved the Digital Society Development Plan to 2035",
+      "url": "https://www.justdigi.ee/uudised/valitsus-kinnitas-eesti-digiuhiskonna-arengukava-aastani-2035"
+    },
+    {
+      "title": "Ministry of Justice and Digital Affairs: Digital Society Development Plan 2035",
+      "url": "https://www.justdigi.ee/sites/default/files/documents/2026-05/D%C3%9CAK%202035%20arengukava.pdf"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "riigiraha",
+  "name": "Riigiraha public finance explorer",
+  "name_et": "Riigiraha",
+  "org": "Ministry of Finance",
+  "kind": "data",
+  "scope": "state",
+  "status": "documented",
+  "date": "2016-02-17",
+  "checked": "2026-12-14",
+  "url": "https://riigiraha.fin.ee/",
+  "description": "Public analysis application for viewing, comparing and downloading accounting data of general government entities.",
+  "evidence": "A Ministry of Finance notice of 17 February 2016 says data for the whole general government sector was added in early 2016.",
+  "access": "According to the notice, anyone can view, compare, analyse and download data without logging in.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Ministry of Finance: Accounting data of the whole government sector is available as open data",
+      "url": "https://fin.ee/en/news/estonia-has-made-all-government-sectors-accounting-data-available-opendata"
+    },
+    {
+      "title": "Ministry of Finance: Riigiraha",
+      "url": "https://riigiraha.fin.ee/"
+    }
+  ]
+}

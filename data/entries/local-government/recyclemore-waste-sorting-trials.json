@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "recyclemore-waste-sorting-trials",
+  "name": "RecycleMore local waste sorting trials",
+  "name_et": "RecycleMore kohaliku jäätmesortimise katsed",
+  "org": "City of Tartu, City of Tallinn, Recycle More OÜ",
+  "kind": "ai",
+  "scope": "local",
+  "status": "pilot",
+  "date": "2026-06-19",
+  "checked": "2026-12-14",
+  "url": "https://tartu.ee/testi-tartus",
+  "description": "Free mobile app that recognises waste material from a photo and gives sorting instructions and suitable collection points.",
+  "evidence": "Tartu names RecycleMore among its test projects so far. The Tallinn list changed on 19 June 2026 describes a local trial of about half a year, and Tallinn's selection was confirmed in a city news item of 1 October 2025.",
+  "access": "The app is free for users, who can also report full containers. The city pages publish no open licence or API for local container data.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Tartu: Test in Tartu",
+      "url": "https://tartu.ee/testi-tartus"
+    },
+    {
+      "title": "Tallinn: test projects",
+      "url": "https://www.tallinn.ee/et/tallinnovatsioon/testimisprojektid"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "parnu-mobility-platform",
+  "name": "Pärnu mobility platform",
+  "name_et": "Pärnu liikuvusplatvorm",
+  "org": "Pärnu City Government, GaiaHub OÜ, Tehnopol Science and Business Park",
+  "kind": "ai",
+  "scope": "local",
+  "status": "pilot",
+  "date": "2026-12-03",
+  "checked": "2026-12-14",
+  "url": "https://liikuvus.parnu.ee/",
+  "description": "Combines public bicycle route planning with mobility analysis for city officials, using anonymous AI-based traffic counts.",
+  "evidence": "Pärnu announced the opening of the public platform on 22 September 2026. A Tehnopol overview of 3 December 2026 says use continues as a pilot with maintenance and technical support after the innovation fund project ended.",
+  "access": "On the public website anyone can plan bicycle routes and view count data, while the analysis environment for officials is separate. The sources name no public data API or reuse licence.",
+  "license": null,
+  "formats": [],
+  "endpoints": [
+    {
+      "type": "Web app",
+      "url": "https://liikuvus.parnu.ee/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pärnu: Mobility platform helps cyclists plan their route",
+      "url": "https://parnu.ee/uudised/parnu-liikuvusplatvorm-aitab-jalgratturitel-teekonda-planeerida"
+    },
+    {
+      "title": "Tehnopol: How technology helps to run Pärnu smarter",
+      "url": "https://www.tehnopol.ee/parnu-innovatsioonifond/"
+    },
+    {
+      "title": "Pärnu: innovation fund, four solutions for a smarter city",
+      "url": "https://parnu.ee/uudised/parnu-innovatsioonifond-neli-lahendust-targemale-linnale"
+    },
+    {
+      "title": "Pärnu and GaiaHub: Mobility in Pärnu",
+      "url": "https://liikuvus.parnu.ee/"
+    }
+  ]
+}

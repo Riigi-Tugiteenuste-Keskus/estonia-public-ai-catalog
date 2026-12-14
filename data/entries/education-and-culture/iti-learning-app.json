@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "iti-learning-app",
+  "name": "ITI learning app",
+  "name_et": "ITI",
+  "org": "AI Leap Foundation, OpenAI, Estonian educational psychologists and researchers, Institute of the Estonian Language",
+  "kind": "assistant",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-09-01",
+  "checked": "2026-12-14",
+  "url": "https://tihupe.ee/opirakendus/",
+  "description": "ChatGPT-based learning app adapted for Estonian students that asks for their reasoning and helps spot mistakes instead of giving ready answers.",
+  "evidence": "According to the official app page, accounts were created from late January 2026 for about 20,000 students in grades 10 and 11 of 154 schools. A ministry notice of 1 September 2026 also covers the target group of ITI licences. The programme's research page marks the impact study as in progress, with results expected by the end of 2026.",
+  "access": "For eligible students of schools in the programme, with accounts created by the programme. Basic school students get no licences, and the sources describe no public API or MCP interface. The organiser says student chats are not used to train models. The app is evaluated against 19 pedagogical behaviour criteria.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "AI Leap: ITI learning app",
+      "url": "https://tihupe.ee/opirakendus/"
+    },
+    {
+      "title": "Ministry of Education and Research: AI Leap reaches vocational education and basic school teachers in autumn",
+      "url": "https://hm.ee/uudised/ti-hupe-jouab-sugisest-kutseharidusse-ja-pohikooliopetajateni"
+    },
+    {
+      "title": "AI Leap: studies and summaries",
+      "url": "https://tihupe.ee/kokkuvotted/"
+    }
+  ]
+}

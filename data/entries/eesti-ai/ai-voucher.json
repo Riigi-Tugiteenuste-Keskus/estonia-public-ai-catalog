@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "ai-voucher",
+  "name": "AI voucher",
+  "name_et": "Tehisaru osak",
+  "org": "Ministry of Economic Affairs and Communications and Estonian Business and Innovation Agency",
+  "kind": "programme",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-12",
+  "checked": "2026-12-14",
+  "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=18",
+  "description": "Grant for companies to test and adopt AI, with 20% co-financing and projects of up to nine months.",
+  "evidence": "223 applications were submitted. The measure can support one hundred projects with 20,000 euros each.",
+  "access": null,
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Government Office: Eesti.ai 2026 summary, p. 18",
+      "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=18"
+    }
+  ]
+}

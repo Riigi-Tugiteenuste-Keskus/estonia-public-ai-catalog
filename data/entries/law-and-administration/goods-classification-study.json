@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "goods-classification-study",
+  "name": "Goods classification from text descriptions",
+  "name_et": "Kaupade klassifitseerimine tekstilise kirjelduse alusel: rakendusuuring",
+  "org": "Statistics Estonia, Ministry of Economic Affairs and Communications",
+  "kind": "model",
+  "scope": "state",
+  "status": "completed",
+  "date": "2024-06-28",
+  "checked": "2026-12-14",
+  "url": "https://stat.ee/sites/default/files/2024-08/kaupade_klassifitseerimine_tekstist_raport_280624.pdf",
+  "description": "Applied study that tested predicting Combined Nomenclature codes from goods descriptions with Intrastat and Extrastat data of 2019-2023.",
+  "evidence": "In Hans Hõrak's report of 28 June 2024 the Extrastat model reached 95% accuracy within nine suggested codes. Considering description quality and goods left out of the model, the usefulness of an interactive tool was estimated at 82.7% of Extrastat records.",
+  "access": "The report is a public PDF. The study created no customs service in use, and the source offers no public model file or prediction interface. Choosing the right code would stay with the user.",
+  "license": null,
+  "formats": [
+    "PDF"
+  ],
+  "endpoints": [
+    {
+      "type": "File",
+      "url": "https://stat.ee/sites/default/files/2024-08/kaupade_klassifitseerimine_tekstist_raport_280624.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Statistics Estonia: Goods classification from text descriptions, study report",
+      "url": "https://stat.ee/sites/default/files/2024-08/kaupade_klassifitseerimine_tekstist_raport_280624.pdf"
+    },
+    {
+      "title": "Statistics Estonia: Machine learning makes it easier to find customs goods codes",
+      "url": "https://stat.ee/et/uudised/masinope-teeb-inimeste-tood-tollis-kaubakoodi-leidmisel-lihtsamaks"
+    }
+  ]
+}

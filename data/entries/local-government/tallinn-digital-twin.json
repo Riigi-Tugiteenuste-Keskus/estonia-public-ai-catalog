@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tallinn-digital-twin",
+  "name": "Tallinn digital twin",
+  "name_et": "Tallinna digikaksik",
+  "org": "City of Tallinn",
+  "kind": "infra",
+  "scope": "local",
+  "status": "development",
+  "date": "2026-11-25",
+  "checked": "2026-12-14",
+  "url": "https://www.tallinn.ee/et/digikaksik/tutvustus",
+  "description": "Data infrastructure that links spatial data, sensors, 3D models and simulations for city planning and maintenance.",
+  "evidence": "The official timeline, changed on 25 November 2026, lists a platform demo, MVP development and a technical specification for 2026. The launch of services is placed in 2027 or later.",
+  "access": "Development for city specialists and partners. The overview sets no terms for a public API of the whole platform and no common data licence.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Tallinn: digital twin overview",
+      "url": "https://www.tallinn.ee/et/digikaksik/tutvustus"
+    }
+  ]
+}

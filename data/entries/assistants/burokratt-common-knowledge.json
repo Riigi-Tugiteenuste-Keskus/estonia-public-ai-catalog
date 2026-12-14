@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "burokratt-common-knowledge",
+  "name": "Bürokratt Common Knowledge Base",
+  "org": "Information System Authority (RIA) and Bürokratt development partners",
+  "kind": "infra",
+  "scope": "state",
+  "status": "documented",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://github.com/buerokratt/Common-Knowledge",
+  "description": "Bürokratt module that collects, cleans and prepares an institution's chosen web pages, API content and files for language model use.",
+  "evidence": "The README of the official Common-Knowledge repository describes collection, cleaning, storage and REST workflows, and a limit of one institution per installation. External management interfaces require authentication.",
+  "access": "Public source code that developers can install, with data sources and cleaning managed by the institution. REST interfaces of an installation have restricted access and are not an open government data service.",
+  "license": null,
+  "formats": [
+    "HTML",
+    "JSON",
+    "ZIP"
+  ],
+  "endpoints": [
+    {
+      "type": "Source code",
+      "url": "https://github.com/buerokratt/Common-Knowledge"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RIA, Bürokratt: Common Knowledge repository",
+      "url": "https://github.com/buerokratt/Common-Knowledge"
+    }
+  ]
+}

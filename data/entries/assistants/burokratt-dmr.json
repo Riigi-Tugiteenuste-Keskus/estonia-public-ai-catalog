@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "burokratt-dmr",
+  "name": "Bürokratt Distributed Message Rooms (DMR)",
+  "org": "Information System Authority (RIA) and Bürokratt development partners",
+  "kind": "infra",
+  "scope": "state",
+  "status": "development",
+  "date": "2026-10-20",
+  "checked": "2026-12-14",
+  "url": "https://github.com/buerokratt/DMR",
+  "description": "Relays encrypted questions and answers between Bürokratt installations over WebSocket and RabbitMQ.",
+  "evidence": "The implementation status of 20 October 2026 confirms encryption and message forwarding by recipient identifier. The public Ruuter of a Bürokratt installation does not call the DMR agent interface, and the message contract that links a classification request to its answer still needs to be implemented.",
+  "access": "Source code and local test instructions are public. Joining the network requires an installation, agent registration, keys and configuration. The documented /v1/messages path is relative to an installation, not a public national API. A DMR agent relays messages and does not plan administrative actions.",
+  "license": null,
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "Source code",
+      "url": "https://github.com/buerokratt/DMR"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RIA, Bürokratt: Distributed Message Rooms repository",
+      "url": "https://github.com/buerokratt/DMR"
+    },
+    {
+      "title": "RIA, Bürokratt: implementation status, reviewed 20 October 2026",
+      "url": "https://github.com/buerokratt/Buerokratt-onboarding/blob/main/docs/architecture/implementation-status.md"
+    }
+  ]
+}

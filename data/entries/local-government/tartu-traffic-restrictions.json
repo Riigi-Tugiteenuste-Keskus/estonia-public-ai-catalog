@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tartu-traffic-restrictions",
+  "name": "Tartu traffic restrictions",
+  "name_et": "Tartu liikluspiirangute avaandmed",
+  "org": "Tartu City Government",
+  "kind": "data",
+  "scope": "local",
+  "status": "operational",
+  "date": "2026-12-14",
+  "checked": "2026-12-14",
+  "url": "https://avaandmed.tartulv.ee/maps/c4c837f302ad4f41ae0a59375baa8daa",
+  "description": "Current and future closures of roads, car parks and other areas in Tartu, with notification and stage data.",
+  "evidence": "Metadata of the public ArcGIS item PI_liikluspiirangud_avaandmed was changed on 14 December 2026. The service answers public requests and allows the Query operation and JSON output.",
+  "access": "Public use without login, with credit to Tartu City Government. The service structure and address may change. A response returns at most 2000 objects, so larger datasets need several requests.",
+  "license": "CC BY 4.0",
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "ArcGIS REST API",
+      "url": "https://gis.tartulv.ee/arcgis/rest/services/Sulgemised/PI_liikluspiirangud_avaandmed/FeatureServer"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tartu City Government: open data",
+      "url": "https://avaandmed.tartulv.ee/"
+    },
+    {
+      "title": "Tartu geoHUB: PI_liikluspiirangud_avaandmed",
+      "url": "https://avaandmed.tartulv.ee/maps/c4c837f302ad4f41ae0a59375baa8daa"
+    },
+    {
+      "title": "Tartu: PI_liikluspiirangud_avaandmed service description",
+      "url": "https://gis.tartulv.ee/arcgis/rest/services/Sulgemised/PI_liikluspiirangud_avaandmed/FeatureServer?f=pjson"
+    }
+  ]
+}

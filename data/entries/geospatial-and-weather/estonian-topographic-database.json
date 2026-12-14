@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "estonian-topographic-database",
+  "name": "Estonian Topographic Database (ETAK)",
+  "name_et": "Eesti topograafia andmekogu (ETAK) avaandmed",
+  "org": "Land and Spatial Development Board",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2025-03-03",
+  "checked": "2026-12-14",
+  "url": "https://geoportaal.maaruum.ee/eng/spatial-data/estonian-topographic-database/download-topographic-data-p618.html",
+  "description": "Vector data on buildings, land use, roads, water bodies, relief and utilities through WFS or as downloads by theme.",
+  "evidence": "The service description updated on 3 March 2025 lists 39 main ETAK layers and a WFS limit of 5000 objects per request. A WFS 2.0.0 GetCapabilities request returned an XML description.",
+  "access": "Free public use, including commercial use, under the board's open data licence. Paging is needed to load larger layers from WFS. Attribution and the licence text or link must be kept when redistributing.",
+  "license": "Land and Spatial Development Board open data licence (1 January 2025)",
+  "formats": [
+    "WFS",
+    "WMS",
+    "SHP",
+    "GDB",
+    "TAB",
+    "GPKG",
+    "DGN",
+    "DWG",
+    "ZIP"
+  ],
+  "endpoints": [
+    {
+      "type": "WFS",
+      "url": "https://gsavalik.envir.ee/geoserver/etak/ows?service=WFS&version=2.0.0&request=GetCapabilities"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Land and Spatial Development Board: Download topographic data",
+      "url": "https://geoportaal.maaruum.ee/eng/spatial-data/estonian-topographic-database/download-topographic-data-p618.html"
+    },
+    {
+      "title": "Land and Spatial Development Board: Public WMS, WFS",
+      "url": "https://geoportaal.maaruum.ee/eng/services/public-wms-wfs-p346.html"
+    },
+    {
+      "title": "Land and Spatial Development Board: open data licence",
+      "url": "https://geoportaal.maaruum.ee/avaandmete-litsents"
+    }
+  ]
+}

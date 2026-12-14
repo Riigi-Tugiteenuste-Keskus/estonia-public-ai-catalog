@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "solar-park-detection-model",
+  "name": "Solar park detection model",
+  "name_et": "Päikeseparkide tuvastamise mudel",
+  "org": "Land and Spatial Development Board",
+  "kind": "model",
+  "scope": "state",
+  "status": "operational",
+  "date": "2025-07-10",
+  "checked": "2026-12-14",
+  "url": "https://maaruum.ee/blogi/kuidas-aitab-tehisaru-kaarti-luua",
+  "description": "Deep learning model that finds solar parks on new orthophotos and creates a map layer for cartographers to check.",
+  "evidence": "The board confirmed on 10 July 2025 that it has a working model. A cartographer checks the results before publication. During training the model had to learn to tell solar parks from greenhouses.",
+  "access": "Internal map production tool. The source offers no public model download or interface.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Land and Spatial Development Board: How does AI help to make a map?",
+      "url": "https://maaruum.ee/blogi/kuidas-aitab-tehisaru-kaarti-luua"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "public-sector-payment-data",
+  "name": "Public sector payment data",
+  "name_et": "Makseandmike avaandmed",
+  "org": "State Shared Service Centre (RTK)",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-12-13",
+  "checked": "2026-12-14",
+  "url": "https://saldo.rtk.ee/saldo-app/avaandmed",
+  "description": "Yearly ZIP files of payment data from the SALDO application for analysing public sector spending.",
+  "evidence": "The public list returned 13 December 2026 as the export time of the 2026 file with file ID 3978. Downloading it returned HTTP 200 and a ZIP file.",
+  "access": "The list and files worked without authentication. Take the file ID from a fresh list, as it is not a permanent code for the year. The request paths belong to a public application. No separate versioned API contract or named licence was found.",
+  "license": null,
+  "formats": [
+    "JSON",
+    "ZIP"
+  ],
+  "endpoints": [
+    {
+      "type": "API",
+      "url": "https://saldo.rtk.ee/saldo-api/avaandmed/list"
+    },
+    {
+      "type": "File",
+      "url": "https://saldo.rtk.ee/saldo-api/avaandmed/file/3978"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RTK: payment data open data",
+      "url": "https://saldo.rtk.ee/saldo-app/avaandmed"
+    },
+    {
+      "title": "RTK: payment data file list",
+      "url": "https://saldo.rtk.ee/saldo-api/avaandmed/list"
+    }
+  ]
+}

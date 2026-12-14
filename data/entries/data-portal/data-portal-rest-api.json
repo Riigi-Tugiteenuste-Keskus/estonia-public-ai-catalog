@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "data-portal-rest-api",
+  "name": "Estonian data portal REST API",
+  "name_et": "Teabevärava REST-liides (Data Dataset API)",
+  "org": "Information System Authority (RIA)",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://andmed.eesti.ee/api/dataset-docs/",
+  "description": "REST API for searching public datasets and reading their full metadata as paged JSON.",
+  "evidence": "The published Swagger describes Data Dataset API 1.0.1 with v2 and v3 endpoints. Anonymous v3 search and a single-dataset request succeeded on 14 December 2026.",
+  "access": "Public GET requests need no authentication. Search accepts a limit of 1 to 75 (default 20) and pages start at 1. Filters cover free text, language, information holder, dataset type, format, year and legislation. The organisation API uses an accessToken obtained with an API key at /api/auth/key-login, not the MCP OAuth token.",
+  "license": null,
+  "formats": [
+    "JSON",
+    "OpenAPI 3.0.0"
+  ],
+  "endpoints": [
+    {
+      "type": "REST API",
+      "url": "https://andmed.eesti.ee/api/v3/datasets/search"
+    },
+    {
+      "type": "API documentation",
+      "url": "https://andmed.eesti.ee/api/dataset-docs/"
+    },
+    {
+      "type": "OpenAPI schema in a JavaScript file",
+      "url": "https://andmed.eesti.ee/api/dataset-docs/swagger-ui-init.js"
+    },
+    {
+      "type": "OpenAPI",
+      "url": "https://andmed.eesti.ee/api/dataset-docs/json"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RIA: Data Dataset API",
+      "url": "https://andmed.eesti.ee/api/dataset-docs/"
+    },
+    {
+      "title": "RIA code repository: REST API examples",
+      "url": "https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/main/guides/rest-api-examples.md"
+    }
+  ]
+}

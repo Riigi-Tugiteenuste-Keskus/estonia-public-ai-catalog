@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "verso-vision",
+  "name": "Verso Vision",
+  "org": "Tartu University Hospital, Verso Vision, Alarmest",
+  "kind": "ai",
+  "scope": "public",
+  "status": "operational",
+  "date": "2024-02-14",
+  "checked": "2026-12-14",
+  "url": "https://www.kliinikum.ee/kliinikum-rakendab-tehisintellekti-kukkumiste-ennetamiseks-ja-tuvastamiseks/",
+  "description": "Computer vision system that tracks patient movement, detects falls and alerts nursing staff to fall risk in a mobile app.",
+  "evidence": "The hospital's 2024 annual report confirms deployment on 14 February 2024 in the internal medicine, rheumatology and endocrinology department. It also describes falls that had previously gone unnoticed and preparations to extend the system to palliative care.",
+  "access": "Patient safety system installed by the hospital with a staff mobile app. Access is limited to hospital staff, and no public API or patient-run model is described.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Tartu University Hospital: 2024 consolidated annual report",
+      "url": "https://www.kliinikum.ee/wp-content/uploads/2025/03/2024_tartu-ulikooli-kliinikum_aastaaruanne.pdf"
+    },
+    {
+      "title": "Tartu University Hospital: AI for preventing and detecting falls",
+      "url": "https://www.kliinikum.ee/kliinikum-rakendab-tehisintellekti-kukkumiste-ennetamiseks-ja-tuvastamiseks/"
+    },
+    {
+      "title": "AMD Silo AI: Silo AI and Verso Vision develop computer vision to assist healthcare staff",
+      "url": "https://www.amd.com/en/blogs/2022/silo-ai-and-verso-vision-develop-computer-vision.html"
+    }
+  ]
+}

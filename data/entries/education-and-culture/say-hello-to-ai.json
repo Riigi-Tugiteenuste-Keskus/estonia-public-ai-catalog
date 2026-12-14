@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "say-hello-to-ai",
+  "name": "Say hello to AI",
+  "name_et": "Ütleme tehisarule tere!",
+  "org": "Ministry of Justice and Digital Affairs, National Library of Estonia, Estonian Librarians' Association, participating libraries",
+  "kind": "programme",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-09-21",
+  "checked": "2026-12-14",
+  "url": "https://www.teretehisaru.ee/",
+  "description": "Library training programme that teaches residents to use common AI tools, write prompts and judge AI-generated content critically.",
+  "evidence": "The ministry announced on 21 September 2026 that registration had opened in more than one hundred libraries, with about 90 workshops scheduled and 150 trained library staff. The programme continues until the end of May 2027. A pilot started in May 2026 was an earlier stage of the same initiative.",
+  "access": "Free for everyone, with registration at a local library or on the campaign website. Workshops usually have 1 to 10 participants, and a library computer can be used. A free 12-hour online course can be taken at one's own pace.",
+  "license": null,
+  "formats": [],
+  "endpoints": [
+    {
+      "type": "Training portal",
+      "url": "https://www.teretehisaru.ee/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ministry of Justice and Digital Affairs: Free AI training starts in more than one hundred libraries",
+      "url": "https://www.justdigi.ee/uudised/enam-kui-sajas-raamatukogus-ule-eesti-algavad-tasuta-tehisaru-koolitused"
+    },
+    {
+      "title": "Digital State Academy: Say hello to AI",
+      "url": "https://www.teretehisaru.ee/"
+    },
+    {
+      "title": "Eesti.ai: Estonian librarians receive training to conduct AI training",
+      "url": "https://eesti.ai/en/news/estonian-librarians-receive-training-conduct-artificial-intelligence-training"
+    }
+  ]
+}

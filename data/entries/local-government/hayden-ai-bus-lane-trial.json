@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "hayden-ai-bus-lane-trial",
+  "name": "Hayden AI bus lane and bus stop enforcement trial",
+  "name_et": "Hayden AI bussiradade ja bussipeatuste järelevalve katse",
+  "org": "City of Tallinn, Hayden AI",
+  "kind": "ai",
+  "scope": "local",
+  "status": "historical",
+  "date": "2024-05-16",
+  "checked": "2026-12-14",
+  "url": "https://www.tallinn.ee/et/ettevotjale/uudis/tallinn-katsetab-tehisintellekti-liiklusohutuse-ja-tohususe-suurendamiseks",
+  "description": "Trial of bus-mounted AI cameras that detect vehicles breaking the rules of bus lanes and bus stops.",
+  "evidence": "A Tallinn news item of 16 May 2024 describes a test with camera systems on two buses. The 2026 list of test projects includes a record of the earlier Hayden trial.",
+  "access": "City and company trial. The sources publish no public service or open interface to camera data.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Tallinn: Tallinn tests AI to improve traffic safety and efficiency",
+      "url": "https://www.tallinn.ee/et/ettevotjale/uudis/tallinn-katsetab-tehisintellekti-liiklusohutuse-ja-tohususe-suurendamiseks"
+    },
+    {
+      "title": "Tallinn: test projects",
+      "url": "https://www.tallinn.ee/et/tallinnovatsioon/testimisprojektid"
+    }
+  ]
+}

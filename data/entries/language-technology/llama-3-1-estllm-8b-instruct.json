@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "llama-3-1-estllm-8b-instruct",
+  "name": "Llama-3.1-EstLLM-8B-Instruct-1125",
+  "org": "University of Tartu (TartuNLP), Tallinn University of Technology (TalTechNLP)",
+  "kind": "model",
+  "scope": "public",
+  "status": "pilot",
+  "date": "2026-11-28",
+  "checked": "2026-12-14",
+  "url": "https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-8B-Instruct-1125",
+  "description": "Instruction-following language model for Estonian and English with eight billion parameters, adapted from Llama 3.1.",
+  "evidence": "The third version of the EstLLM paper was published on 28 November 2026. The study reports better Estonian ability after continued pretraining and post-training. The model card calls this model an early prototype with a context limit of about 4096 tokens.",
+  "access": "Model weights and usage examples are public on Hugging Face. Users need suitable computing resources and must follow the Llama 3.1 licence. Multi-turn chat quality is not guaranteed, and merging may cause side effects. The model card lists no Hugging Face inference provider. It is a published research model, not a government advice service.",
+  "license": "Llama 3.1 Community License Agreement",
+  "formats": [
+    "Safetensors",
+    "BF16"
+  ],
+  "endpoints": [
+    {
+      "type": "Model repository",
+      "url": "https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-8B-Instruct-1125"
+    }
+  ],
+  "sources": [
+    {
+      "title": "TartuNLP: Llama-3.1-EstLLM-8B-Instruct-1125 model card",
+      "url": "https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-8B-Instruct-1125"
+    },
+    {
+      "title": "EstLLM authors: Enhancing Estonian Capabilities in Multilingual LLMs via Continued Pretraining and Post-Training",
+      "url": "https://arxiv.org/abs/2603.02041"
+    }
+  ]
+}

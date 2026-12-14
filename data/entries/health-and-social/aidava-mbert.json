@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "aidava-mbert",
+  "name": "AIDAVA-mBERT",
+  "org": "AIDAVA consortium, North Estonia Medical Centre",
+  "kind": "model",
+  "scope": "eu",
+  "status": "documented",
+  "date": "2026-06-17",
+  "checked": "2026-12-14",
+  "url": "https://cordis.europa.eu/project/id/101057062/reporting",
+  "description": "Multilingual clinical language model that extracts named entities and time information from Estonian, Dutch and German health texts.",
+  "evidence": "The AIDAVA period 2 report, updated on 17 June 2026, describes the completed model and its use in health data curation tools. It is a machine learning component of the AIDAVA assistant, not a separate Estonian public e-service.",
+  "access": "The report publishes no download address for model weights, no licence and no public API. The underlying clinical data is sensitive and needs a legal basis for use.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "European Commission, CORDIS: AIDAVA period 2 report",
+      "url": "https://cordis.europa.eu/project/id/101057062/reporting"
+    }
+  ]
+}

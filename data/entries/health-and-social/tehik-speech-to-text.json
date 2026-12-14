@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tehik-speech-to-text",
+  "name": "Central speech-to-text for the health management desktop",
+  "name_et": "Kõnest-tekstiks keskse võimekuse loomine ja integreerimine TJT-sse",
+  "org": "Health and Welfare Information Systems Centre (TEHIK), Ministry of Social Affairs",
+  "kind": "ai",
+  "scope": "state",
+  "status": "planned",
+  "date": "2026-02-20",
+  "checked": "2026-12-14",
+  "url": "https://s3-web-1a.tehik.ee/tehik-live-web-prd/s3fs-public/2026-08/terviseinfosusteemide_rakenduskava_0.pdf",
+  "description": "Planned central speech recognition that would turn health professionals' speech into text to speed up treatment documentation.",
+  "evidence": "Activity Ü5.2.1 appears under the AI pilots sub-goal in version 1.0 of the health information systems implementation plan 2025-2030, dated 20 February 2026. The table gives no priority for the activity, and the document does not confirm deployment.",
+  "access": "Planned for health professionals through the health management desktop (Tervisejuhtimise töölaud). The plan publishes no public access, technical interface, model or terms of use.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "TEHIK: Health information systems implementation plan 2025-2030, version 1.0",
+      "url": "https://s3-web-1a.tehik.ee/tehik-live-web-prd/s3fs-public/2026-08/terviseinfosusteemide_rakenduskava_0.pdf"
+    }
+  ]
+}

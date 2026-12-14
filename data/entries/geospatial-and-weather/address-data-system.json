@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "address-data-system",
+  "name": "Address Data System (ADS)",
+  "name_et": "Aadressiandmete süsteemi (ADS) avaandmed",
+  "org": "Land and Spatial Development Board",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://geoportaal.maaruum.ee/eng/spatial-data/address-data-p313.html",
+  "description": "Official addresses, address components, identifiers and location points of cadastral units, buildings and building parts.",
+  "evidence": "The official description confirms that full extracts are made at the start of each month with coordinates in the L-EST97 system. It has no clearly identifiable publication date.",
+  "access": "Open data without a separate licence agreement. Extracts are in the public ADS service and on the SFTP server aksfailid.maaruum.ee. SFTP access is limited for foreign IP addresses, with help from ads.abi@maaruum.ee.",
+  "license": null,
+  "formats": [
+    "CSV"
+  ],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Land and Spatial Development Board: Address data",
+      "url": "https://geoportaal.maaruum.ee/eng/spatial-data/address-data-p313.html"
+    }
+  ]
+}

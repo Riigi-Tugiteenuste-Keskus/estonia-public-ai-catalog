@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "relevium",
+  "name": "RELEVIUM",
+  "org": "North Estonia Medical Centre, University Medical Center Mainz, RELEVIUM consortium",
+  "kind": "programme",
+  "scope": "eu",
+  "status": "completed",
+  "date": "2026-11-30",
+  "checked": "2026-12-14",
+  "url": "https://cordis.europa.eu/project/id/101057821",
+  "description": "Research project that combined AI-based remote monitoring, nutrition, physical activity and pain management for people with advanced pancreatic cancer.",
+  "evidence": "CORDIS marks the project as closed on 30 November 2026. A medical centre notice of 2 February 2022 confirms its participation. The CORDIS results list includes machine learning publications but no results of the final clinical study.",
+  "access": "Tools for patients, carers and clinical teams under the study protocol, where the medical centre's role was to recruit patients. The sources describe no public patient service or AI API.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "European Commission, CORDIS: RELEVIUM project 101057821",
+      "url": "https://cordis.europa.eu/project/id/101057821"
+    },
+    {
+      "title": "European Commission, CORDIS: RELEVIUM results",
+      "url": "https://cordis.europa.eu/project/id/101057821/results"
+    },
+    {
+      "title": "North Estonia Medical Centre: Horizon Europe health project funding decisions",
+      "url": "https://regionaalhaigla.ee/uudised/regionaalhaiglat-saatis-euroopa-horisondi-teadusrahastu-tervise-projektide-taotlusvoorus"
+    }
+  ]
+}

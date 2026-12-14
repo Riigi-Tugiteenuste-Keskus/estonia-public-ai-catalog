@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "ai-action-plan-2024-2026",
+  "name": "AI Action Plan 2024-2026",
+  "name_et": "Tehisintellekti tegevuskava 2024-2026",
+  "org": "Ministry of Economic Affairs and Communications, Ministry of Justice, Ministry of Education and Research, Government Office",
+  "kind": "programme",
+  "scope": "state",
+  "status": "documented",
+  "date": "2024",
+  "checked": "2026-12-14",
+  "url": "https://www.kratid.ee/_files/ugd/7df26f_21000a2dd36c4a66a30eea97563370a3.pdf",
+  "description": "Third national AI action plan, which lists public sector, business, research, trust and computing actions with owners and deadlines.",
+  "evidence": "The plan describes existing funding of at least 85 million euros and targets 300 public sector AI solutions and 85 institutions using AI by the end of 2026. The plan allocates no money itself, and the analysis of results is due after the period ends.",
+  "access": "Public PDF. Funding and support services are available through separate measures, and the targets in the plan are not proof that they were met.",
+  "license": null,
+  "formats": [
+    "PDF"
+  ],
+  "endpoints": [
+    {
+      "type": "File",
+      "url": "https://www.kratid.ee/_files/ugd/7df26f_21000a2dd36c4a66a30eea97563370a3.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kratid.ee: AI Action Plan 2024-2026",
+      "url": "https://www.kratid.ee/_files/ugd/7df26f_21000a2dd36c4a66a30eea97563370a3.pdf"
+    },
+    {
+      "title": "Ministry of Justice and Digital Affairs: vision and plans",
+      "url": "https://www.kratid.ee/kratt-visioon"
+    }
+  ]
+}

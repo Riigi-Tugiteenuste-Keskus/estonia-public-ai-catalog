@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/schema/entry.schema.json",
+  "title": "Catalog entry",
+  "description": "One service, project, programme, component or data source. The file lives at data/entries/<section>/<id>.json.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Relative path to this schema. Enables validation and hints in the editor."
+    },
+    "id": {
+      "type": "string",
+      "description": "Permanent identifier in lowercase English words joined by hyphens. Equals the file name.",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 60
+    },
+    "name": {
+      "type": "string",
+      "description": "Name in English, or the product name.",
+      "minLength": 2,
+      "maxLength": 90
+    },
+    "name_et": {
+      "type": "string",
+      "description": "Estonian name, when it differs from the English one.",
+      "minLength": 2,
+      "maxLength": 120
+    },
+    "org": {
+      "type": "string",
+      "description": "Responsible organisations or authors, separated by commas.",
+      "minLength": 2,
+      "maxLength": 200
+    },
+    "kind": {
+      "description": "What the item is. Labels are in data/taxonomy.json.",
+      "enum": ["mcp", "agent", "assistant", "ai", "model", "data", "infra", "programme", "inventory"]
+    },
+    "scope": {
+      "description": "Who stands behind the item.",
+      "enum": ["state", "local", "public", "eu", "community"]
+    },
+    "status": {
+      "description": "Stage that the sources support.",
+      "enum": [
+        "operational",
+        "documented",
+        "pilot",
+        "development",
+        "planned",
+        "completed",
+        "historical",
+        "discontinued"
+      ]
+    },
+    "date": {
+      "type": ["string", "null"],
+      "description": "Date of the cited event, data or source, as precise as the source allows. null when the source gives no date.",
+      "pattern": "^[12][0-9]{3}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"
+    },
+    "checked": {
+      "type": "string",
+      "description": "Date when the entry was last compared with its sources.",
+      "format": "date"
+    },
+    "url": {
+      "type": "string",
+      "description": "Main page for people: repository, project page or blog post.",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "description": {
+      "type": "string",
+      "description": "One factual sentence that says what the item does.",
+      "minLength": 30,
+      "maxLength": 180
+    },
+    "evidence": {
+      "type": "string",
+      "description": "What the sources confirm, with dates.",
+      "minLength": 20
+    },
+    "access": {
+      "type": ["string", "null"],
+      "description": "Who can use the item, how, and with what limits.",
+      "minLength": 10
+    },
+    "license": {
+      "type": ["string", "null"],
+      "description": "Licence named by the source. null when none was found, which does not mean that there are no limits."
+    },
+    "formats": {
+      "type": "array",
+      "description": "Data formats or protocols.",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "endpoints": {
+      "type": "array",
+      "description": "Technical addresses: MCP servers, APIs, files, source code.",
+      "items": { "$ref": "#/$defs/endpoint" }
+    },
+    "sources": {
+      "type": "array",
+      "description": "Pages that support the entry. Official sources come first.",
+      "items": { "$ref": "#/$defs/source" },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "org",
+    "kind",
+    "scope",
+    "status",
+    "date",
+    "checked",
+    "url",
+    "description",
+    "evidence",
+    "access",
+    "license",
+    "formats",
+    "endpoints",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "endpoint": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "minLength": 2 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" }
+      },
+      "required": ["type", "url"],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" }
+      },
+      "required": ["title", "url"],
+      "additionalProperties": false
+    }
+  }
+}

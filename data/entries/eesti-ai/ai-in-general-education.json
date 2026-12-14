@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "ai-in-general-education",
+  "name": "AI in general education",
+  "name_et": "Tehisaru üldhariduses",
+  "org": "Ministry of Education and Research",
+  "kind": "programme",
+  "scope": "state",
+  "status": "development",
+  "date": "2026-12",
+  "checked": "2026-12-14",
+  "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=8",
+  "description": "Selection and evaluation of AI learning tools suitable for schools, in cooperation with EdTech Estonia.",
+  "evidence": "A competition was announced to develop ten existing solutions further.",
+  "access": null,
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Government Office: Eesti.ai 2026 summary, p. 8",
+      "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=8"
+    }
+  ]
+}

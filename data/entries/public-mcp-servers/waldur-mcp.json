@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "waldur-mcp",
+  "name": "Waldur remote MCP server",
+  "org": "University of Tartu and OpenNode",
+  "kind": "mcp",
+  "scope": "public",
+  "status": "documented",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://docs.waldur.com/latest/admin-guide/mcp-server/",
+  "description": "Lets an AI client read a user's Waldur organisations, projects, computing resources, orders, costs and marketplace data.",
+  "evidence": "The main Waldur repository calls the project a joint development of the University of Tartu and OpenNode. The current admin guide documents a separate waldur mcp_server process with OAuth and personal access tokens. No date is published for MCP use in a University of Tartu production environment.",
+  "access": "The administrator of a Waldur environment must run the server and enable MCP_ENABLED. Users connect to the /mcp path of their own environment with OAuth or a suitable personal access token, as there is no universal public address. Requests follow the user's roles and network limits and do not change Waldur data.",
+  "license": null,
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Waldur: Waldur MasterMind repository",
+      "url": "https://github.com/waldur/waldur-mastermind"
+    },
+    {
+      "title": "Waldur: Remote MCP server",
+      "url": "https://docs.waldur.com/latest/admin-guide/mcp-server/"
+    },
+    {
+      "title": "Waldur: Connect AI clients over MCP",
+      "url": "https://docs.waldur.com/latest/user-guide/end-users/mcp-clients/"
+    },
+    {
+      "title": "University of Tartu HPC: Waldur Helm remote MCP server",
+      "url": "https://gitlab.hpc.ut.ee/waldur/waldur-helm/-/blob/master/docs/mcp.md"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "minutark-mcp",
+  "name": "minutark.ee Riigi Teataja MCP server",
+  "name_et": "minutark.ee Riigi Teataja MCP-server",
+  "org": "Teststuff OÜ",
+  "kind": "mcp",
+  "scope": "community",
+  "status": "operational",
+  "date": "2026-12-14",
+  "checked": "2026-12-14",
+  "url": "https://minutark.ee/en/",
+  "description": "Brings provisions and keyword search results from Riigi Teataja, the Estonian State Gazette, to MCP-capable AI clients.",
+  "evidence": "The machine-readable service status gave 14 December 2026 as the corpus date, an age of zero days and a warning value of false. The server answered an MCP initialize request with HTTP 200. The provider states that it is not affiliated with Riigi Teataja or any ministry.",
+  "access": "Public MCP service with no account or API key, with rate limits. Responses include a link to the official text and the validity period of the version, including published future versions. Names, personal circumstances and documents should not be sent. The service returns legal references, not legal advice.",
+  "license": null,
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "MCP",
+      "url": "https://mcp.minutark.ee/"
+    },
+    {
+      "type": "JSON",
+      "url": "https://mcp.minutark.ee/status"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Teststuff OÜ: minutark.ee, Estonian law in your ChatGPT or Claude",
+      "url": "https://minutark.ee/en/"
+    },
+    {
+      "title": "Teststuff OÜ: minutark data status",
+      "url": "https://minutark.ee/en/status.html"
+    },
+    {
+      "title": "minutark MCP: machine-readable corpus status",
+      "url": "https://mcp.minutark.ee/status"
+    }
+  ]
+}

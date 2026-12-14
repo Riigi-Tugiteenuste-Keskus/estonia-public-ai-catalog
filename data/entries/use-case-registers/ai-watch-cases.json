@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "ai-watch-cases",
+  "name": "AI Watch selected AI cases in the public sector",
+  "org": "European Commission, Joint Research Centre (JRC)",
+  "kind": "inventory",
+  "scope": "eu",
+  "status": "completed",
+  "date": "2021-12-31",
+  "checked": "2026-12-14",
+  "url": "https://data.jrc.ec.europa.eu/dataset/7342ea15-fd4f-4184-9603-98bd87d8239a",
+  "description": "Closed list of AI cases in European public institutions, with 52 Estonian records as of the end of 2021.",
+  "evidence": "The JRC data catalog says the published list reflects 31 December 2021 and is no longer updated. The officially linked CSV file has 686 records, 52 of them marked Estonia.",
+  "access": "Downloads without restriction under CC BY 4.0. The list is neither complete nor systematic, and the CSV file uses Windows-1252 encoding.",
+  "license": "CC BY 4.0",
+  "formats": [
+    "CSV",
+    "ODS",
+    "XLS"
+  ],
+  "endpoints": [
+    {
+      "type": "File",
+      "url": "https://raw.githubusercontent.com/AI-Watch/AI-Watch-T6-public-data/master/Export-JRC-Data-Catalogue.csv"
+    }
+  ],
+  "sources": [
+    {
+      "title": "European Commission: Selected AI cases in the public sector (JRC129301)",
+      "url": "https://data.jrc.ec.europa.eu/dataset/7342ea15-fd4f-4184-9603-98bd87d8239a"
+    }
+  ]
+}

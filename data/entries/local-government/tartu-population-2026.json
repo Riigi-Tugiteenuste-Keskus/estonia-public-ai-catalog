@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tartu-population-2026",
+  "name": "Tartu population 2026 in 100 m hexagons",
+  "name_et": "Tartu rahvastik 2026: 100 m kuusnurgad",
+  "org": "Tartu City Government",
+  "kind": "data",
+  "scope": "local",
+  "status": "operational",
+  "date": "2026-12-08",
+  "checked": "2026-12-14",
+  "url": "https://avaandmed.tartulv.ee/maps/dccbfba5b46f4bb79d0bb64f8b3a0d16",
+  "description": "Spatial distribution of Tartu's 2026 population in hexagons 100 metres in diameter.",
+  "evidence": "Metadata of the public ArcGIS item Rahvastik_2026_100m was changed on 8 December 2026. The service answers public requests and allows the Query operation and JSON output.",
+  "access": "Public use without login, with credit to Tartu City Government. The service structure and address may change. A response returns at most 1000 objects, so larger datasets need several requests.",
+  "license": "CC BY 4.0",
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "ArcGIS REST API",
+      "url": "https://gis.tartulv.ee/arcgis/rest/services/Hosted/Rahvastik_2026_100m_Kuvamine/FeatureServer"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tartu City Government: open data",
+      "url": "https://avaandmed.tartulv.ee/"
+    },
+    {
+      "title": "Tartu geoHUB: Rahvastik_2026_100m",
+      "url": "https://avaandmed.tartulv.ee/maps/dccbfba5b46f4bb79d0bb64f8b3a0d16"
+    },
+    {
+      "title": "Tartu: Rahvastik_2026_100m service description",
+      "url": "https://gis.tartulv.ee/arcgis/rest/services/Hosted/Rahvastik_2026_100m_Kuvamine/FeatureServer?f=pjson"
+    }
+  ]
+}

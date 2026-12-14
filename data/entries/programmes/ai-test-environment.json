@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "ai-test-environment",
+  "name": "AI test environment",
+  "name_et": "Tehisaru testkeskkond",
+  "org": "Ministry of Justice and Digital Affairs, AI & Robotics Estonia (AIRE), supervisory authorities",
+  "kind": "programme",
+  "scope": "public",
+  "status": "development",
+  "date": "2026-01",
+  "checked": "2026-12-14",
+  "url": "https://www.kratid.ee/testkeskkond",
+  "description": "Technical and regulatory sandbox in development where public bodies, companies and researchers can develop and validate AI systems under supervision.",
+  "evidence": "Version 1.5 of the concept, dated January 2026, plans technical and advisory support from January and the full service from the end of June. The official website offers a contact point but still describes testing in real conditions as a plan for the second half of 2026. No reports of completed tests were found.",
+  "access": "Write to andmed@justdigi.ee and describe the solution and the support needed. Taking part requires a pre-assessment, an application and an individual test plan. The service is described as free for the public sector and SMEs. The final report does not replace a declaration of conformity or remove the provider's liability.",
+  "license": null,
+  "formats": [
+    "PDF"
+  ],
+  "endpoints": [
+    {
+      "type": "File",
+      "url": "https://www.kratid.ee/_files/ugd/7df26f_01514bebf02347ada0b01e4b97c14c8d.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ministry of Justice and Digital Affairs: AI test environment",
+      "url": "https://www.kratid.ee/testkeskkond"
+    },
+    {
+      "title": "Ministry of Justice and Digital Affairs: AI test environment concept, version 1.5, January 2026",
+      "url": "https://www.kratid.ee/_files/ugd/7df26f_01514bebf02347ada0b01e4b97c14c8d.pdf"
+    }
+  ]
+}

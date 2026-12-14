@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "eesti-pank-statistics-api",
+  "name": "Eesti Pank statistics API",
+  "name_et": "Eesti Panga statistika avaldamisrakenduse API",
+  "org": "Eesti Pank",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://statistika.eestipank.ee/en/api",
+  "description": "API for financial sector, external sector and financial account statistics published by the Estonian central bank.",
+  "evidence": "The official API guide documents the getReportCategories, getReports and getReportJson requests. A categories request returned the tree of Eesti Pank statistics. The guide shows no publication date.",
+  "access": "No authentication, with up to 20 requests a minute from one IP address. Credit Eesti Pank when using the data. Confidential source data is not part of the public API, and research use of it needs a separate application and agreements.",
+  "license": null,
+  "formats": [
+    "JSON",
+    "CSV",
+    "XML",
+    "XLSX",
+    "HTML"
+  ],
+  "endpoints": [
+    {
+      "type": "API",
+      "url": "https://statistika.eestipank.ee/spring/getReportCategories?lng=et"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eesti Pank: API of the Statistics Publishing Application",
+      "url": "https://statistika.eestipank.ee/en/api"
+    },
+    {
+      "title": "Eesti Pank: statistics",
+      "url": "https://www.eestipank.ee/statistika"
+    },
+    {
+      "title": "Eesti Pank: statistical indicators",
+      "url": "https://statistika.eestipank.ee/en"
+    }
+  ]
+}

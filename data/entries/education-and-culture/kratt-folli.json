@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "kratt-folli",
+  "name": "Kratt Folli",
+  "org": "National Heritage Board, National Library of Estonia, STACC OÜ",
+  "kind": "ai",
+  "scope": "state",
+  "status": "historical",
+  "date": "2023-04-12",
+  "checked": "2026-12-14",
+  "url": "https://digilab.rara.ee/tooriistad/kratt-folli/",
+  "description": "Image analysis project for museum collections that found objects in photos and grouped over 250,000 images by visual similarity.",
+  "evidence": "The National Library documented Folli in its tool catalog on 12 April 2023, naming the InceptionV3 neural network, UMAP and PixPlot and a commission by the National Heritage Board. The source shows earlier development, not production use in 2026. The linked HTTP demo returned 404 and HTTPS did not connect.",
+  "access": "The historical demo was aimed at the public and at people exploring memory institution collections. No working public demo or production service could be confirmed, so the broken address is not listed as an endpoint.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "National Library DigiLab: Kratt Folli",
+      "url": "https://digilab.rara.ee/tooriistad/kratt-folli/"
+    },
+    {
+      "title": "National Library DigiLab: tools",
+      "url": "https://digilab.rara.ee/tooriistad/"
+    }
+  ]
+}

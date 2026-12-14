@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tetra-outcome-based-funding",
+  "name": "TETRA outcome-based funding",
+  "name_et": "Tulemuspõhine rahastus TETRA",
+  "org": "Estonian Health Insurance Fund and Ministry of Social Affairs",
+  "kind": "ai",
+  "scope": "state",
+  "status": "development",
+  "date": "2026-12",
+  "checked": "2026-12-14",
+  "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=14",
+  "description": "Study of whether the Delphi-2M deep learning model can help detect cardiovascular disease risk earlier from Estonian health data.",
+  "evidence": "An agreement with the University of Tartu has been signed and the terms of reference for the study are ready.",
+  "access": null,
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Government Office: Eesti.ai 2026 summary, p. 14",
+      "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=14"
+    }
+  ]
+}

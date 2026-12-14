@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tartu-street-lighting",
+  "name": "Tartu street lighting",
+  "name_et": "Tartu tänavavalgustuse WMS",
+  "org": "Tartu City Government",
+  "kind": "data",
+  "scope": "local",
+  "status": "operational",
+  "date": "2025-10-24",
+  "checked": "2026-12-14",
+  "url": "https://avaandmed.tartulv.ee/maps/ee346ba93c8c42f0aa172dbe843179dc",
+  "description": "WMS map layer of the Tartu street lighting network for infrastructure overviews and GIS software.",
+  "evidence": "Metadata of the public ArcGIS item TV_wms was changed on 24 October 2025. The service answers a public WMS 1.3.0 GetCapabilities request.",
+  "access": "Public use without login, with credit to Tartu City Government. The service structure and address may change. WMS returns map images and a service description, not downloadable WFS objects.",
+  "license": "CC BY 4.0",
+  "formats": [
+    "WMS",
+    "XML"
+  ],
+  "endpoints": [
+    {
+      "type": "WMS",
+      "url": "https://gis.tartulv.ee/arcgis/services/Tanavavalgustus/TV_wms/MapServer/WMSServer"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tartu City Government: open data",
+      "url": "https://avaandmed.tartulv.ee/"
+    },
+    {
+      "title": "Tartu geoHUB: TV_wms",
+      "url": "https://avaandmed.tartulv.ee/maps/ee346ba93c8c42f0aa172dbe843179dc"
+    },
+    {
+      "title": "Tartu: TV_wms service description",
+      "url": "https://gis.tartulv.ee/arcgis/services/Tanavavalgustus/TV_wms/MapServer/WMSServer?service=WMS&request=GetCapabilities"
+    }
+  ]
+}

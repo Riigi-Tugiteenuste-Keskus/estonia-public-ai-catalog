@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { loadCatalog, loadReports, loadTaxonomy, readEntryFiles } from '../lib/catalog.js';
+import { readJson } from '../lib/files.js';
+import { fromRoot } from '../lib/paths.js';
+import { validateEntries, validateReferences } from '../lib/validate.js';
+
+const schema = await readJson(fromRoot('schema', 'entry.schema.json'));
+const taxonomy = await loadTaxonomy();
+const files = await readEntryFiles();
+const context = { schema, taxonomy, today: '2026-12-31' };
+
+const valid = JSON.parse(files.find(({ file }) => file.endsWith('/data-portal-mcp.json')).text);
+
+/** Validates one entry with some fields changed. */
+const problemsOf = (changes, file = 'data/entries/data-portal/data-portal-mcp.json') =>
+  validateEntries(
+    [{ section: 'data-portal', file, text: JSON.stringify({ ...valid, ...changes }) }],
+    context,
+  ).map(({ message }) => message);
+
+test('every entry in the catalog is valid', () => {
+  assert.deepEqual(validateEntries(files, { schema, taxonomy }), []);
+});
+
+test('the schema and the taxonomy name the same values', () => {
+  for (const [field, group] of [
+    ['kind', 'kinds'],
+    ['scope', 'scopes'],
+    ['status', 'statuses'],
+  ]) {
+    assert.deepEqual([...schema.properties[field].enum].sort(), Object.keys(taxonomy[group]).sort());
+  }
+});
+
+test('every topic has entries', async () => {
+  const { entries } = await loadCatalog();
+  const used = new Set(entries.map((entry) => entry.section));
+  assert.deepEqual(
+    Object.keys(taxonomy.sections).filter((section) => !used.has(section)),
+    [],
+  );
+});
+
+test('reports refer to existing entries', async () => {
+  const { entries } = await loadCatalog();
+  assert.deepEqual(validateReferences(new Set(entries.map((entry) => entry.id)), await loadReports()), []);
+});
+
+test('the Eesti.ai total equals the sum of its projects', async () => {
+  const { eestiAi } = await loadReports();
+  const total = eestiAi.projects.reduce((sum, project) => sum + project.planned_2026_eur, 0);
+  assert.equal(total, eestiAi.planned_total_eur);
+});
+
+test('validation explains what is wrong', () => {
+  assert.deepEqual(problemsOf({}), []);
+  assert.deepEqual(problemsOf({ colour: 'blue' }), ['unknown field "colour"']);
+  assert.match(problemsOf({ status: 'live' })[0], /^status: must be one of operational, /);
+  assert.deepEqual(problemsOf({ sources: [] }), ['sources: must NOT have fewer than 1 items']);
+  assert.deepEqual(problemsOf({ description: 'Searches the portal for datasets. It also reads them.' }), [
+    'description: must be one sentence',
+  ]);
+  assert.deepEqual(problemsOf({ checked: '2027-01-01' }), ['checked: is in the future']);
+  assert.deepEqual(problemsOf({ id: 'other-name' }), ['id "other-name" must equal the file name']);
+});
+
+test('validation reports broken JSON and repeated names', () => {
+  const entry = { section: 'data-portal', file: 'data/entries/data-portal/data-portal-mcp.json' };
+  const [broken] = validateEntries([{ ...entry, text: '{ "id": ' }], context);
+  assert.match(broken.message, /^not valid JSON/);
+
+  const copy = { ...entry, file: 'data/entries/data-portal/copy.json' };
+  const problems = validateEntries(
+    [
+      { ...entry, text: JSON.stringify(valid) },
+      { ...copy, text: JSON.stringify({ ...valid, id: 'copy' }) },
+    ],
+    context,
+  );
+  assert.deepEqual(problems, [
+    { file: copy.file, message: `name "${valid.name}" is already used in ${entry.file}` },
+  ]);
+});

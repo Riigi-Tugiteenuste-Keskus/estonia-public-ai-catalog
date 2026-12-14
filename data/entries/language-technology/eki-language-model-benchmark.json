@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "eki-language-model-benchmark",
+  "name": "EKI language model benchmark",
+  "name_et": "Keelemudelite mõõdupuu",
+  "org": "Institute of the Estonian Language (EKI)",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-11-19",
+  "checked": "2026-12-14",
+  "url": "https://moodupuu.eki.ee/",
+  "description": "Evaluation results of large language models on Estonian language skills, knowledge, instruction following and safety, with downloadable data files.",
+  "evidence": "The newest evaluation timestamp in the public results.jsonl file is 19 November 2026, 10:53:45 UTC. The data repository documents the CC BY 4.0 licence, file schemas and the overall score, which is an unweighted mean of the tests a model has completed.",
+  "access": "Data files are readable without authentication and can be reused commercially with attribution. Missing results must not be read as zero, and overall scores of models with different test coverage are not directly comparable. The llms.txt file points to the data files but is not an MCP server or API.",
+  "license": "CC BY 4.0 (data)",
+  "formats": [
+    "CSV",
+    "JSON",
+    "JSONL",
+    "Markdown",
+    "TXT"
+  ],
+  "endpoints": [
+    {
+      "type": "Web app",
+      "url": "https://moodupuu.eki.ee/"
+    },
+    {
+      "type": "File",
+      "url": "https://raw.githubusercontent.com/keeleinstituut/leaderboard-data-ui/main/summary.csv"
+    },
+    {
+      "type": "File",
+      "url": "https://raw.githubusercontent.com/keeleinstituut/leaderboard-data-ui/main/results.jsonl"
+    },
+    {
+      "type": "Data repository",
+      "url": "https://github.com/keeleinstituut/leaderboard-data-ui"
+    },
+    {
+      "type": "llms.txt",
+      "url": "https://moodupuu.eki.ee/llms.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "EKI: language model benchmark",
+      "url": "https://moodupuu.eki.ee/"
+    },
+    {
+      "title": "EKI: leaderboard data, schemas and licence",
+      "url": "https://github.com/keeleinstituut/leaderboard-data-ui"
+    },
+    {
+      "title": "EKI: evaluation results with timestamps",
+      "url": "https://raw.githubusercontent.com/keeleinstituut/leaderboard-data-ui/main/results.jsonl"
+    }
+  ]
+}

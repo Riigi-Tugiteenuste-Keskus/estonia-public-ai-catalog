@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "estonian-language-in-llms",
+  "name": "Estonian language and culture in large language models",
+  "name_et": "Eesti keel ja kultuur suurtes keelemudelites",
+  "org": "Institute of the Estonian Language (EKI)",
+  "kind": "model",
+  "scope": "state",
+  "status": "development",
+  "date": "2026-12",
+  "checked": "2026-12-14",
+  "url": "https://eesti.ai/projektid",
+  "description": "Expert evaluation of how language models answer Estonian questions and instructions on language, administration, business, media, education and everyday use.",
+  "evidence": "The evaluation guide and working tool are complete. The planned budget of the whole project is 350,000 euros.",
+  "access": null,
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Government Office: Eesti.ai 2026 summary, p. 10",
+      "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=10"
+    },
+    {
+      "title": "Eesti.ai: projects, Estonian language and culture in large language models",
+      "url": "https://eesti.ai/projektid"
+    },
+    {
+      "title": "EKI: A small language makes AI that reads piece by piece work harder",
+      "url": "https://eki.ee/uudis/vaikekeel-sunnib-tukkhaaval-lugevat-tehisaru-rohkem-pingutama/"
+    }
+  ]
+}

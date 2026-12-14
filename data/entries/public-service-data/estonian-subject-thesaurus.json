@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "estonian-subject-thesaurus",
+  "name": "Estonian Subject Thesaurus (EMS)",
+  "name_et": "Eesti märksõnastik EMS",
+  "org": "ELNET Consortium and participating libraries",
+  "kind": "data",
+  "scope": "public",
+  "status": "operational",
+  "date": "2023-03-01",
+  "checked": "2026-12-14",
+  "url": "https://digilab.rara.ee/en/datasets/ems-en/",
+  "description": "Preferred subject terms, synonyms and concept relations for library indexing, available by word or identifier as MARC21 or MARCXML.",
+  "evidence": "The National Library's introduction of 1 March 2023 describes about 61,000 terms and continuous updates. A public request for the word \"kaubamärgid\" (trademarks) returned MARCXML record EMS007185.",
+  "access": "Public requests by word and identifier, and MARC21 or MARCXML downloads of the whole thesaurus. The library's documentation gives CC0 1.0 rights.",
+  "license": "CC0 1.0",
+  "formats": [
+    "MARC21",
+    "MARCXML"
+  ],
+  "endpoints": [
+    {
+      "type": "Sample API request",
+      "url": "https://ems.elnet.ee/teenus.php?vorming=X&sona=kaubam%C3%A4rgid"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Library DigiLab: Estonian Subject Thesaurus EMS",
+      "url": "https://digilab.rara.ee/en/datasets/ems-en/"
+    },
+    {
+      "title": "National Library DigiLab: datasets",
+      "url": "https://digilab.rara.ee/andmestikud/"
+    }
+  ]
+}

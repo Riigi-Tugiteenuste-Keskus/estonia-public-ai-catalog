@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "land-and-business-register-translation",
+  "name": "Machine translation in the e-Land Register and e-Business Register",
+  "name_et": "E-kinnistusraamatu ja e-äriregistri masintõlge",
+  "org": "Centre of Registers and Information Systems (RIK), Tilde SIA",
+  "kind": "ai",
+  "scope": "state",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://www.rik.ee/en/international/ai-solutions",
+  "description": "Neural machine translation that helps foreign users read Estonian entries in the e-Land Register and e-Business Register.",
+  "evidence": "RIK's undated official list of AI solutions in use describes machine translation in both registers and names Tilde SIA as the provider.",
+  "access": "Available in the user interfaces of the registers, where access conditions for register data still apply. Professional users can suggest corrections. The source confirms no separate public translation API and no legal force for the translation.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "RIK: AI solutions",
+      "url": "https://www.rik.ee/en/international/ai-solutions"
+    }
+  ]
+}

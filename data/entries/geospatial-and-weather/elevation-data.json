@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "elevation-data",
+  "name": "Elevation data",
+  "name_et": "Maa- ja Ruumiameti kõrgusandmed",
+  "org": "Land and Spatial Development Board",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-04-30",
+  "checked": "2026-12-14",
+  "url": "https://geoportaal.maaruum.ee/est/ruumiandmed/korgusandmed/laadi-korgusandmed-alla-p614.html",
+  "description": "Laser scanning points and elevation models of the ground, land cover and vegetation, by map sheet and partly for all of Estonia.",
+  "evidence": "The page updated on 30 April 2026 lists ground models at 1, 5 and 10 metres and a 25-metre GeoTIFF for all of Estonia. A test request for that file returned TIFF data. The board notes that about a quarter of Estonia is scanned each year.",
+  "access": "Free for everyone under the board's open data terms. The origin and the age or extraction date of the data must be credited. Measurement dates differ by area, and high-resolution files are large.",
+  "license": "Land and Spatial Development Board open data licence (1 January 2025)",
+  "formats": [
+    "GeoTIFF",
+    "XYZ",
+    "SHP",
+    "ZIP"
+  ],
+  "endpoints": [
+    {
+      "type": "File",
+      "url": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&andmetyyp=mp_korgusmudelid&dl=1&f=DTM_25m_eesti.tif&page_id=614"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Land and Spatial Development Board: Download elevation data",
+      "url": "https://geoportaal.maaruum.ee/est/ruumiandmed/korgusandmed/laadi-korgusandmed-alla-p614.html"
+    },
+    {
+      "title": "Land and Spatial Development Board: open data licence",
+      "url": "https://geoportaal.maaruum.ee/avaandmete-litsents"
+    }
+  ]
+}

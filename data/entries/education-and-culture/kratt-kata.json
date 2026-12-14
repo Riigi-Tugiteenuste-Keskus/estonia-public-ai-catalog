@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "kratt-kata",
+  "name": "Kratt Kata",
+  "org": "National Library of Estonia",
+  "kind": "ai",
+  "scope": "state",
+  "status": "operational",
+  "date": "2025-10-01",
+  "checked": "2026-12-14",
+  "url": "https://kata.rara.ee/",
+  "description": "Analyses uploaded Estonian books and press articles and suggests subject keywords and descriptions for library work.",
+  "evidence": "The library's tool catalog gives 1 October 2025 as the publication date of Kata. The public app page describes authentication, file processing and limits, and calls the solution a first version that the library keeps improving.",
+  "access": "Open to everyone with an ID card, Smart-ID or Mobile-ID, and registered library users can also use a password. Demo users can process up to five files in 24 hours and should contact the library for larger volumes. Files are deleted after 24 hours, and users are asked not to upload files with personal data.",
+  "license": null,
+  "formats": [
+    "EPUB",
+    "PDF",
+    "TXT",
+    "HTML",
+    "JPG",
+    "JPEG",
+    "PNG",
+    "DOC",
+    "DOCX",
+    "METS/ALTO"
+  ],
+  "endpoints": [
+    {
+      "type": "Web app",
+      "url": "https://kata.rara.ee/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Library of Estonia: Kratt Kata",
+      "url": "https://kata.rara.ee/"
+    },
+    {
+      "title": "National Library DigiLab: Kratt Kata",
+      "url": "https://digilab.rara.ee/tooriistad/kratt-kata/"
+    },
+    {
+      "title": "National Library DigiLab: tools",
+      "url": "https://digilab.rara.ee/tooriistad/"
+    }
+  ]
+}

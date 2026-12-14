@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tartu-autonomous-culture-bus",
+  "name": "Tartu autonomous culture bus",
+  "name_et": "Tartu autonoomne kultuuribuss",
+  "org": "City of Tartu, Auve Tech OÜ, Yazaki Innovations, Avanti R&D",
+  "kind": "ai",
+  "scope": "local",
+  "status": "completed",
+  "date": "2024-11-21",
+  "checked": "2026-12-14",
+  "url": "https://tartu.ee/en/news/nearly-2000-people-rode-self-driving-culture-bus",
+  "description": "Self-driving bus trial that tested detection of seated and standing passengers, multilingual interaction and road sensor warnings.",
+  "evidence": "A city news item of 21 November 2024 says the trial ended in October. The bus carried 1902 people and covered 3426 kilometres, 86% of the distance autonomously. It recognised 15 languages and sent nearly 5000 warnings.",
+  "access": "Rides were public and free from 21 June to 31 October 2024. This is a completed trial, not a current line service, and no public interface to trial data is published.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Tartu: Nearly 2,000 people rode the self-driving culture bus",
+      "url": "https://tartu.ee/en/news/nearly-2000-people-rode-self-driving-culture-bus"
+    },
+    {
+      "title": "Tartu: Test in Tartu",
+      "url": "https://tartu.ee/testi-tartus"
+    }
+  ]
+}

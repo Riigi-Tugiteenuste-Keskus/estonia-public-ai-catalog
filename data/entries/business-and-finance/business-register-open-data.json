@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "business-register-open-data",
+  "name": "e-Business Register open data files",
+  "name_et": "e-äriregistri avaandmete allalaadimine",
+  "org": "Centre of Registers and Information Systems (RIK)",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-12-13",
+  "checked": "2026-12-14",
+  "url": "https://avaandmed.ariregister.rik.ee/en/downloading-open-data",
+  "description": "Daily files with general data, registry cards, related persons, shareholders and commercial pledges of Estonian legal entities.",
+  "evidence": "The general data JSON ZIP file answered an HTTP request and was last modified on 13 December 2026. The official description says the main files are updated daily. The original deadline for restricting beneficial owner data was postponed. On 14 December 2026 RIK's list also included a JSON file of beneficial owners, and its header request returned HTTP 200.",
+  "access": "Public download requires accepting the licence terms. The files cover registered, liquidating and bankrupt entities and have contained no personal identification codes since 1 November 2024. Datasets can be joined by registry code. Further processing of personal data must follow the GDPR.",
+  "license": "CC BY 4.0",
+  "formats": [
+    "JSON",
+    "XML",
+    "CSV",
+    "ZIP"
+  ],
+  "endpoints": [
+    {
+      "type": "File",
+      "url": "https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__yldandmed.json.zip"
+    },
+    {
+      "type": "File",
+      "url": "https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__lihtandmed.csv.zip"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RIK: Downloading open data",
+      "url": "https://avaandmed.ariregister.rik.ee/en/downloading-open-data"
+    },
+    {
+      "title": "RIK: download files and notices",
+      "url": "https://avaandmed.ariregister.rik.ee/et/avaandmete-allalaadimine"
+    },
+    {
+      "title": "ERR: Hiding beneficial owner data is postponed",
+      "url": "https://www.err.ee/1610074771/tegelike-kasusaajate-andmete-varjamine-lukkub-edasi"
+    }
+  ]
+}

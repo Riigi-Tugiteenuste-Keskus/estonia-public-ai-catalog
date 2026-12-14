@@ -1,0 +1,32 @@
+name: Correct or update an entry
+description: Something in an entry is wrong, outdated or missing.
+title: 'Update: '
+labels: [update]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      description: Identifier or address of the entry page.
+      placeholder: data-portal-mcp
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Source
+      description: A public page that confirms the change.
+    validations:
+      required: true
+  - type: checkboxes
+    id: relation
+    attributes:
+      label: Your relation to it
+      options:
+        - label: I work on this service or project.

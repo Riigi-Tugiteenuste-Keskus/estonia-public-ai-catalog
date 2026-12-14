@@ -1,0 +1,175 @@
+{
+  "kinds": {
+    "mcp": {
+      "label": "MCP server",
+      "plural": "MCP servers",
+      "description": "Server that exposes tools or data to AI clients over the Model Context Protocol."
+    },
+    "agent": {
+      "label": "Agent",
+      "plural": "Agents",
+      "description": "Software that plans steps and calls tools on the way to a goal."
+    },
+    "assistant": {
+      "label": "Assistant",
+      "plural": "Assistants",
+      "description": "Chatbot or assistant that a person talks to."
+    },
+    "ai": {
+      "label": "AI application",
+      "plural": "AI applications",
+      "description": "Application, project or trial in which AI does a defined task."
+    },
+    "model": {
+      "label": "Model",
+      "plural": "Models",
+      "description": "Trained model or study of a model."
+    },
+    "data": {
+      "label": "Data source",
+      "plural": "Data sources",
+      "description": "API, file download or dataset."
+    },
+    "infra": {
+      "label": "Infrastructure",
+      "plural": "Infrastructure",
+      "description": "Platform, component or shared service that other systems build on."
+    },
+    "programme": {
+      "label": "Programme",
+      "plural": "Programmes",
+      "description": "Programme, strategy, grant or training."
+    },
+    "inventory": {
+      "label": "Register",
+      "plural": "Registers",
+      "description": "Register or overview that lists other items."
+    }
+  },
+  "scopes": {
+    "state": {
+      "label": "State",
+      "description": "Estonian state institution."
+    },
+    "local": {
+      "label": "Local government",
+      "description": "City or municipality."
+    },
+    "public": {
+      "label": "Other public body",
+      "description": "University, hospital, public foundation or joint project."
+    },
+    "eu": {
+      "label": "European Union",
+      "description": "EU institution or EU-funded consortium."
+    },
+    "community": {
+      "label": "Community",
+      "description": "Third party without a mandate from the data owner."
+    }
+  },
+  "statuses": {
+    "operational": {
+      "label": "In use",
+      "description": "The source describes current use."
+    },
+    "documented": {
+      "label": "Documented",
+      "description": "The source documents the option, but does not show current use."
+    },
+    "pilot": {
+      "label": "Pilot",
+      "description": "Trial with a limited group of users or places."
+    },
+    "development": {
+      "label": "In development",
+      "description": "Work has started and is not finished."
+    },
+    "planned": {
+      "label": "Planned",
+      "description": "Announced or funded, not started or not shown to have started."
+    },
+    "completed": {
+      "label": "Completed",
+      "description": "Project or trial has ended."
+    },
+    "historical": {
+      "label": "Historical",
+      "description": "Earlier example with no proof of current use."
+    },
+    "discontinued": {
+      "label": "Discontinued",
+      "description": "The source says that use has ended."
+    }
+  },
+  "sections": {
+    "data-portal": {
+      "label": "Estonian data portal",
+      "description": "The portal at andmed.eesti.ee, its MCP server and APIs."
+    },
+    "public-mcp-servers": {
+      "label": "Waldur and EU MCP servers",
+      "description": "MCP servers published by a university partnership and by EU institutions."
+    },
+    "community-mcp-servers": {
+      "label": "Community MCP servers",
+      "description": "Unofficial MCP servers over Estonian public data and language tools."
+    },
+    "assistants": {
+      "label": "Bürokratt and agents",
+      "description": "Bürokratt, its components and work on agent authority."
+    },
+    "eesti-ai": {
+      "label": "Eesti.ai projects",
+      "description": "The 15 projects in the 2026 summary of the Government Office."
+    },
+    "innovation-fund": {
+      "label": "Innovation fund projects",
+      "description": "Data and AI projects funded in the autumn 2025 round."
+    },
+    "programmes": {
+      "label": "Programmes and shared tools",
+      "description": "Strategies, grants, advice, test environments and code repositories."
+    },
+    "language-technology": {
+      "label": "Language technology and models",
+      "description": "Translation, speech, language models and benchmarks for Estonian."
+    },
+    "education-and-culture": {
+      "label": "Education, research and culture",
+      "description": "AI in schools, universities, libraries, museums and archives."
+    },
+    "health-and-social": {
+      "label": "Health, employment and social services",
+      "description": "Decision support, medical imaging and health data projects."
+    },
+    "law-and-administration": {
+      "label": "Law and public administration",
+      "description": "AI in courts, parliament, tax, customs and statistics."
+    },
+    "environment-and-transport": {
+      "label": "Environment, agriculture and energy",
+      "description": "Remote sensing, mapping, weather and power grid projects."
+    },
+    "local-government": {
+      "label": "Cities and municipalities",
+      "description": "Pilots, digital twins and open data of Tallinn, Tartu and Pärnu."
+    },
+    "business-and-finance": {
+      "label": "Business, law and public finance data",
+      "description": "Company, tax, statistics, legislation, election and procurement data."
+    },
+    "geospatial-and-weather": {
+      "label": "Spatial, weather and mobility data",
+      "description": "Maps, addresses, elevation, environment, transport and energy data."
+    },
+    "public-service-data": {
+      "label": "Health, education and culture data, data exchange",
+      "description": "Sector statistics, heritage metadata and the state data exchange layer."
+    },
+    "use-case-registers": {
+      "label": "AI use case registers",
+      "description": "Public registers that list AI use cases."
+    }
+  }
+}

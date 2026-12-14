@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "estonian-data-portal",
+  "name": "Estonian data portal",
+  "name_et": "Andmete teabevärav",
+  "org": "Information System Authority (RIA)",
+  "kind": "inventory",
+  "scope": "state",
+  "status": "operational",
+  "date": "2025",
+  "checked": "2026-12-14",
+  "url": "https://andmed.eesti.ee/",
+  "description": "National catalog of public and third-sector datasets, data services, vocabularies and access points, with records forwarded to the European data portal.",
+  "evidence": "RIA states that the portal was established in 2025 on the basis of the earlier open data portal. A RIA article of 2 December 2026 confirms website, API and MCP use.",
+  "access": "Public descriptions are open to everyone. Each information holder sets the reuse rights and licence, and a public description of a restricted dataset gives no right to its content.",
+  "license": null,
+  "formats": [
+    "HTML",
+    "XML",
+    "DCAT-AP",
+    "OAI-PMH"
+  ],
+  "endpoints": [
+    {
+      "type": "Web catalog",
+      "url": "https://andmed.eesti.ee/"
+    },
+    {
+      "type": "Counters",
+      "url": "https://andmed.eesti.ee/api/statistics/counts"
+    },
+    {
+      "type": "OAI-PMH and DCAT-AP",
+      "url": "https://andmed.eesti.ee/oai?verb=ListRecords&metadataPrefix=dcat_ap"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RIA: Estonian data portal",
+      "url": "https://www.ria.ee/riigi-infosusteem/andmepohine-riigivalitsemine-ja-andmete-taaskasutus/andmete-teabevarav"
+    },
+    {
+      "title": "RIA: The data portal opened its door to AI, MCP makes data easier to find",
+      "url": "https://www.ria.ee/blogi/andmete-teabevarav-avas-ukse-tehisintellektile-mcp-lihtsustab-andmete-leidmist"
+    },
+    {
+      "title": "Estonian data portal: statistics counters",
+      "url": "https://andmed.eesti.ee/api/statistics/counts"
+    },
+    {
+      "title": "Estonian data portal: DCAT-AP export",
+      "url": "https://andmed.eesti.ee/oai?verb=ListRecords&metadataPrefix=dcat_ap"
+    }
+  ]
+}

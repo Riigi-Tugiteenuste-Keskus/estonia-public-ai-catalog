@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "national-archives-full-text-search",
+  "name": "National Archives full-text search",
+  "name_et": "Otsi otse allikast",
+  "org": "National Archives of Estonia, READ-COOP",
+  "kind": "ai",
+  "scope": "state",
+  "status": "operational",
+  "date": "2024-02",
+  "checked": "2026-12-14",
+  "url": "https://rahvusarhiiv.transkribus.eu/about",
+  "description": "Full-text search of historical documents recognised with Transkribus, covering Orthodox birth registers, Tartu city council minutes and Swedish-era petitions.",
+  "evidence": "The Transkribus catalog gives February 2024 as the publication date and describes full-text search of automatically recognised collections. The archive's information page says text recognition trials began in 2018 and larger-scale recognition of birth registers in 2020. It describes three searchable collections.",
+  "access": "Public browsing and search on the web. Recognised text contains errors, the spelling of names varies and the search offers an error tolerance setting. The service does not cover all digitised documents of the National Archives or the birth registers of the Tallinn City Archives.",
+  "license": null,
+  "formats": [],
+  "endpoints": [
+    {
+      "type": "Web app",
+      "url": "https://rahvusarhiiv.transkribus.eu/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Archives: text recognition",
+      "url": "https://rahvusarhiiv.transkribus.eu/about"
+    },
+    {
+      "title": "Transkribus: National Archives of Estonia",
+      "url": "https://www.transkribus.org/sites/rahvusarhiiv"
+    }
+  ]
+}

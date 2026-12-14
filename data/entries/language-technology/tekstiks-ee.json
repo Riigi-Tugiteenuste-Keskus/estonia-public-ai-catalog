@@ -1,0 +1,45 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tekstiks-ee",
+  "name": "Tekstiks.ee",
+  "org": "Tallinn University of Technology, Laboratory of Language Technology",
+  "kind": "ai",
+  "scope": "public",
+  "status": "operational",
+  "date": "2026-07-03",
+  "checked": "2026-12-14",
+  "url": "https://tekstiks.ee/",
+  "description": "Transcribes Estonian audio and video, separates speakers, adds punctuation and exports the corrected transcript as DOCX.",
+  "evidence": "In a TalTech interview of 3 July 2026, developer Aivo Olev confirms that Tekstiks.ee is open to everyone and in practical use. The front page describes files of up to 500 MB and asks users not to upload more than ten recordings a day.",
+  "access": "Users upload files to a public web service, and long or low-quality recordings may fail. Check the legal basis and current terms before processing sensitive data. The terms page separates the version of 9 November 2026 from one that takes effect on 18 January 2027, whose 30-day retention period did not apply on 14 December 2026. The published software can be self-hosted, but a code repository alone does not prove a specific licence.",
+  "license": null,
+  "formats": [
+    "audio",
+    "video",
+    "DOCX"
+  ],
+  "endpoints": [
+    {
+      "type": "Web app",
+      "url": "https://tekstiks.ee/"
+    },
+    {
+      "type": "Source code",
+      "url": "https://github.com/taltechnlp/est-asr-pipeline"
+    }
+  ],
+  "sources": [
+    {
+      "title": "TalTech: Tekstiks.ee",
+      "url": "https://tekstiks.ee/"
+    },
+    {
+      "title": "TalTech: Aivo Olev, AI will not replace thinking but complement it",
+      "url": "https://trialoog.taltech.ee/aivo-olev-tehisaru-ei-hakka-motlemist-asendama-vaid-taiendama/"
+    },
+    {
+      "title": "TalTech: Tekstiks.ee terms of use and effective dates",
+      "url": "https://tekstiks.ee/terms"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "title": "Eesti.ai projects in the 2026 summary of the Government Office",
+  "source": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf",
+  "published": "2026-12-10",
+  "year": 2026,
+  "note": "Planned budget lines from the report, not verified spending.",
+  "planned_total_eur": 15758750,
+  "projects": [
+    {
+      "entry": "ai-tab",
+      "planned_2026_eur": 680000,
+      "report_page": 7,
+      "done": "RIA used the platform internally by October. Eleven institutions were ready to join, but a move to Amazon cloud services delayed the joint pilot.",
+      "next_step": "Access for the pilot group by February 2027 at the latest. About 500 licences in the first quarter, later use by up to 3000 people."
+    },
+    {
+      "entry": "ai-in-general-education",
+      "planned_2026_eur": 1300000,
+      "report_page": 8,
+      "done": "A competition was announced to develop ten existing solutions further.",
+      "next_step": "Trials first in TestLab, then in schools. The aim for the end of 2027 is three solutions suitable for wider use and an evaluation model."
+    },
+    {
+      "entry": "education-x-tee",
+      "planned_2026_eur": 250000,
+      "report_page": 9,
+      "done": "Mapping of data sources and interfaces started, and the terms of reference were refined.",
+      "next_step": "Publish the data model and standards and create sample solutions by July 2027."
+    },
+    {
+      "entry": "estonian-language-in-llms",
+      "planned_2026_eur": 123750,
+      "report_page": 10,
+      "done": "The evaluation guide and working tool were completed. The planned budget of the whole project is 350,000 euros.",
+      "next_step": "Collect examples, compare model quality before and after fine-tuning with the University of Tartu, and publish the dataset in the second half of 2027."
+    },
+    {
+      "entry": "family-medicine-documentation-assistant",
+      "planned_2026_eur": 320000,
+      "report_page": 11,
+      "done": "Eleven family health centres tested two solutions in the PAI test environment. Staff estimated the possible time savings, but time was not measured directly.",
+      "next_step": "Procurement in 2027 and an offer of the chosen solution to all family health centres."
+    },
+    {
+      "entry": "andmering",
+      "planned_2026_eur": 450000,
+      "report_page": 12,
+      "done": "First mortality and readmission indicators were calculated for patients with heart failure. Clinical validation is still ahead.",
+      "next_step": "A dashboard and a trial of AI for harmonising clinical free text in 2027."
+    },
+    {
+      "entry": "e-ambulance-ai",
+      "planned_2026_eur": 350000,
+      "report_page": 13,
+      "done": "The prototype was tried in about 50 training situations. Legal limits did not allow testing on real calls in 2026.",
+      "next_step": "Voice input by early 2027 in a way that avoids storing personal data at the patient's side. The solution needs a legal assessment."
+    },
+    {
+      "entry": "tetra-outcome-based-funding",
+      "planned_2026_eur": 900000,
+      "report_page": 14,
+      "done": "An agreement with the University of Tartu was signed and the terms of reference of the study are ready.",
+      "next_step": "Analysis of infrastructure needs and feasibility in 2027. The pilot is expected to start in the first quarter of 2028."
+    },
+    {
+      "entry": "procurement-mind",
+      "planned_2026_eur": 550000,
+      "report_page": 15,
+      "done": "The National Institute for Health Development, the Ministry of Education and Research, TalTech and Kohila municipality took part in creating the prototype. Companies also tested it in November.",
+      "next_step": "Säde and the assistant for value-based procurement are planned for users in the first quarter of 2027. Tools for small procurements should be ready by the end of the year."
+    },
+    {
+      "entry": "ai-for-law-making",
+      "planned_2026_eur": 375000,
+      "report_page": 16,
+      "done": "A prototype for compiling consolidated texts of legal acts is also in progress, with the final check left to a person.",
+      "next_step": "Test the tools with users in 2027 and link them to the drafting environment Sätla."
+    },
+    {
+      "entry": "most-ai-literate-nation",
+      "planned_2026_eur": 5200000,
+      "report_page": 17,
+      "done": "By 27 November 19,165 participations had been recorded, including the AI week Arunädal. The figure does not count unique people.",
+      "next_step": "Reach 100,000 residents by the end of 2027. Universities develop the method for assessing skills."
+    },
+    {
+      "entry": "ai-voucher",
+      "planned_2026_eur": 2000000,
+      "report_page": 18,
+      "done": "223 applications were submitted. The measure can support one hundred projects with 20,000 euros each.",
+      "next_step": "Results are assessed in 2027. A new round depends on additional funding."
+    },
+    {
+      "entry": "business-development-grant",
+      "planned_2026_eur": 3000000,
+      "report_page": 19,
+      "done": "34 companies registered for preliminary advice, after which new registrations were paused. Registration is not a funding decision.",
+      "next_step": "20 to 35 funding decisions are planned for 2027."
+    },
+    {
+      "entry": "ai-agent-code",
+      "planned_2026_eur": 260000,
+      "report_page": 20,
+      "done": "The legal analysis was completed and a bill amending the Public Information Act reached the Riigikogu.",
+      "next_step": "RIA and the IT association ITL plan to specify the technical solution and implementation guidelines."
+    },
+    {
+      "entry": "ai-compute-infrastructure",
+      "planned_2026_eur": 0,
+      "report_page": 21,
+      "done": "The analysis was carried out in summer 2026. Zero euros means that the project received no money from the 2026 supplementary budget.",
+      "next_step": "The ministry coordinates further investment and Estonia's part in the European Commission's gigafactory call."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "election-open-data",
+  "name": "Election open data",
+  "name_et": "Valimiste avaandmed",
+  "org": "State Electoral Office",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-11-25",
+  "checked": "2026-12-14",
+  "url": "https://www.valimised.ee/et/valimiste-arhiiv/valimiste-avaandmed",
+  "description": "Results, candidates, turnout and election metadata as XML, CSV and JSON files.",
+  "evidence": "The KOV_2025 directory of the 2025 local elections and its metadata.json answered with HTTP 200 and were last modified on 25 November 2026. RESULTS.xml was publicly readable. The official archive guide confirms that results are published after they are declared.",
+  "access": "Free use without login under CC BY 4.0. This is not real-time voting data. The /api/ path is the app's public file directory, not a documented query language, and a directory for a future election does not prove that results exist.",
+  "license": "CC BY 4.0",
+  "formats": [
+    "XML",
+    "CSV",
+    "JSON",
+    "ZIP"
+  ],
+  "endpoints": [
+    {
+      "type": "File list",
+      "url": "https://opendata.valimised.ee/api/"
+    },
+    {
+      "type": "File",
+      "url": "https://opendata.valimised.ee/api/KOV_2025/metadata.json"
+    },
+    {
+      "type": "File",
+      "url": "https://opendata.valimised.ee/api/KOV_2025/RESULTS.xml"
+    }
+  ],
+  "sources": [
+    {
+      "title": "State Electoral Office: election open data",
+      "url": "https://www.valimised.ee/et/valimiste-arhiiv/valimiste-avaandmed"
+    },
+    {
+      "title": "State Electoral Office: 2025 local elections file list",
+      "url": "https://opendata.valimised.ee/api/KOV_2025/"
+    }
+  ]
+}

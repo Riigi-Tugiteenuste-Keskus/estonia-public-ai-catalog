@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tax-network-risk-analysis",
+  "name": "Network-based risk analysis",
+  "name_et": "Võrgustikupõhine riskianalüüs",
+  "org": "Estonian Tax and Customs Board, IT Centre of the Ministry of Finance (RMIT), Government Office, STATS Unities OÜ, Quantexa BVBA",
+  "kind": "ai",
+  "scope": "state",
+  "status": "development",
+  "date": "2026-11-16",
+  "checked": "2026-12-14",
+  "url": "https://riigikantselei.ee/vorgustikupohine-riskianaluus",
+  "description": "Graph-based prototype that links public business register and annual report data into a network of companies and people for tax risk analysis.",
+  "evidence": "According to the 2026 implementation report, the 2025 trial ended with a prototype on public data. As of 16 November 2026 the winning tender for follow-up software had been selected and the contract was being signed, but the solution was not in production. Despite the original project name, the report does not show the use of a neural network model.",
+  "access": "Development and test environment of the tax board and RMIT, not a public risk scoring service. The trial used no internal tax board data and did not measure changes in accuracy or tax revenue.",
+  "license": null,
+  "formats": [
+    "PDF"
+  ],
+  "endpoints": [
+    {
+      "type": "File",
+      "url": "https://riigikantselei.ee/sites/default/files/documents/2026-11/Rakendusaruanne_-_MTA_N%C3%A4rviv%C3%B5rgu_mudelitel_p%C3%B5hinev_riskianal%C3%BC%C3%BCs.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tax and Customs Board: Risk analysis implementation report",
+      "url": "https://riigikantselei.ee/sites/default/files/documents/2026-11/Rakendusaruanne_-_MTA_N%C3%A4rviv%C3%B5rgu_mudelitel_p%C3%B5hinev_riskianal%C3%BC%C3%BCs.pdf"
+    },
+    {
+      "title": "Government Office: Network-based risk analysis",
+      "url": "https://riigikantselei.ee/vorgustikupohine-riskianaluus"
+    }
+  ]
+}

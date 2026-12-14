@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "family-medicine-documentation-assistant",
+  "name": "Documentation assistant for family medicine",
+  "name_et": "Perearstiabi infosüsteemi (PAI) dokumenteerimisabi",
+  "org": "Estonian Health Insurance Fund and Ministry of Social Affairs",
+  "kind": "ai",
+  "scope": "state",
+  "status": "pilot",
+  "date": "2026-12",
+  "checked": "2026-12-14",
+  "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=11",
+  "description": "Speech-to-text support that helps family doctors and nurses document appointments in the family medicine information system PAI.",
+  "evidence": "Eleven family health centres tested two solutions in the PAI test environment. Staff estimated the possible time savings, but time was not measured directly.",
+  "access": null,
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Government Office: Eesti.ai 2026 summary, p. 11",
+      "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=11"
+    }
+  ]
+}

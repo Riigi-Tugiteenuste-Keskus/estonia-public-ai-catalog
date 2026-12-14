@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tartu-waste-information",
+  "name": "Tartu waste information",
+  "name_et": "Tartu jäätmeinfo",
+  "org": "Tartu City Government",
+  "kind": "data",
+  "scope": "local",
+  "status": "operational",
+  "date": "2026-12-08",
+  "checked": "2026-12-14",
+  "url": "https://avaandmed.tartulv.ee/maps/31edaa086ff746f092fe5b02fb229fc5",
+  "description": "Locations of waste containers and related institutions, and waste collection areas in Tartu.",
+  "evidence": "Metadata of the public ArcGIS item HP_jaatmed was changed on 8 December 2026. The service answers public requests and allows the Query operation and JSON output.",
+  "access": "Public use without login, with credit to Tartu City Government. The service structure and address may change. A response returns at most 1000 objects, so larger datasets need several requests.",
+  "license": "CC BY 4.0",
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "ArcGIS REST API",
+      "url": "https://gis.tartulv.ee/arcgis/rest/services/Keskkond/HP_jaatmed/FeatureServer"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tartu City Government: open data",
+      "url": "https://avaandmed.tartulv.ee/"
+    },
+    {
+      "title": "Tartu geoHUB: HP_jaatmed",
+      "url": "https://avaandmed.tartulv.ee/maps/31edaa086ff746f092fe5b02fb229fc5"
+    },
+    {
+      "title": "Tartu: HP_jaatmed service description",
+      "url": "https://gis.tartulv.ee/arcgis/rest/services/Keskkond/HP_jaatmed/FeatureServer?f=pjson"
+    }
+  ]
+}

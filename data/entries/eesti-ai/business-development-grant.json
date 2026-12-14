@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "business-development-grant",
+  "name": "Business development grant",
+  "name_et": "Äriarendustoetus",
+  "org": "Ministry of Economic Affairs and Communications and Estonian Business and Innovation Agency",
+  "kind": "programme",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-12",
+  "checked": "2026-12-14",
+  "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=19",
+  "description": "Grant for company development plans, which may include AI, at a 50% rate and 100,000 to 500,000 euros per project.",
+  "evidence": "34 companies registered for preliminary advice, after which new registrations were paused. Registration is not a funding decision.",
+  "access": null,
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Government Office: Eesti.ai 2026 summary, p. 19",
+      "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=19"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "in-ads-address-search",
+  "name": "In-ADS address search",
+  "name_et": "In-ADS aadressiotsingu teenus",
+  "org": "Land and Spatial Development Board",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2025-01-08",
+  "checked": "2026-12-14",
+  "url": "https://geoportaal.maaruum.ee/eng/services/in-ads-p660.html",
+  "description": "Finds official addresses by text, ADS identifier or coordinates and returns the normalised address, identifiers and location.",
+  "evidence": "The official page updated on 8 January 2025 publishes the service and guides. A Gazetteer request returned an address as JSON. The developer guide is dated 11 April 2024 and the terms of use 3 January 2024.",
+  "access": "Free public service. The limits are 3000 requests in 10 minutes and 10,000 an hour from an Estonian IP address, and 2000 and 6000 from abroad. Automatic search starts from the fourth character with a pause of at least 500 ms between inputs. A container version is available for higher loads.",
+  "license": null,
+  "formats": [
+    "JSON",
+    "JSONP",
+    "XML",
+    "GeoJSON",
+    "GML"
+  ],
+  "endpoints": [
+    {
+      "type": "API",
+      "url": "https://inaadress.maaamet.ee/inaadress/gazetteer?address=Tamme%206&results=1"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Land and Spatial Development Board: In-ADS",
+      "url": "https://geoportaal.maaruum.ee/eng/services/in-ads-p660.html"
+    },
+    {
+      "title": "Land Board: In-ADS Developer Guide, 11 April 2024",
+      "url": "https://inaadress.maaamet.ee/inaadress/js/pdf/en/in_aadress_developer_manual.pdf"
+    },
+    {
+      "title": "Land Board: Terms of Use of the In-ADS Service, 3 January 2024",
+      "url": "https://geoportaal.maaruum.ee/docs/aadress/In-ADS_terms_of_use.pdf"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "ai-component-toolbox",
+  "name": "AI component toolbox (Kratijupid)",
+  "name_et": "Kratijuppide tööriistakast",
+  "org": "Ministry of Justice and Digital Affairs and component developers",
+  "kind": "inventory",
+  "scope": "public",
+  "status": "documented",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://www.kratid.ee/kratijupid",
+  "description": "Collection of reusable AI building blocks with descriptions and source code links, for public and private sector developers.",
+  "evidence": "The undated official page lists source code for Texta Toolkit, Neurotõlge, Neurokõne and Kiirkirjutaja, among others. The 2024-2026 action plan counts more than 60 components, but warns that they age quickly and that few are easy to reuse.",
+  "access": "Descriptions are public and link to source code in Koodivaramu or GitHub. The collection offers no shared hosting or API. Check installation, data, computing resources, maintenance and licence for each component, as old use cases are not proof of current reliability.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Ministry of Justice and Digital Affairs: AI components",
+      "url": "https://www.kratid.ee/kratijupid"
+    },
+    {
+      "title": "Kratid.ee: AI Action Plan 2024-2026",
+      "url": "https://www.kratid.ee/_files/ugd/7df26f_21000a2dd36c4a66a30eea97563370a3.pdf"
+    }
+  ]
+}

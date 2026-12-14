@@ -1,0 +1,45 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "taltech-speech-translation",
+  "name": "TalTech speech translation",
+  "name_et": "TalTechi kõnetõlkesüsteem",
+  "org": "Tallinn University of Technology, Laboratory of Language Technology",
+  "kind": "ai",
+  "scope": "public",
+  "status": "operational",
+  "date": "2026-06-04",
+  "checked": "2026-12-14",
+  "url": "https://aclanthology.org/2026.eacl-demo.40/",
+  "description": "Live transcription and translation of Estonian speech for seminars and public discussions, shown on listeners' devices or as stream subtitles.",
+  "evidence": "An article of 4 June 2026 by lab head Tanel Alumäe says the system is free for everyone and has been tested at several events. The EACL demo paper of March 2026 documents a delay of 3 to 6 seconds and translation from Estonian to English, Russian and Ukrainian, as well as from English to Estonian.",
+  "access": "Public web app with microphone input and text output. Names and rare terms may be misrecognised, and the system does not replace professional translation where precision matters. The test figures are not a service level guarantee, and the code licence was not verified.",
+  "license": null,
+  "formats": [
+    "speech",
+    "text"
+  ],
+  "endpoints": [
+    {
+      "type": "Web app",
+      "url": "https://est2eng.cs.taltech.ee/"
+    },
+    {
+      "type": "Web app",
+      "url": "https://est2eng.vercel.app/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "TalTech: Speech translation mediates Estonian",
+      "url": "https://trialoog.taltech.ee/taltechi-konetolge-vahendab-ja-lahendab-eesti-keelt/"
+    },
+    {
+      "title": "TalTech authors: Simultaneous Speech-to-Text Translation Web Application for Estonian",
+      "url": "https://aclanthology.org/2026.eacl-demo.40/"
+    },
+    {
+      "title": "TalTech: Estonian to English Translator",
+      "url": "https://est2eng.vercel.app/"
+    }
+  ]
+}

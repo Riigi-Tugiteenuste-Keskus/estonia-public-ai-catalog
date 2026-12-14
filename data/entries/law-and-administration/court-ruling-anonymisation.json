@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "court-ruling-anonymisation",
+  "name": "Automatic anonymisation of court rulings",
+  "name_et": "Kohtulahendite automaatne anonüümimine",
+  "org": "Centre of Registers and Information Systems (RIK), Estonian courts",
+  "kind": "ai",
+  "scope": "state",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://www.rik.ee/en/international/ai-solutions",
+  "description": "Processing engine that finds and anonymises personal data in court rulings before publication.",
+  "evidence": "RIK's undated official list of AI solutions says that such an engine is used for publishing court rulings. It gives no start date or accuracy figures.",
+  "access": "Internal tool of the courts for preparing publication. The source publishes no user interface, API or software licence.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "RIK: AI solutions",
+      "url": "https://www.rik.ee/en/international/ai-solutions"
+    }
+  ]
+}

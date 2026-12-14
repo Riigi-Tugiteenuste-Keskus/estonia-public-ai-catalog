@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "eesti-ai-initiative",
+  "name": "Eesti.ai initiative",
+  "name_et": "Eesti.ai algatus",
+  "org": "Government Office, Eesti.ai advisory council and ministries",
+  "kind": "programme",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-12",
+  "checked": "2026-12-14",
+  "url": "https://eesti.ai/en",
+  "description": "National initiative that coordinates AI adoption in business and the public sector through cross-sector pilot projects.",
+  "evidence": "According to the Government Office summary, 15 projects were launched in 2026. The council gives recommendations, while the government, ministries and their agencies decide.",
+  "access": "Public information and project descriptions are on the Eesti.ai and Government Office websites. Problems and proposals can be sent to eesti.ai@riigikantselei.ee. Taking part in a project depends on the terms of its owner.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Government Office: Eesti.ai initiative",
+      "url": "https://riigikantselei.ee/valitsuse-too-planeerimine-ja-korraldamine/eestiai-algatus"
+    },
+    {
+      "title": "Eesti.ai: Estonia aims to become a world leader in the use of artificial intelligence",
+      "url": "https://eesti.ai/en/news/prime-minister-michal-estonia-aims-become-world-leader-use-artificial-intelligence"
+    },
+    {
+      "title": "Government Office: Eesti.ai 2026 summary",
+      "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf"
+    }
+  ]
+}

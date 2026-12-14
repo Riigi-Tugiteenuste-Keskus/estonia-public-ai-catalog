@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "automated-spatial-constraint-checks",
+  "name": "From constraints to construction",
+  "name_et": "Kiirelt kitsendustest ehituseni",
+  "org": "Land and Spatial Development Board, Ministry of Economic Affairs and Communications, KeMIT, Ministry of Climate",
+  "kind": "infra",
+  "scope": "state",
+  "status": "planned",
+  "date": "2026-02-20",
+  "checked": "2026-12-14",
+  "url": "https://riigikantselei.ee/tehisaru-agentide-prototuubist-kuni-plastjaatmetest-teekatte-katsetuseni-uued-innofondi-projektid",
+  "description": "Planned automatic checks of spatial constraints that cover nature conservation, heritage protection and private-law agreements.",
+  "evidence": "The project received funding in the autumn 2025 round of the innovation fund.",
+  "access": null,
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Government Office: projects selected by the innovation fund, 20 February 2026",
+      "url": "https://riigikantselei.ee/tehisaru-agentide-prototuubist-kuni-plastjaatmetest-teekatte-katsetuseni-uued-innofondi-projektid"
+    }
+  ]
+}

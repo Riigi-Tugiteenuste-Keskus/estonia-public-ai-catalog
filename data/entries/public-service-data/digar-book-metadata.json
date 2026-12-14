@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "digar-book-metadata",
+  "name": "DIGAR metadata for books and standards",
+  "name_et": "DIGARi raamatute ja standardite metaandmed",
+  "org": "National Library of Estonia",
+  "kind": "data",
+  "scope": "public",
+  "status": "operational",
+  "date": "2026-12-08",
+  "checked": "2026-12-14",
+  "url": "https://digilab.rara.ee/andmestikud/raamatud/",
+  "description": "OAI-PMH interface with XML metadata of books and standards in the DIGAR digital archive.",
+  "evidence": "The library's introduction of 1 March 2023 describes regularly updated OAI-PMH data. A public request for book data returned records with datestamps of 8 December 2026.",
+  "access": "Public OAI-PMH metadata request, with CC0 1.0 rights according to the library's dataset page. Access to metadata gives no right to reuse the full texts or files of the works described.",
+  "license": "CC0 1.0 (metadata)",
+  "formats": [
+    "XML",
+    "EDM",
+    "OAI-PMH"
+  ],
+  "endpoints": [
+    {
+      "type": "OAI-PMH",
+      "url": "https://data.digar.ee/repox/OAIHandler?verb=ListRecords&set=book&metadataPrefix=edm"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Library DigiLab: books",
+      "url": "https://digilab.rara.ee/andmestikud/raamatud/"
+    },
+    {
+      "title": "DIGAR: OAI-PMH output of book data",
+      "url": "https://data.digar.ee/repox/OAIHandler?verb=ListRecords&set=book&metadataPrefix=edm"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "ai-compute-infrastructure",
+  "name": "AI compute infrastructure",
+  "name_et": "Tehisaru taristu",
+  "org": "Ministry of Justice and Digital Affairs",
+  "kind": "infra",
+  "scope": "state",
+  "status": "completed",
+  "date": "2026-12",
+  "checked": "2026-12-14",
+  "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=21",
+  "description": "Analysis of public and private sector needs for planning computing capacity located in Estonia.",
+  "evidence": "The analysis was carried out in summer 2026. Zero euros in the report means that the project received no money from the 2026 supplementary budget.",
+  "access": null,
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Government Office: Eesti.ai 2026 summary, p. 21",
+      "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=21"
+    }
+  ]
+}

@@ -1,0 +1,1021 @@
+{
+  "entry": "data-portal-mcp",
+  "url": "https://andmed.eesti.ee/api/mcp",
+  "owner": "Information System Authority (RIA)",
+  "checked": "2026-12-14",
+  "server": {
+    "name": "andmete-portaal",
+    "version": "1.0.0",
+    "protocol_version": "2025-03-26",
+    "transport": "Streamable HTTP, responses as text/event-stream"
+  },
+  "guides": {
+    "access": "https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/main/guides/mcp-access.md",
+    "clients": "https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/main/guides/mcp-clients.md",
+    "workflows": "https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/main/guides/mcp-workflows.md",
+    "rest_examples": "https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/main/guides/rest-api-examples.md",
+    "source_code": "https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server"
+  },
+  "oauth": {
+    "issuer": "https://andmed.eesti.ee/api/oauth",
+    "browser": {
+      "clients": [
+        "atv-codex",
+        "atv-claude",
+        "atv-mcp-remote"
+      ],
+      "pkce": true,
+      "access_token_minutes": 5,
+      "refresh_token_days": 30,
+      "rotating_refresh_token": true,
+      "consent": "Valid until the key expires, for up to one year."
+    },
+    "machine": {
+      "grant_type": "client_credentials",
+      "access_token_minutes": 5,
+      "refresh_token": false
+    },
+    "scopes": {
+      "public": [],
+      "organization_read": [
+        "mcp:tools",
+        "organizations:read"
+      ],
+      "organization_write": [
+        "mcp:tools",
+        "organizations:write"
+      ]
+    }
+  },
+  "limits": {
+    "search_results": 20,
+    "preview_rows": 1000,
+    "intent_characters": 4000,
+    "files_per_write": 1,
+    "file_size_mib": 3,
+    "operations_per_mirroring_job": 100,
+    "rest_search_results": 75,
+    "rest_preview_rows": 10000
+  },
+  "tools": [
+    {
+      "name": "find_datasets_semantic",
+      "purpose": "Searches public catalog records by meaning.",
+      "access": "public",
+      "scopes": [],
+      "modifies_data": false,
+      "tested": true,
+      "server_description": "Search public datasets using a natural-language intent.",
+      "input_schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "intent": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "et",
+              "en"
+            ]
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "dataset",
+                  "series",
+                  "data_service"
+                ]
+              },
+              "mimetypes": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 127
+                }
+              },
+              "hvd": {
+                "type": "boolean"
+              },
+              "odd": {
+                "type": "boolean"
+              },
+              "itsnap": {
+                "type": "boolean"
+              },
+              "year": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9999
+              },
+              "informationHolderSlug": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N}._~-]*$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "pagination": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "intent"
+        ],
+        "additionalProperties": false
+      },
+      "example_arguments": {
+        "intent": "transport",
+        "lang": "en",
+        "pagination": {
+          "limit": 1
+        }
+      }
+    },
+    {
+      "name": "get_dataset_overview",
+      "purpose": "Returns the description of a chosen dataset.",
+      "access": "public",
+      "scopes": [],
+      "modifies_data": false,
+      "tested": true,
+      "server_description": "Read public metadata and distributions for a dataset. Missing values are null (empty sets are []). Set detailLevel 'full' to also get all public REST API v3 metadata.",
+      "input_schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "datasetIdentifier": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N}._~-]*$"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "et",
+              "en"
+            ]
+          },
+          "detailLevel": {
+            "description": "'summary' (default) or 'full' to also return all public REST API v3 dataset metadata as fullMetadata",
+            "type": "string",
+            "enum": [
+              "summary",
+              "full"
+            ]
+          }
+        },
+        "required": [
+          "datasetIdentifier"
+        ],
+        "additionalProperties": false
+      },
+      "example_arguments": {
+        "datasetIdentifier": "47e7352b-2b1f-4e8c-9ada-c036983727f8",
+        "lang": "et",
+        "detailLevel": "full"
+      }
+    },
+    {
+      "name": "get_dataset_assets",
+      "purpose": "Lists the public resources linked to a dataset.",
+      "access": "public",
+      "scopes": [],
+      "modifies_data": false,
+      "tested": true,
+      "server_description": "List a dataset's public assets and access options.",
+      "input_schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "datasetIdentifier": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N}._~-]*$"
+          }
+        },
+        "required": [
+          "datasetIdentifier"
+        ],
+        "additionalProperties": false
+      },
+      "example_arguments": {
+        "datasetIdentifier": "47e7352b-2b1f-4e8c-9ada-c036983727f8"
+      }
+    },
+    {
+      "name": "get_dataset_data_preview",
+      "purpose": "Shows a preview of data from a processed public file, when one exists.",
+      "access": "public",
+      "scopes": [],
+      "modifies_data": false,
+      "tested": true,
+      "server_description": "Preview publicly accessible distribution or file data.",
+      "input_schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "datasetIdentifier": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N}._~-]*$"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "distributionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256,
+                    "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N}._~-]*$"
+                  }
+                },
+                "required": [
+                  "distributionId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fileId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256,
+                    "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N}._~-]*$"
+                  }
+                },
+                "required": [
+                  "fileId"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "pagination": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "datasetIdentifier",
+          "target"
+        ],
+        "additionalProperties": false
+      },
+      "example_arguments": {
+        "datasetIdentifier": "47e7352b-2b1f-4e8c-9ada-c036983727f8",
+        "target": {
+          "distributionId": "36c22a7e-9344-46e2-92d0-0a0e58a118df"
+        },
+        "pagination": {
+          "limit": 1
+        }
+      }
+    },
+    {
+      "name": "get_distribution_download_link",
+      "purpose": "Finds the download link of a public distribution.",
+      "access": "public",
+      "scopes": [],
+      "modifies_data": false,
+      "tested": true,
+      "server_description": "Get a download link for a publicly accessible distribution.",
+      "input_schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "datasetIdentifier": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N}._~-]*$"
+          },
+          "distributionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N}._~-]*$"
+          }
+        },
+        "required": [
+          "datasetIdentifier",
+          "distributionId"
+        ],
+        "additionalProperties": false
+      },
+      "example_arguments": {
+        "datasetIdentifier": "47e7352b-2b1f-4e8c-9ada-c036983727f8",
+        "distributionId": "36c22a7e-9344-46e2-92d0-0a0e58a118df"
+      }
+    },
+    {
+      "name": "list_organization_datasets",
+      "purpose": "Lists an organisation's records, including drafts.",
+      "access": "organization_read",
+      "scopes": [
+        "mcp:tools",
+        "organizations:read"
+      ],
+      "modifies_data": false,
+      "tested": false,
+      "server_description": "List datasets belonging to the OAuth organization, including unpublished records (v3).",
+      "input_schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "basic": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "example_arguments": null
+    },
+    {
+      "name": "get_organization_dataset",
+      "purpose": "Reads one dataset record of the user's own organisation.",
+      "access": "organization_read",
+      "scopes": [
+        "mcp:tools",
+        "organizations:read"
+      ],
+      "modifies_data": false,
+      "tested": false,
+      "server_description": "Get an organization dataset by its identifier (v3).",
+      "input_schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "datasetIdentifier": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "datasetIdentifier"
+        ],
+        "additionalProperties": false
+      },
+      "example_arguments": null
+    },
+    {
+      "name": "get_organization_resources",
+      "purpose": "Lists or opens related resources, including data services, series and vocabularies.",
+      "access": "organization_read",
+      "scopes": [
+        "mcp:tools",
+        "organizations:read"
+      ],
+      "modifies_data": false,
+      "tested": false,
+      "server_description": "List or read organization distributions, data services, series, vocabularies or dataset fields (v2).",
+      "input_schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "enum": [
+              "distributions",
+              "data-services",
+              "series",
+              "business-glossaries",
+              "data-vocabularies",
+              "dataset-fields"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "example_arguments": null
+    },
+    {
+      "name": "list_organization_files",
+      "purpose": "Lists files and shows their processing status.",
+      "access": "organization_read",
+      "scopes": [
+        "mcp:tools",
+        "organizations:read"
+      ],
+      "modifies_data": false,
+      "tested": false,
+      "server_description": "List files and processing status for an organization dataset (v2).",
+      "input_schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "datasetIdentifier": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "datasetIdentifier"
+        ],
+        "additionalProperties": false
+      },
+      "example_arguments": null
+    },
+    {
+      "name": "list_organization_mirroring_jobs",
+      "purpose": "Lists metadata synchronisation jobs.",
+      "access": "organization_read",
+      "scopes": [
+        "mcp:tools",
+        "organizations:read"
+      ],
+      "modifies_data": false,
+      "tested": false,
+      "server_description": "List metadata import jobs belonging to the OAuth organization.",
+      "input_schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "example_arguments": null
+    },
+    {
+      "name": "get_organization_mirroring_job",
+      "purpose": "Checks the result of a chosen job and its operations.",
+      "access": "organization_read",
+      "scopes": [
+        "mcp:tools",
+        "organizations:read"
+      ],
+      "modifies_data": false,
+      "tested": false,
+      "server_description": "Get the status and operations of an organization metadata import job.",
+      "input_schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "jobId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "jobId"
+        ],
+        "additionalProperties": false
+      },
+      "example_arguments": null
+    },
+    {
+      "name": "submit_organization_mirroring_job",
+      "purpose": "Submits an asynchronous job that creates, changes or deletes metadata.",
+      "access": "organization_write",
+      "scopes": [
+        "mcp:tools",
+        "organizations:write"
+      ],
+      "modifies_data": true,
+      "tested": false,
+      "server_description": "Create, update or delete organization metadata using the existing mirroring-job API. operations uses the REST MirroringJobDto format; actions are CREATE, UPDATE or DELETE, with dataset, distribution, dataService, series, businessDictionary, dataDictionary or dataElements payloads. Submission is asynchronous; inspect the returned job for results. This can modify or delete data.",
+      "input_schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "operations": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "CREATE",
+                    "UPDATE",
+                    "DELETE"
+                  ]
+                }
+              },
+              "required": [
+                "action"
+              ],
+              "additionalProperties": {}
+            }
+          }
+        },
+        "required": [
+          "operations"
+        ],
+        "additionalProperties": false
+      },
+      "example_arguments": null
+    },
+    {
+      "name": "upload_organization_file",
+      "purpose": "Uploads a file.",
+      "access": "organization_write",
+      "scopes": [
+        "mcp:tools",
+        "organizations:write"
+      ],
+      "modifies_data": true,
+      "tested": false,
+      "server_description": "Upload one file (up to 3 MiB, base64) to an organization dataset (v2). By default creates a distribution; fileOnly stores the file without a distribution. Existing file validation and processing apply.",
+      "input_schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "datasetIdentifier": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "filename": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "pattern": "^[\\x20-\\x2e\\x30-\\x5b\\x5d-￿]+$"
+          },
+          "mimetype": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 127,
+            "pattern": "^[\\w.+-]+\\/[\\w.+-]+$"
+          },
+          "contentBase64": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 4194304,
+            "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"
+          },
+          "fileOnly": {
+            "type": "boolean"
+          },
+          "delimiter": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8
+          },
+          "headerIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "datasetIdentifier",
+          "filename",
+          "mimetype",
+          "contentBase64"
+        ],
+        "additionalProperties": false
+      },
+      "example_arguments": null
+    },
+    {
+      "name": "replace_organization_distribution_file",
+      "purpose": "Replaces the file of a distribution.",
+      "access": "organization_write",
+      "scopes": [
+        "mcp:tools",
+        "organizations:write"
+      ],
+      "modifies_data": true,
+      "tested": false,
+      "server_description": "Replace an organization distribution file (v2), up to 3 MiB as base64. Existing file validation and processing apply.",
+      "input_schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "datasetIdentifier": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "distributionId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "filename": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "pattern": "^[\\x20-\\x2e\\x30-\\x5b\\x5d-￿]+$"
+          },
+          "mimetype": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 127,
+            "pattern": "^[\\w.+-]+\\/[\\w.+-]+$"
+          },
+          "contentBase64": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 4194304,
+            "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"
+          }
+        },
+        "required": [
+          "datasetIdentifier",
+          "distributionId",
+          "filename",
+          "mimetype",
+          "contentBase64"
+        ],
+        "additionalProperties": false
+      },
+      "example_arguments": null
+    },
+    {
+      "name": "delete_organization_file",
+      "purpose": "Deletes a file of the organisation.",
+      "access": "organization_write",
+      "scopes": [
+        "mcp:tools",
+        "organizations:write"
+      ],
+      "modifies_data": true,
+      "tested": false,
+      "server_description": "Delete a file belonging to an organization dataset (v2). This removes data.",
+      "input_schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "datasetIdentifier": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "fileId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "datasetIdentifier",
+          "fileId"
+        ],
+        "additionalProperties": false
+      },
+      "example_arguments": null
+    }
+  ],
+  "development_only": [
+    {
+      "name": "find_information_holders_semantic",
+      "purpose": "Searches information holders by meaning.",
+      "source": "https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/develop/guides/mcp-access.md"
+    },
+    {
+      "name": "find_usage_stories_semantic",
+      "purpose": "Searches usage stories by meaning.",
+      "source": "https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/develop/guides/mcp-access.md"
+    }
+  ],
+  "rest_api": {
+    "title": "Data Dataset API",
+    "version": "1.0.1",
+    "openapi": "3.0.0",
+    "documentation": "https://andmed.eesti.ee/api/dataset-docs/",
+    "specification": "https://andmed.eesti.ee/api/dataset-docs/json",
+    "path_count": 54,
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/v2/datasets/search",
+        "summary": "Search for datasets"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/datasets/{dataset_identifier}",
+        "summary": "Get the dataset by dataset_identifier"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/datasets/{dataset_identifier}/files/{fileId}",
+        "summary": "Paginate through successfully processed file content"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/datasets/{dataset_identifier}/distribution/{distributionId}/file/preview",
+        "summary": "Paginate through successfully processed distribution file content"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/datasets/{dataset_identifier}/distribution/{distributionId}/file/download-url",
+        "summary": "Get distribution file download URL"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/datasets/{dataset_identifier}/distribution/{distributionId}/file",
+        "summary": "Download distribution file"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v2/datasets/{dataset_identifier}/distribution/{distributionId}/file",
+        "summary": "Download distribution file"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v2/datasets/{dataset_identifier}/distribution/{distributionId}/register-distribution-file-download",
+        "summary": "Register distribution file download click"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v3/datasets/search",
+        "summary": "Search for datasets"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v3/datasets/{dataset_identifier}",
+        "summary": "Get the dataset by dataset_identifier"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v3/datasets/{dataset_identifier}/files/{fileId}",
+        "summary": "Paginate through successfully processed file content"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v3/datasets/{dataset_identifier}/distribution/{distributionId}/file/preview",
+        "summary": "Paginate through successfully processed distribution file content"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v3/datasets/{dataset_identifier}/distribution/{distributionId}/file/download-url",
+        "summary": "Get distribution file download URL"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v3/datasets/{dataset_identifier}/distribution/{distributionId}/file",
+        "summary": "Download distribution file"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v3/datasets/{dataset_identifier}/distribution/{distributionId}/file",
+        "summary": "Download distribution file"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v3/organizations/my-organizations/{id}/datasets",
+        "summary": "Get organization's datasets"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v3/organizations/my-organizations/{id}/datasets/basic",
+        "summary": "Get organization's dataset's basic information"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v3/organizations/my-organizations/{id}/datasets/{dataset_identifier}",
+        "summary": "Get organization's dataset by dataset_identifier"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v3/organizations/my-organizations/{id}/datasets/{dataset_identifier}/upload",
+        "summary": "Upload the organization's dataset file"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v3/organizations/my-organizations/{id}/datasets/{dataset_identifier}/file-upload",
+        "summary": "Upload organization's tentec dataset file"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v3/organizations/my-organizations/{id}/datasets/{dataset_identifier}/files",
+        "summary": "Find list of dataset files"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v3/organizations/my-organizations/{id}/datasets/{dataset_identifier}/distribution/{distributionId}/file",
+        "summary": "Replace distribution file"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v3/organizations/my-organizations/{id}/datasets/{dataset_identifier}/files/{fileId}",
+        "summary": "Delete file"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/organizations/my-organizations/{id}/datasets",
+        "summary": "Get organization's datasets"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/organizations/my-organizations/{id}/datasets/basic",
+        "summary": "Get organization's dataset's basic information"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/organizations/my-organizations/{id}/datasets/{dataset_identifier}",
+        "summary": "Get organization's dataset by dataset_identifier"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v2/organizations/my-organizations/{id}/datasets/{dataset_identifier}/upload",
+        "summary": "Upload the organization's dataset file"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v2/organizations/my-organizations/{id}/datasets/{dataset_identifier}/file-upload",
+        "summary": "Upload organization's tentec dataset file"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/organizations/my-organizations/{id}/datasets/{dataset_identifier}/files",
+        "summary": "Find list of dataset files"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v2/organizations/my-organizations/{id}/datasets/{dataset_identifier}/distribution/{distributionId}/file",
+        "summary": "Replace distribution file"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v2/organizations/my-organizations/{id}/datasets/{dataset_identifier}/files/{fileId}",
+        "summary": "Delete file"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/data-vocabularies",
+        "summary": "Get all data vocabularies"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/data-vocabularies/{dataVocabularyId}",
+        "summary": "Get data vocabulary by id"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/business-glossaries",
+        "summary": "Get all business glossaries"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/business-glossaries/{businessGlossaryId}",
+        "summary": "Get business glossary by id"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/images/{imageId}",
+        "summary": null
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/organizations/my-organizations/{id}/distributions",
+        "summary": "Get organization's distributions"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/organizations/my-organizations/{id}/distributions/{distributionId}",
+        "summary": "Get organization's distribution"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/organizations/my-organizations/{id}/data-services",
+        "summary": "Get organization's data services"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/organizations/my-organizations/{id}/data-service/{dataServiceId}",
+        "summary": "Get organization's data service"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/organizations/my-organizations/{id}/series",
+        "summary": "Get organization's series"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/organizations/my-organizations/{id}/series/{seriesId}",
+        "summary": "Get organization's series by id"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/organizations/my-organizations/{id}/business-glossaries",
+        "summary": "Get organization's business glossaries"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/organizations/my-organizations/{id}/business-glossary/{businessGlossaryId}",
+        "summary": "Get organization's business glossary by id"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/organizations/my-organizations/{id}/data-vocabularies",
+        "summary": "Get organization's data vocabularies"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/organizations/my-organizations/{id}/data-vocabulary/{dataVocabularyId}",
+        "summary": "Get organization's data vocabulary by id"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/organizations/my-organizations/{id}/dataset-fields/{dataset_identifier}",
+        "summary": "Get organization's dataset data elements"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/core/categories",
+        "summary": null
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/core/ems-categories",
+        "summary": null
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/core/keywords",
+        "summary": null
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/core/internal-lists",
+        "summary": null
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/core/ems-themes",
+        "summary": null
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/core/classifiers/{classifier}",
+        "summary": null
+      },
+      {
+        "method": "POST",
+        "path": "/api/auth/key-login",
+        "summary": "Makes login using API key"
+      },
+      {
+        "method": "POST",
+        "path": "/api/organizations/my-organizations/{id}/mirroring-jobs",
+        "summary": "Create a dataset mirroring job"
+      },
+      {
+        "method": "GET",
+        "path": "/api/organizations/my-organizations/{id}/mirroring-jobs",
+        "summary": "Get all organization mirroring jobs"
+      },
+      {
+        "method": "GET",
+        "path": "/api/organizations/my-organizations/{id}/mirroring-jobs/{jobId}",
+        "summary": "Get a mirroring job by job id - includes all operations of queryable job"
+      }
+    ]
+  }
+}

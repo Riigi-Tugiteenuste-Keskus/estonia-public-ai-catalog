@@ -1,0 +1,82 @@
+import path from 'node:path';
+import { Marked } from 'marked';
+import { viewUrl } from '../lib/repository.js';
+import { slugify } from '../lib/text.js';
+import { escapeHtml } from './html.js';
+
+const ENTRY_FILE = /^data\/entries\/[^/]+\/([^/]+)\.json$/;
+const GUIDE_FILE = /^docs\/([^/]+)\.md$/;
+const TOPIC_FILE = /^catalog\/([^/]+)\.md$/;
+
+/** Turns a link between repository files into a link on the site. */
+function resolveLink(href, { source, root }) {
+  if (/^(https?:|mailto:|#)/.test(href)) return href;
+  const [file, anchor] = href.split('#');
+  const target = path.posix.join(path.posix.dirname(source), file);
+  const suffix = anchor ? `#${anchor}` : '';
+
+  const entry = target.match(ENTRY_FILE);
+  if (entry) return `${root}catalog/${entry[1]}/${suffix}`;
+  const guide = target.match(GUIDE_FILE);
+  if (guide) return `${root}guides/${guide[1]}/${suffix}`;
+  const topic = target.match(TOPIC_FILE);
+  if (topic) return topic[1] === 'README' ? `${root}catalog/` : `${root}catalog/?topic=${topic[1]}`;
+  return viewUrl(target) + suffix;
+}
+
+/**
+ * Renders a guide from the repository.
+ *
+ * @param {string} markdown
+ * @param {{ source: string, root: string }} options Path of the file and the relative path to the site root.
+ * @returns {{ title: string, intro: string, body: string, sections: { id: string, title: string }[] }}
+ */
+export function renderGuide(markdown, options) {
+  const sections = [];
+  const marked = new Marked({
+    renderer: {
+      heading({ tokens, depth, text }) {
+        const id = slugify(text);
+        if (depth === 2) sections.push({ id, title: text });
+        return `<h${depth} id="${escapeHtml(id)}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
+      },
+      link({ href, tokens }) {
+        return `<a href="${escapeHtml(resolveLink(href, options))}">${this.parser.parseInline(tokens)}</a>`;
+      },
+      html({ text }) {
+        return escapeHtml(text);
+      },
+      code({ text }) {
+        return `<div class="code" data-copy><pre tabindex="0"><code>${escapeHtml(text)}</code></pre></div>\n`;
+      },
+      table(token) {
+        const cells = (row, tag) =>
+          row
+            .map((cell) => {
+              const align = cell.align === 'right' ? ' class="number"' : '';
+              const scope = tag === 'th' ? ' scope="col"' : '';
+              return `<${tag}${scope}${align}>${this.parser.parseInline(cell.tokens)}</${tag}>`;
+            })
+            .join('');
+        const rows = token.rows.map((row) => `<tr>${cells(row, 'td')}</tr>`).join('\n');
+        const label = escapeHtml(token.header.map((cell) => cell.text).join(', '));
+        return `<section class="table" tabindex="0" aria-label="Table: ${label}"><table>
+<thead><tr>${cells(token.header, 'th')}</tr></thead>
+<tbody>${rows}</tbody></table></section>\n`;
+      },
+    },
+  });
+
+  const [, title, rest] = markdown.match(/^# (.+)\n([\s\S]*)$/);
+  const [intro] = rest.trim().split('\n\n');
+  const body = marked.parse(rest.replace(/<!--[\s\S]*?-->/g, ''));
+  return { title, intro, body, sections };
+}
+
+/** Plain text of a Markdown paragraph, for descriptions. */
+export const toPlainText = (markdown) =>
+  markdown
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[`*]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();

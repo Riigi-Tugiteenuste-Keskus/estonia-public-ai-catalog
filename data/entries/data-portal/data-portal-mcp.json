@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "data-portal-mcp",
+  "name": "Estonian data portal MCP server",
+  "name_et": "Andmete teabevärava Model Context Protocol (MCP) tugi",
+  "org": "Information System Authority (RIA)",
+  "kind": "mcp",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-10-15",
+  "checked": "2026-12-14",
+  "url": "https://abi.ria.ee/teabevarav/model-context-protocol-mcp-tugi",
+  "description": "Official MCP server that lets AI clients search the data portal, read metadata, preview files and get download links.",
+  "evidence": "RIA gives 15 October 2026 as the start of MCP support. Public initialize and tools/list calls succeeded on 14 December 2026, and the production server listed five public and ten organisation tools.",
+  "access": "Connect to https://andmed.eesti.ee/api/mcp over Streamable HTTP with JSON-RPC. Public use needs no account or API key. Organisation tools require existing rights and OAuth tokens, and MCP opens no new or restricted data. Two extra tools documented in the development branch were not in the production list.",
+  "license": null,
+  "formats": [
+    "JSON-RPC 2.0",
+    "JSON",
+    "SSE"
+  ],
+  "endpoints": [
+    {
+      "type": "MCP",
+      "url": "https://andmed.eesti.ee/api/mcp"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RIA: Model Context Protocol (MCP) support",
+      "url": "https://abi.ria.ee/teabevarav/model-context-protocol-mcp-tugi"
+    },
+    {
+      "title": "RIA code repository: MCP access guide",
+      "url": "https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/main/guides/mcp-access.md"
+    },
+    {
+      "title": "RIA: public production MCP endpoint",
+      "url": "https://andmed.eesti.ee/api/mcp"
+    },
+    {
+      "title": "RIA code repository: MCP access guide, development branch",
+      "url": "https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/develop/guides/mcp-access.md"
+    },
+    {
+      "title": "RIA code repository: data portal server",
+      "url": "https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server"
+    }
+  ]
+}

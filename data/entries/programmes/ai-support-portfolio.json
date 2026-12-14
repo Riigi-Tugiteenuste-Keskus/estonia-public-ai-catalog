@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "ai-support-portfolio",
+  "name": "AI support portfolio for public institutions",
+  "name_et": "Kratitoe portfell",
+  "org": "Ministry of Justice and Digital Affairs, Information System Authority (RIA), Data Protection Inspectorate",
+  "kind": "programme",
+  "scope": "public",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://www.kratid.ee/kratitoe-portfell",
+  "description": "Free support services that help public institutions assess an AI project idea, its input data, risks and feasibility and write a project plan.",
+  "evidence": "The undated official page offers ongoing free support and describes the algorithm impact assessment as a review of a project's impact, risks and input data quality. The 2024-2026 action plan confirms that the portfolio was launched earlier. No recent user figures were found.",
+  "access": "Institutions can ask for advice or book a time at andmed@justdigi.ee. The portfolio includes an in-depth workshop, an algorithm impact assessment, an expert data panel and, for complex projects, a data and AI sandbox of 3 to 6 months. This sandbox is not the regulatory sandbox of the AI Act.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Ministry of Justice and Digital Affairs: AI support portfolio",
+      "url": "https://www.kratid.ee/kratitoe-portfell"
+    },
+    {
+      "title": "Kratid.ee: AI Action Plan 2024-2026",
+      "url": "https://www.kratid.ee/_files/ugd/7df26f_21000a2dd36c4a66a30eea97563370a3.pdf"
+    }
+  ]
+}

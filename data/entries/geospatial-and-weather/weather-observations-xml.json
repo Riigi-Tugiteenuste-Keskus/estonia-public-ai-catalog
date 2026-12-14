@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "weather-observations-xml",
+  "name": "Estonian weather observations",
+  "name_et": "Eesti vaatlusandmed XML",
+  "org": "Estonian Environment Agency",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2024-07-24",
+  "checked": "2026-12-14",
+  "url": "https://www.ilmateenistus.ee/teenused/ilmainfo/eesti-vaatlusandmed-xml/",
+  "description": "Current measurements of weather, hydrometric and coastal stations in XML with station name and coordinates.",
+  "evidence": "The service description changed on 24 July 2024 confirms that parameters update every 10 minutes or every hour. The checked file returned XML with station measurements.",
+  "access": "Public XML file without authentication. The Estonian Environment Agency must be credited with a link to ilmateenistus.ee. Not every station measures every field, so the station type matters when interpreting measurements.",
+  "license": null,
+  "formats": [
+    "XML"
+  ],
+  "endpoints": [
+    {
+      "type": "File",
+      "url": "https://www.ilmateenistus.ee/ilma_andmed/xml/observations.php"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Estonian Environment Agency: Estonian observation data XML",
+      "url": "https://www.ilmateenistus.ee/teenused/ilmainfo/eesti-vaatlusandmed-xml/"
+    }
+  ]
+}

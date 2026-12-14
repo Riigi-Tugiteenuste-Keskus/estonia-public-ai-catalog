@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "burokratt-global-classifier",
+  "name": "Bürokratt Global Classifier",
+  "org": "Information System Authority (RIA) and Bürokratt development partners",
+  "kind": "ai",
+  "scope": "state",
+  "status": "development",
+  "date": "2026-10-20",
+  "checked": "2026-12-14",
+  "url": "https://github.com/buerokratt/Global-Classifier",
+  "description": "Classifier that decides which institution's Bürokratt can answer a question, trained on data built from the institutions' knowledge bases.",
+  "evidence": "The official implementation status document, reviewed on 20 October 2026, confirms a /chats/classify interface that calls the production model. It also shows that the classifier uses a table of sample data instead of CentOps, and that the DMR message intake and agent deployment are missing.",
+  "access": "Developers can use the public source code and installation guide. The classifier is a component of the network infrastructure, and the source gives no public central API address or finished nationwide citizen service.",
+  "license": null,
+  "formats": [
+    "JSON",
+    "YAML"
+  ],
+  "endpoints": [
+    {
+      "type": "Source code",
+      "url": "https://github.com/buerokratt/Global-Classifier"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RIA, Bürokratt: Global Classifier repository",
+      "url": "https://github.com/buerokratt/Global-Classifier"
+    },
+    {
+      "title": "RIA, Bürokratt: implementation status, reviewed 20 October 2026",
+      "url": "https://github.com/buerokratt/Buerokratt-onboarding/blob/main/docs/architecture/implementation-status.md"
+    }
+  ]
+}

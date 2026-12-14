@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "education-information-system-open-data",
+  "name": "Estonian Education Information System (EHIS1)",
+  "name_et": "EHIS1 avaandmed",
+  "org": "Ministry of Education and Research",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-10-20",
+  "checked": "2026-12-14",
+  "url": "https://projektid.edu.ee/x/cA0UCg",
+  "description": "Data on schools, curricula, activity licences, classifiers, buildings and student numbers through a URI-based interface.",
+  "evidence": "The official guide updated on 20 October 2026 describes XML, CSV and JSON output. The guide's curriculum request returned JSON over HTTP.",
+  "access": "Open data for everyone, with requests up to six months back according to the guide. The older REST interface requires an HTTP address, as the same sample request over HTTPS returned 404. Authorised register use and personal data of learners are separate restricted services.",
+  "license": null,
+  "formats": [
+    "XML",
+    "CSV",
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "Sample API request",
+      "url": "http://enda.ehis.ee/avaandmed/rest/oppekavad/74000624/217/OK_LIIK_KORG/0/JSON"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ministry of Education and Research: EHIS1 open data",
+      "url": "https://projektid.edu.ee/x/cA0UCg"
+    },
+    {
+      "title": "EHIS: Estonian Education Information System",
+      "url": "https://www.ehis.ee/"
+    }
+  ]
+}

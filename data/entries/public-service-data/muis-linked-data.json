@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "muis-linked-data",
+  "name": "Museum information system (MuIS) linked data",
+  "name_et": "MuIS püsiviited ja avaandmete liides",
+  "org": "Ministry of Culture and museums that use MuIS",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://opendata.muis.ee/",
+  "description": "Descriptions of public museum objects and their links to events, people, organisations and vocabulary terms in RDF/XML.",
+  "evidence": "The official documentation describes the RDF interface for public objects. A request for object 1522095 returned RDF/XML. The response allows metadata use under CC0 and notes possible limits on images. The guide has no publication date.",
+  "access": "Returns only data published in the portal. The header Accept: application/rdf+xml returns RDF. The interface has no search of its own, but portal search results can be exported as RDF. Image rights must be checked separately.",
+  "license": "CC0 (metadata)",
+  "formats": [
+    "RDF/XML"
+  ],
+  "endpoints": [
+    {
+      "type": "Sample RDF request",
+      "url": "https://opendata.muis.ee/object/1522095"
+    },
+    {
+      "type": "Sample RDF bulk list",
+      "url": "https://www.muis.ee/rdf/objects-by-museum/145873"
+    },
+    {
+      "type": "Sample RDF image list",
+      "url": "https://opendata.muis.ee/media-list/1522095"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MuIS: persistent links and open data interface",
+      "url": "https://opendata.muis.ee/"
+    },
+    {
+      "title": "MuIS: RDF record of object 1522095",
+      "url": "https://www.muis.ee/rdf/object/1522095"
+    }
+  ]
+}

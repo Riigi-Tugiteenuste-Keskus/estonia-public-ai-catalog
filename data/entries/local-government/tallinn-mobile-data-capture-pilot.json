@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tallinn-mobile-data-capture-pilot",
+  "name": "Tallinn mobile data capture pilot",
+  "name_et": "Tallinna mobiilse andmehõive piloot",
+  "org": "City of Tallinn",
+  "kind": "ai",
+  "scope": "local",
+  "status": "completed",
+  "date": "2024",
+  "checked": "2026-12-14",
+  "url": "https://www.tallinn.ee/et/digikaksik/tutvustus",
+  "description": "Smartphones on vehicles collected data on city infrastructure, which AI used to monitor objects and their condition.",
+  "evidence": "The digital twin overview, changed on 25 November 2026, describes the 2024 pilot and the need for regular data collection and a link to GIS.",
+  "access": "Pilot for city infrastructure monitoring. The overview names no public dataset or interface.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Tallinn: digital twin overview",
+      "url": "https://www.tallinn.ee/et/digikaksik/tutvustus"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "nordic-ai-gigafactory-estonia",
+  "name": "Estonian branch of the Nordic AI gigafactory",
+  "name_et": "Põhjamaade tehisaru gigatehase Eesti haru",
+  "org": "Ministry of Justice and Digital Affairs, Nordic consortium led by Nokia",
+  "kind": "infra",
+  "scope": "state",
+  "status": "planned",
+  "date": "2026-07-30",
+  "checked": "2026-12-14",
+  "url": "https://www.justdigi.ee/tehisaru-gigatehas-ja-eesti-voimalused",
+  "description": "Planned Estonian data centre in a distributed Nordic AI gigafactory, with local computing capacity for the public sector, research and companies.",
+  "evidence": "A cooperation agreement with Nokia was signed on 19 December 2025. The ministry overview updated on 30 July 2026 still describes the Estonian branch as planned, and confirms neither construction, launch nor final funding.",
+  "access": "The sources publish no ready service or user application process. Access depends on further work by the consortium, EU funding and local infrastructure. Existing use of LUMI is not use of this branch.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Ministry of Justice and Digital Affairs: AI gigafactory and Estonia's options",
+      "url": "https://www.justdigi.ee/tehisaru-gigatehas-ja-eesti-voimalused"
+    },
+    {
+      "title": "Ministry of Justice and Digital Affairs: Estonia joins the Nordic AI gigafactory project",
+      "url": "https://www.justdigi.ee/uudised/eesti-liitub-pohjamaade-tehisaru-gigatehase-projektiga"
+    }
+  ]
+}

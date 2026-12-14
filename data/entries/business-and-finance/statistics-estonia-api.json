@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "statistics-estonia-api",
+  "name": "Statistics Estonia database API",
+  "name_et": "Statistika andmebaasi API",
+  "org": "Statistics Estonia",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://andmed.stat.ee/abi/api-juhend.pdf",
+  "description": "PxWeb API for official statistics and foreign trade tables, with variables, values and time periods.",
+  "evidence": "The official API guide documents working request paths. A GET request for table IA001 returned the consumer price index variables, and a configuration request returned the current volume and rate limits. The guide has no publication date.",
+  "access": "Public API without authentication. GET returns tables and metadata, and POST with a JSON body selects data and output format. Read the limits from the configuration, as overload returns HTTP 429. The checked values were maxValues and maxCells 25,000,000, maxCalls 1000 and timeWindow 10, and may change.",
+  "license": "CC BY-SA 4.0",
+  "formats": [
+    "JSON",
+    "JSON-stat",
+    "JSON-stat2",
+    "CSV",
+    "PX",
+    "SDMX",
+    "XLSX"
+  ],
+  "endpoints": [
+    {
+      "type": "API",
+      "url": "https://andmed.stat.ee/api/v1/et/stat/IA001"
+    },
+    {
+      "type": "API",
+      "url": "https://andmed.stat.ee/api/v1/et/statsql"
+    },
+    {
+      "type": "API configuration",
+      "url": "https://andmed.stat.ee/api/v1/et?config"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Statistics Estonia: database API guide",
+      "url": "https://andmed.stat.ee/abi/api-juhend.pdf"
+    },
+    {
+      "title": "Statistics Estonia: database and open data licence",
+      "url": "https://andmed.stat.ee/"
+    }
+  ]
+}

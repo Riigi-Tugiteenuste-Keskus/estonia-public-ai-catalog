@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "paasuke",
+  "name": "Pääsuke mandate management",
+  "name_et": "Pääsuke",
+  "org": "Information System Authority (RIA)",
+  "kind": "infra",
+  "scope": "state",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://e-gov.github.io/PH-Doku/",
+  "description": "Central management of mandates that gives users an overview in eesti.ee of access to connected self-service systems.",
+  "evidence": "RIA describes separate tasks for an institution that joins the service and for a mandate manager.",
+  "access": "Mandates are managed in eesti.ee. A joining institution connects its own service to Pääsuke.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "RIA: Pääsuke documentation",
+      "url": "https://e-gov.github.io/PH-Doku/"
+    }
+  ]
+}

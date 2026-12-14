@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tax-board-sas-viya",
+  "name": "SAS Viya analytics platform of the Tax and Customs Board",
+  "name_et": "SAS Viya analüütikaplatvorm Maksu- ja Tolliametis",
+  "org": "Estonian Tax and Customs Board",
+  "kind": "infra",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-02-18",
+  "checked": "2026-12-14",
+  "url": "https://www.emta.ee/eraklient/amet-uudised-ja-kontakt/maksu-ja-tolliamet/aastaraamat/arenduste-valdkond",
+  "description": "Internal analytics platform for processing growing data volumes and using machine learning methods.",
+  "evidence": "The development chapter of the 2025 yearbook, updated on 18 February 2026, confirms the deployment of SAS Viya and links it to machine learning methods and reliable analytics services.",
+  "access": "Internal platform. The yearbook publishes no public access, list of models or model performance figures, and does not show automated tax decisions.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Tax and Customs Board: 2025 yearbook, development",
+      "url": "https://www.emta.ee/eraklient/amet-uudised-ja-kontakt/maksu-ja-tolliamet/aastaraamat/arenduste-valdkond"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "data-portal-mirroring-api",
+  "name": "Data portal Mirroring Jobs API V2",
+  "name_et": "ATV Mirroring Jobs API V2",
+  "org": "Information System Authority (RIA)",
+  "kind": "data",
+  "scope": "state",
+  "status": "documented",
+  "date": "2026-09-22",
+  "checked": "2026-12-14",
+  "url": "https://abi.ria.ee/teabevarav/atv-mirroring-jobs-api-v2",
+  "description": "API through which an institution creates, updates or deletes its dataset, service and vocabulary metadata in the data portal as asynchronous jobs.",
+  "evidence": "The MCP workflow guide in RIA's code repository records a check in the development environment on 22 September 2026, in which a synthetic dataset was created and read back. RIA's help centre publishes the REST guide and data structures.",
+  "access": "Requires institution representative rights and a REST bearer token, or an MCP OAuth token with matching scopes. The REST path is /api/organizations/my-organizations/{id}/mirroring-jobs, and the MCP call submit_organization_mirroring_job accepts up to 100 operations. Writing is not open to anonymous users.",
+  "license": null,
+  "formats": [
+    "JSON",
+    "MirroringJobDto"
+  ],
+  "endpoints": [
+    {
+      "type": "API documentation",
+      "url": "https://abi.ria.ee/teabevarav/atv-mirroring-jobs-api-v2"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RIA: Mirroring Jobs API V2 documentation",
+      "url": "https://abi.ria.ee/teabevarav/atv-mirroring-jobs-api-v2"
+    },
+    {
+      "title": "RIA code repository: MCP workflow examples",
+      "url": "https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/main/guides/mcp-workflows.md"
+    },
+    {
+      "title": "RIA code repository: REST API examples",
+      "url": "https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/main/guides/rest-api-examples.md"
+    }
+  ]
+}

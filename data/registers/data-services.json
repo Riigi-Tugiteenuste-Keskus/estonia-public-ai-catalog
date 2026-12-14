@@ -1,0 +1,1290 @@
+[
+  {
+    "id": "0c4fe9b2-d2e3-4041-9d76-77367510e715",
+    "publisher": "Land and Spatial Development Board",
+    "publisher_et": "Maa- ja Ruumiamet",
+    "updated": "2025-09-24",
+    "license": "CC0_1.0",
+    "datasets": [
+      {
+        "id": "e545f591-6fb2-45bf-86cd-bae5132b65f4",
+        "title": "AKS kohanimeregistri nimeobjektid (WMS)",
+        "url": "https://andmed.eesti.ee/datasets/aks-kohanimeregistri-nimeobjektid-(wms)"
+      }
+    ]
+  },
+  {
+    "id": "15fca8f2-f545-4341-a703-28f965bc20c4",
+    "publisher": "Land and Spatial Development Board",
+    "publisher_et": "Maa- ja Ruumiamet",
+    "updated": "2026-09-01",
+    "license": "CC0_1.0",
+    "datasets": [
+      {
+        "id": "36ae0095-2a3f-4d49-add0-22a63ab97c70",
+        "title": "Aadressandmete ja kohanimede süsteemi - AKS (WMS)",
+        "url": "https://andmed.eesti.ee/datasets/aadressandmete-ja-kohanimede-susteemi-aks-(wms)"
+      }
+    ]
+  },
+  {
+    "id": "183c04e3-6740-4639-8827-40af57c717a1",
+    "publisher": "Land and Spatial Development Board",
+    "publisher_et": "Maa- ja Ruumiamet",
+    "updated": "2025-08-08",
+    "license": "CC_BY",
+    "datasets": [
+      {
+        "id": "ff92383e-fc68-46c8-bc70-91e67cd9275e",
+        "title": "Maa- ja Ruumiameti huvipunktide andmebaas",
+        "url": "https://andmed.eesti.ee/datasets/maa-ja-ruumiameti-huvipunktide-andmebaas"
+      }
+    ]
+  },
+  {
+    "id": "3a7e01e3-d71b-496b-b9a9-bb862c285a38",
+    "publisher": "Land and Spatial Development Board",
+    "publisher_et": "Maa- ja Ruumiamet",
+    "updated": "2025-11-22",
+    "license": "CC_BY",
+    "datasets": [
+      {
+        "id": "b377bf1f-57d1-405f-aa90-9cdbc04635c8",
+        "title": "Metsamuutuste andmed",
+        "url": "https://andmed.eesti.ee/datasets/metsamuutuste-andmed"
+      }
+    ]
+  },
+  {
+    "id": "40438af5-108a-491e-aa05-176893b2e02a",
+    "publisher": "Land and Spatial Development Board",
+    "publisher_et": "Maa- ja Ruumiamet",
+    "updated": "2026-09-01",
+    "license": "CC0_1.0",
+    "datasets": [
+      {
+        "id": "e2335f6f-1768-4626-a612-03311d162ad0",
+        "title": "Aadressandmete ja kohanimede süsteemi - AKS (WFS)",
+        "url": "https://andmed.eesti.ee/datasets/aadressandmete-ja-kohanimede-susteemi-aks-(wfs)"
+      }
+    ]
+  },
+  {
+    "id": "43701367-472c-4236-8929-07438ab568a9",
+    "publisher": "Land and Spatial Development Board",
+    "publisher_et": "Maa- ja Ruumiamet",
+    "updated": "2025-09-17",
+    "license": "CC_BY",
+    "datasets": [
+      {
+        "id": "12464125-c9a4-49e1-906f-765eee2e2965",
+        "title": "Eesti 3D kasvuhoonete LoD1 andmekogum",
+        "url": "https://andmed.eesti.ee/datasets/eesti-3d-kasvuhoonete-lod1-andmekogum"
+      }
+    ]
+  },
+  {
+    "id": "65d1dd4d-a613-4f86-9410-9723ea4125ee",
+    "publisher": "Land and Spatial Development Board",
+    "publisher_et": "Maa- ja Ruumiamet",
+    "updated": "2025-09-17",
+    "license": "CC_BY",
+    "datasets": [
+      {
+        "id": "d27237a6-b96d-41af-8f54-cc3aba87fd2b",
+        "title": "Eesti 3D katusealused LoD1-2 andmekogum",
+        "url": "https://andmed.eesti.ee/datasets/eesti-3d-katusealused-lod1-2-andmekogum"
+      }
+    ]
+  },
+  {
+    "id": "98df703a-0b3a-4820-bbb8-f270e5810646",
+    "publisher": "Land and Spatial Development Board",
+    "publisher_et": "Maa- ja Ruumiamet",
+    "updated": "2025-09-24",
+    "license": "CC0_1.0",
+    "datasets": [
+      {
+        "id": "81bb36a0-f7d9-4ec4-ba8e-e2498838a8ca",
+        "title": "AKS kohanimeregistri nimeobjektid (WFS)",
+        "url": "https://andmed.eesti.ee/datasets/aks-kohanimeregistri-nimeobjektid-(wfs)"
+      }
+    ]
+  },
+  {
+    "id": "d680e2f9-e2d5-410c-932c-fd60e968d98a",
+    "publisher": "Land and Spatial Development Board",
+    "publisher_et": "Maa- ja Ruumiamet",
+    "updated": "2025-08-08",
+    "license": "CC_BY",
+    "datasets": [
+      {
+        "id": "48e26d91-d293-4ff3-9cd5-4b0471699cf1",
+        "title": "Eesti topograafia andmekogu - pinnamood",
+        "url": "https://andmed.eesti.ee/datasets/eesti-topograafia-andmekogu-pinnamood"
+      }
+    ]
+  },
+  {
+    "id": "e8234486-9782-46a1-b1ff-5d95c224523f",
+    "publisher": "Land and Spatial Development Board",
+    "publisher_et": "Maa- ja Ruumiamet",
+    "updated": "2026-09-01",
+    "license": "CC_BY",
+    "datasets": [
+      {
+        "id": "d19396f1-3c40-4e4b-99c8-bba2c1dccc00",
+        "title": "Reljeefi samajooned ja -punktid (WFS / OGC API)",
+        "url": "https://andmed.eesti.ee/datasets/reljeefi-samajooned-ja-punktid-(wfs-ogc-api)"
+      }
+    ]
+  },
+  {
+    "id": "a34e72fe-a434-4c26-b0ac-588fc49a9aba",
+    "title": "Boreholes and observation points (WFS)",
+    "title_et": "Puuraugud ja vaatluspunktid (WFS)",
+    "publisher": "Geological Survey of Estonia",
+    "publisher_et": "Eesti Geoloogiateenistus",
+    "updated": "2026-12-11",
+    "endpoints": [
+      "https://maps.egt.ee/geoserver/faktika/ows"
+    ],
+    "documentation": [
+      "https://maps.egt.ee/geoserver/faktika/ows?service=WFS&version=2.0.0&request=GetCapabilities"
+    ],
+    "datasets": [
+      {
+        "id": "9a11f7a3-1a9a-4f04-9593-415ac8d1fb26",
+        "title": "Boreholes and geological observation points",
+        "title_et": "Puuraukude ja geoloogiliste vaatluspunktide andmestik",
+        "url": "https://andmed.eesti.ee/datasets/puuraukude-ja-geoloogiliste-vaatluspunktide-andmestik"
+      }
+    ]
+  },
+  {
+    "id": "de3ba1eb-569f-41d5-b739-55bd314b9539",
+    "title": "Data Information Gateway API",
+    "title_et": "Andmete teabevärava API",
+    "publisher": "Information System Authority",
+    "publisher_et": "Riigi Infosüsteemi Amet",
+    "updated": "2026-10-27",
+    "endpoints": [
+      "https://andmed.eesti.ee/api/auth/key-login",
+      "https://andmed.eesti.ee/api/organizations/my-organizations/{id}/mirroring-jobs",
+      "https://andmed.eesti.ee/api/organizations/my-organizations/{id}/mirroring-jobs/{jobId}",
+      "https://andmed.eesti.ee/api/v2/business-glossaries",
+      "https://andmed.eesti.ee/api/v2/business-glossaries/{businessGlossaryId}",
+      "https://andmed.eesti.ee/api/v2/core/categories",
+      "https://andmed.eesti.ee/api/v2/core/classifiers/{classifier}",
+      "https://andmed.eesti.ee/api/v2/core/ems-categories",
+      "https://andmed.eesti.ee/api/v2/core/ems-themes",
+      "https://andmed.eesti.ee/api/v2/core/internal-lists",
+      "https://andmed.eesti.ee/api/v2/core/keywords",
+      "https://andmed.eesti.ee/api/v2/data-vocabularies",
+      "https://andmed.eesti.ee/api/v2/data-vocabularies/{dataVocabularyId}",
+      "https://andmed.eesti.ee/api/v2/datasets/search",
+      "https://andmed.eesti.ee/api/v2/datasets/{dataset_identifier}",
+      "https://andmed.eesti.ee/api/v2/datasets/{dataset_identifier}/distribution/{distributionId}/file",
+      "https://andmed.eesti.ee/api/v2/datasets/{dataset_identifier}/distribution/{distributionId}/file/download-url",
+      "https://andmed.eesti.ee/api/v2/datasets/{dataset_identifier}/distribution/{distributionId}/file/preview",
+      "https://andmed.eesti.ee/api/v2/datasets/{dataset_identifier}/files/{fileId}",
+      "https://andmed.eesti.ee/api/v2/images/{imageId}",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/business-glossaries",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/business-glossary/{businessGlossaryId}",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/data-service/{dataServiceId}",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/data-services",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/data-vocabularies",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/data-vocabulary/{dataVocabularyId}",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/dataset-fields/{dataset_identifier}",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/datasets",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/datasets/basic",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/datasets/{dataset_identifier}",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/datasets/{dataset_identifier}/distribution/{distributionId}/file",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/datasets/{dataset_identifier}/file-upload",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/datasets/{dataset_identifier}/files",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/datasets/{dataset_identifier}/files/{fileId}",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/datasets/{dataset_identifier}/upload",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/distributions",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/distributions/{distributionId}",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/series",
+      "https://andmed.eesti.ee/api/v2/organizations/my-organizations/{id}/series/{seriesId}",
+      "https://andmed.eesti.ee/api/v3/datasets/search",
+      "https://andmed.eesti.ee/api/v3/datasets/{dataset_identifier}",
+      "https://andmed.eesti.ee/api/v3/datasets/{dataset_identifier}/distribution/{distributionId}/file",
+      "https://andmed.eesti.ee/api/v3/datasets/{dataset_identifier}/distribution/{distributionId}/file/download-url",
+      "https://andmed.eesti.ee/api/v3/datasets/{dataset_identifier}/distribution/{distributionId}/file/preview",
+      "https://andmed.eesti.ee/api/v3/datasets/{dataset_identifier}/files/{fileId}",
+      "https://andmed.eesti.ee/api/v3/organizations/my-organizations/{id}/datasets",
+      "https://andmed.eesti.ee/api/v3/organizations/my-organizations/{id}/datasets/basic",
+      "https://andmed.eesti.ee/api/v3/organizations/my-organizations/{id}/datasets/{dataset_identifier}",
+      "https://andmed.eesti.ee/api/v3/organizations/my-organizations/{id}/datasets/{dataset_identifier}/distribution/{distributionId}/file",
+      "https://andmed.eesti.ee/api/v3/organizations/my-organizations/{id}/datasets/{dataset_identifier}/file-upload",
+      "https://andmed.eesti.ee/api/v3/organizations/my-organizations/{id}/datasets/{dataset_identifier}/files",
+      "https://andmed.eesti.ee/api/v3/organizations/my-organizations/{id}/datasets/{dataset_identifier}/files/{fileId}",
+      "https://andmed.eesti.ee/api/v3/organizations/my-organizations/{id}/datasets/{dataset_identifier}/upload"
+    ],
+    "documentation": [
+      "https://abi.ria.ee/teabevarav/atv-mirroring-jobs-api-v2"
+    ],
+    "datasets": [
+      {
+        "id": "9633fbce-e223-4342-94b2-4908bf4d28db",
+        "title": "Estonian data portal",
+        "title_et": "Andmete teabevärav",
+        "url": "https://andmed.eesti.ee/datasets/andmete-teabevarav"
+      }
+    ]
+  },
+  {
+    "id": "a6af30bd-4f40-4195-bfe2-48d855f3a03b",
+    "title": "Environmental and weather data services",
+    "title_et": "Keskkonna ja ilma valdkonna andmeteenused",
+    "publisher": "Estonian Environment Agency",
+    "publisher_et": "Keskkonnaagentuur",
+    "updated": "2026-08-27",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://keskkonnaportaal.ee/et/avaandmed/keskkonna-ja-ilma-valdkonna-andmeteenused"
+    ],
+    "documentation": [
+      "Keskkonna ja ilma valdkonna andmeteenusete keskkond on loodud avaandmete direktiivist tulenevate väärtuslike andmestikele esitatavate nõuete täitmiseks ning sisaldab keskkonna ja ilma valdkonna andmeteenuseid. Andmeteenuste väljundvorminguks on json ja andmed on mõeldud tarbimiseks peamiselt masin-masin liidese kaudu.",
+      "https://keskkonnaportaal.ee/et/avaandmed/keskkonna-ja-ilma-valdkonna-andmeteenused"
+    ],
+    "datasets": [
+      {
+        "id": "75abf014-529c-4f83-80f3-27e74489b3f9",
+        "title": "Hydrological monitoring dataset",
+        "title_et": "Hüdroloogilise seire andmestik",
+        "url": "https://andmed.eesti.ee/datasets/hudroloogilise-seire-andmestik"
+      }
+    ]
+  },
+  {
+    "id": "87847057-5ccd-4056-a2c5-de0bf23307ca",
+    "title": "Environmental monitoring information system",
+    "title_et": "Keskkonnaseire infosüsteem",
+    "publisher": "Estonian Environment Agency",
+    "publisher_et": "Keskkonnaagentuur",
+    "updated": "2026-03-22",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://kese.envir.ee"
+    ],
+    "documentation": [
+      "https://keskkonnaportaal.ee/et/keskkonnaseire-infosusteem-kese"
+    ],
+    "datasets": [
+      {
+        "id": "8381d370-66f8-4bac-b9a6-5cf4eaae01b9",
+        "title": "Environmental monitoring database",
+        "title_et": "Keskkonnaseire andmekogu",
+        "url": "https://andmed.eesti.ee/datasets/keskkonnaseire-andmekogu"
+      }
+    ]
+  },
+  {
+    "id": "5c58df53-69e3-4119-9ff4-1096a43ab839",
+    "title": "Environmental Portal Open Data Repository (KAIA)",
+    "title_et": "Keskkonnaportaali avaandmete hoidla (KAIA)",
+    "publisher": "Estonian Environment Agency",
+    "publisher_et": "Keskkonnaagentuur",
+    "updated": "2025-11-18",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://avaandmed.keskkonnaportaal.ee/dhs/Active"
+    ],
+    "documentation": [
+      "https://keskkonnaportaal.ee/et/avaandmed/kaia-teenus"
+    ],
+    "datasets": [
+      {
+        "title": "Hydrological forecast",
+        "title_et": "Hüdroloogiline mudelprognoos",
+        "url": "https://andmed.eesti.ee/datasets/hudroloogiline-mudelprognoos"
+      }
+    ]
+  },
+  {
+    "id": "705635f3-6f2f-4fd9-94b4-9ff76c5fd1af",
+    "title": "EstModel Web Service",
+    "title_et": "EstModeli veebiteenus",
+    "publisher": "Estonian Environment Agency",
+    "publisher_et": "Keskkonnaagentuur",
+    "updated": "2026-03-26",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://estmodel.envir.ee"
+    ],
+    "documentation": [
+      "https://app.swaggerhub.com/apis-docs/estmodel/estmodel-api/1.0.0"
+    ],
+    "datasets": [
+      {
+        "id": "5a5146b0-d936-4db4-8659-4e9a7a26386d",
+        "title": "Load and flow estimates (EstModel)",
+        "title_et": "Koormuste ja vooluhulkade hinnangud (EstModel)",
+        "url": "https://andmed.eesti.ee/datasets/koormuste-ja-vooluhulkade-hinnangud-(estmodel)"
+      }
+    ]
+  },
+  {
+    "id": "076b9cf5-90b2-496f-8a64-f85b709b0272",
+    "title": "Estonian Theatre Statistics",
+    "title_et": "Eesti teatristatistika",
+    "publisher": "Ministry of Culture",
+    "publisher_et": "Kultuuriministeerium",
+    "updated": "2026-02-17",
+    "license": "CC_BY_1.0",
+    "endpoints": [
+      "https://teater.ee/teatristatistika/sisukord/"
+    ],
+    "documentation": [
+      "Eesti teatristatistika andmebaasi kaudu esitavad aasta tegevusülevaateid nii riigilt toetust saavad etendusasutused kui ka kõik teised teatrivallas tegustevad asutused ja organisatsioonid. ",
+      "https://teater.ee/teatristatistika/"
+    ],
+    "datasets": [
+      {
+        "id": "6380d5dd-e59e-4a82-bda7-1a02786bd2ed",
+        "title": "Theatre Statistics",
+        "title_et": "Teatrite statistika",
+        "url": "https://andmed.eesti.ee/datasets/teatrite-statistika"
+      }
+    ]
+  },
+  {
+    "id": "27d5314a-1096-4a10-b603-3be4862b2b8a",
+    "title": "Geological Archive (WMS)",
+    "title_et": "Geoloogiafondi uuringualad (WMS)",
+    "publisher": "Geological Survey of Estonia",
+    "publisher_et": "Eesti Geoloogiateenistus",
+    "updated": "2026-12-11",
+    "endpoints": [
+      "https://maps.egt.ee/geoserver/egf/ows"
+    ],
+    "documentation": [
+      "https://maps.egt.ee/geoserver/egf/ows?service=WMS&request=GetCapabilities"
+    ],
+    "datasets": [
+      {
+        "id": "d1f56ae5-188d-4eea-85d6-e5d46a22cbce",
+        "title": "Estonian Geological Archive – Geological Reports",
+        "title_et": "Eesti Geoloogiafondi uuringuaruanded",
+        "url": "https://andmed.eesti.ee/datasets/eesti-geoloogiafondi-uuringuaruanded"
+      }
+    ]
+  },
+  {
+    "id": "67990bee-c6c1-485b-b7a5-5ed3f36fc40a",
+    "title": "Geological Archive Reports (API)",
+    "title_et": "Geoloogiafondi aruanded (API)",
+    "publisher": "Geological Survey of Estonia",
+    "publisher_et": "Eesti Geoloogiateenistus",
+    "updated": "2026-12-11",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://fond.egt.ee/fond/openapi.json"
+    ],
+    "datasets": [
+      {
+        "id": "d1f56ae5-188d-4eea-85d6-e5d46a22cbce",
+        "title": "Estonian Geological Archive – Geological Reports",
+        "title_et": "Eesti Geoloogiafondi uuringuaruanded",
+        "url": "https://andmed.eesti.ee/datasets/eesti-geoloogiafondi-uuringuaruanded"
+      }
+    ]
+  },
+  {
+    "id": "95031b66-2e9a-44ad-8b97-5738286a14a1",
+    "title": "Geological Map 1:200,00 (WMS)",
+    "title_et": "Geoloogiline üldkaart (WMS)",
+    "publisher": "Geological Survey of Estonia",
+    "publisher_et": "Eesti Geoloogiateenistus",
+    "updated": "2026-12-11",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://maps.egt.ee/geoserver/k200/ows"
+    ],
+    "documentation": [
+      "https://maps.egt.ee/geoserver/k200/ows?service=WMS&version=1.3.0&request=GetCapabilities"
+    ],
+    "datasets": [
+      {
+        "id": "e0f60273-6de8-4111-8f69-3ec1cdb6c993",
+        "title": "Geological map 1:200 000",
+        "title_et": "Geoloogiline üldkaart 1:200 000",
+        "url": "https://andmed.eesti.ee/datasets/geoloogiline-uldkaart-1:200-000"
+      }
+    ]
+  },
+  {
+    "id": "b9abadea-b486-48b4-9bef-f9489bf2d624",
+    "title": "Geological Map 1:200,000 (WFS)",
+    "title_et": "Geoloogiline üldkaart (WFS)",
+    "publisher": "Geological Survey of Estonia",
+    "publisher_et": "Eesti Geoloogiateenistus",
+    "updated": "2026-12-11",
+    "endpoints": [
+      "https://maps.egt.ee/geoserver/k200/ows"
+    ],
+    "documentation": [
+      "https://maps.egt.ee/geoserver/k200/ows?service=WFS&version=2.0.0&request=GetCapabilities"
+    ],
+    "datasets": [
+      {
+        "id": "e0f60273-6de8-4111-8f69-3ec1cdb6c993",
+        "title": "Geological map 1:200 000",
+        "title_et": "Geoloogiline üldkaart 1:200 000",
+        "url": "https://andmed.eesti.ee/datasets/geoloogiline-uldkaart-1:200-000"
+      }
+    ]
+  },
+  {
+    "id": "36a37be7-0647-4ca8-9eb7-90baf7b0fe03",
+    "title": "Geological Map 1:50 000 (WFS)",
+    "title_et": "Geoloogiline baaskaart (WFS)",
+    "publisher": "Geological Survey of Estonia",
+    "publisher_et": "Eesti Geoloogiateenistus",
+    "updated": "2026-12-11",
+    "endpoints": [
+      "https://maps.egt.ee/geoserver/k50/ows"
+    ],
+    "documentation": [
+      "https://maps.egt.ee/geoserver/faktika/ows?service=WFS&version=2.0.0&request=GetCapabilities"
+    ],
+    "datasets": [
+      {
+        "id": "43e96b75-547e-4eab-a227-87fbbde3f117",
+        "title": "Geological Map1:50 000",
+        "title_et": "Geoloogiline baaskaart 1:50 000",
+        "url": "https://andmed.eesti.ee/datasets/geoloogiline-baaskaart-1:50-000"
+      }
+    ]
+  },
+  {
+    "id": "2c2e8c58-2cc0-429a-824a-08ecf73dd0fd",
+    "title": "Geological Map 1:50 000 (WMS)",
+    "title_et": "Geoloogiline baaskaart (WMS)",
+    "publisher": "Geological Survey of Estonia",
+    "publisher_et": "Eesti Geoloogiateenistus",
+    "updated": "2026-12-11",
+    "endpoints": [
+      "https://maps.egt.ee/geoserver/k50/ows"
+    ],
+    "documentation": [
+      "https://maps.egt.ee/geoserver/k50/ows?service=WMS&version=1.3.0&request=GetCapabilities"
+    ],
+    "datasets": [
+      {
+        "id": "43e96b75-547e-4eab-a227-87fbbde3f117",
+        "title": "Geological Map1:50 000",
+        "title_et": "Geoloogiline baaskaart 1:50 000",
+        "url": "https://andmed.eesti.ee/datasets/geoloogiline-baaskaart-1:50-000"
+      }
+    ]
+  },
+  {
+    "id": "1624ca9d-672b-479f-8013-714ea9f06b4a",
+    "title": "Geological Survey Areas (WFS)",
+    "title_et": "Geoloogiafondi uuringualad (WFS)",
+    "publisher": "Geological Survey of Estonia",
+    "publisher_et": "Eesti Geoloogiateenistus",
+    "updated": "2026-12-11",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://maps.egt.ee/geoserver/egf/ows"
+    ],
+    "documentation": [
+      "https://maps.egt.ee/geoserver/egf/ows?service=WFS&request=GetCapabilities"
+    ],
+    "datasets": [
+      {
+        "id": "d1f56ae5-188d-4eea-85d6-e5d46a22cbce",
+        "title": "Estonian Geological Archive – Geological Reports",
+        "title_et": "Eesti Geoloogiafondi uuringuaruanded",
+        "url": "https://andmed.eesti.ee/datasets/eesti-geoloogiafondi-uuringuaruanded"
+      }
+    ]
+  },
+  {
+    "id": "b9f67258-675d-4e5d-9227-1315fe3f73fb",
+    "title": "KK01: Health expenditure by service and financing model (thousands euros)",
+    "title_et": "KK01: Tervishoiukulud teenuse ja rahastamismudeli järgi (tuhat eurot)",
+    "publisher": "National Institute for Health Development",
+    "publisher_et": "Tervise Arengu Instituut",
+    "updated": "2026-08-27",
+    "license": "CC_BY",
+    "endpoints": [
+      "https://statistika.tai.ee/api/v1/et/Andmebaas/04THressursid/10Tervishoiukulud/KK01.px"
+    ],
+    "documentation": [
+      "https://www.scb.se/globalassets/vara-tjanster/px-programmen/pxwebapi1.0_description_2024.pdf",
+      "https://www.tai.ee/et/terviseandmed/statistika/tervisestatistika-ja-terviseuuringute-andmebaas"
+    ],
+    "datasets": [
+      {
+        "id": "453663d3-c3ce-4c52-ba02-6c051cb4b710",
+        "title": "KK01: Current health expenditure by health care function and financing scheme (thousands euros)",
+        "title_et": "KK01: Tervishoiukulud teenuse ja rahastamismudeli järgi (tuhat eurot)",
+        "url": "https://andmed.eesti.ee/datasets/kk01:-tervishoiukulud-teenuse-ja-rahastamismudeli-jargi-(tuhat-eurot)"
+      }
+    ]
+  },
+  {
+    "id": "c0b88db6-6075-42ac-84d0-199ada7500c7",
+    "title": "KK02: Health expenditure by service provider and funding model (thousands euros)",
+    "title_et": "KK02: Tervishoiukulud teenuse pakkuja ja rahastamismudeli järgi (tuhat eurot)",
+    "publisher": "National Institute for Health Development",
+    "publisher_et": "Tervise Arengu Instituut",
+    "updated": "2026-08-27",
+    "license": "CC_BY",
+    "endpoints": [
+      "https://statistika.tai.ee/api/v1/et/Andmebaas/04THressursid/10Tervishoiukulud/KK02.px"
+    ],
+    "documentation": [
+      "https://www.scb.se/globalassets/vara-tjanster/px-programmen/pxwebapi1.0_description_2024.pdf",
+      "https://www.tai.ee/et/terviseandmed/statistika/tervisestatistika-ja-terviseuuringute-andmebaas"
+    ],
+    "datasets": [
+      {
+        "id": "8b76154d-6598-4f91-9e88-965884537398",
+        "title": "KK02: Current health expenditure by health care provider and financing scheme (thousands euros)",
+        "title_et": "KK02: Tervishoiukulud teenuse pakkuja ja rahastamismudeli järgi (tuhat eurot)",
+        "url": "https://andmed.eesti.ee/datasets/kk02:-tervishoiukulud-teenuse-pakkuja-ja-rahastamismudeli-jargi-(tuhat-eurot)"
+      }
+    ]
+  },
+  {
+    "id": "06096441-6b9d-4197-be0a-7233a628da4b",
+    "title": "KK03: Health expenditure by service and service provider (thousands euros)",
+    "title_et": "KK03: Tervishoiukulud teenuse ja teenuse pakkuja järgi (tuhat eurot)",
+    "publisher": "National Institute for Health Development",
+    "publisher_et": "Tervise Arengu Instituut",
+    "updated": "2026-08-27",
+    "license": "CC_BY",
+    "endpoints": [
+      "https://statistika.tai.ee/api/v1/et/Andmebaas/04THressursid/10Tervishoiukulud/KK03.px"
+    ],
+    "documentation": [
+      "https://www.scb.se/globalassets/vara-tjanster/px-programmen/pxwebapi1.0_description_2024.pdf",
+      "https://www.tai.ee/et/terviseandmed/statistika/tervisestatistika-ja-terviseuuringute-andmebaas"
+    ],
+    "datasets": [
+      {
+        "id": "ebd7887c-067a-4db0-89f3-3739f3070d8a",
+        "title": "KK03: Current health expenditure by health care function and provider (thousands euros)",
+        "title_et": "KK03: Tervishoiukulud teenuse ja teenuse pakkuja järgi (tuhat eurot)",
+        "url": "https://andmed.eesti.ee/datasets/kk03:-tervishoiukulud-teenuse-ja-teenuse-pakkuja-jargi-(tuhat-eurot)"
+      }
+    ]
+  },
+  {
+    "id": "c2a9f93f-814a-4621-9970-04ef400751c7",
+    "title": "My cadastre",
+    "title_et": "Minu kataster",
+    "publisher": "Land and Spatial Development Board",
+    "publisher_et": "Maa- ja Ruumiamet",
+    "updated": "2026-08-14",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://minu.kataster.ee/"
+    ],
+    "documentation": [
+      "https://kataster.ee/"
+    ],
+    "datasets": [
+      {
+        "id": "8e6faf09-778f-445c-bd2c-b8e72a636e13",
+        "title": "Data of digital archives of cadastre",
+        "title_et": "Katastri digiarhiivi andmed",
+        "url": "https://andmed.eesti.ee/datasets/katastri-digiarhiivi-andmed"
+      }
+    ]
+  },
+  {
+    "id": "c4ef7546-b580-4393-baa4-4cc711918916",
+    "title": "Physical Activity Action Plan API",
+    "title_et": "Liikumisaktiivsuse tegevuskava API",
+    "publisher": "Physical Activity Competence Centre",
+    "publisher_et": "Liikumisharrastuse Kompetentsikeskus SA",
+    "updated": "2026-08-27",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://app.liigume.ee/api/",
+      "https://app.liigume.ee/api/activities",
+      "https://app.liigume.ee/api/openapi.json",
+      "https://app.liigume.ee/api/organizations",
+      "https://app.liigume.ee/api/policies",
+      "https://app.liigume.ee/api/research"
+    ],
+    "documentation": [
+      "Avalik REST API liikumisaktiivsuse tegevuskava elluviimise andmestiku masinloetavaks kasutamiseks. API kaudu on JSON-vormingus kättesaadavad tegevused, partnerorganisatsioonid, poliitikameetmed ja tõenduspõhised sekkumised. API dokumentatsioon on kättesaadav OpenAPI 3.0 spetsifikatsioonina.",
+      "https://app.liigume.ee/api/"
+    ],
+    "datasets": [
+      {
+        "id": "395e3678-12fd-4403-bbe6-4c8f36b3cd08",
+        "title": "Implementation of the Physical Activity Action Plan",
+        "title_et": "Liikumisaktiivsuse tegevuskava elluviimine",
+        "url": "https://andmed.eesti.ee/datasets/liikumisaktiivsuse-tegevuskava-elluviimine"
+      }
+    ]
+  },
+  {
+    "id": "976ba235-670e-4e5c-bd6f-74e892e9dc6f",
+    "title": "SD52: Perinatal deaths and multiples by county",
+    "title_et": "SD52: Perinataalsurmad ja kordajad maakonna järgi",
+    "publisher": "National Institute for Health Development",
+    "publisher_et": "Tervise Arengu Instituut",
+    "updated": "2026-08-27",
+    "license": "CC_BY",
+    "endpoints": [
+      "https://statistika.tai.ee/api/v1/et/Andmebaas/01Rahvastik/04Surmad/SD52.px"
+    ],
+    "documentation": [
+      "https://www.scb.se/globalassets/vara-tjanster/px-programmen/pxwebapi1.0_description_2024.pdf",
+      "https://www.tai.ee/et/terviseandmed/statistika/tervisestatistika-ja-terviseuuringute-andmebaas"
+    ],
+    "datasets": [
+      {
+        "id": "ec057d3c-8369-424d-8011-2c5b171cb9e4",
+        "title": "SD52: Perinatal deaths and rates by county",
+        "title_et": "SD52: Perinataalsurmad ja kordajad maakonna järgi",
+        "url": "https://andmed.eesti.ee/datasets/sd52:-perinataalsurmad-ja-kordajad-maakonna-jargi"
+      }
+    ]
+  },
+  {
+    "id": "1819f57e-c88a-432e-b62e-c1d034ae1461",
+    "title": "Spatial data for area payments and livestock buildings",
+    "title_et": "Pindalatoetuste ja loomakasvatushoonete ruumiandmed",
+    "publisher": "Agricultural Registers and Information Board",
+    "publisher_et": "Põllumajanduse Registrite ja Informatsiooni Amet",
+    "updated": "2026-09-30",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://kls.pria.ee/geoserver/pria_avalik/ows?"
+    ],
+    "documentation": [
+      "https://www.pria.ee/document/6821"
+    ],
+    "datasets": [
+      {
+        "id": "db26e214-7d43-476c-8be1-61b28b245bb0",
+        "title": "The purpose of maintaining the register of agricultural parcels",
+        "title_et": "Põllumassiivide register",
+        "url": "https://andmed.eesti.ee/datasets/pollumassiivide-register"
+      }
+    ]
+  },
+  {
+    "id": "365def00-acc8-4690-b5a8-87449e174f28",
+    "title": "SR02: Birth rate multiples by woman's place of residence",
+    "title_et": "SR02: Sündimuse kordajad naise elukoha järgi",
+    "publisher": "National Institute for Health Development",
+    "publisher_et": "Tervise Arengu Instituut",
+    "updated": "2026-08-27",
+    "license": "CC_BY",
+    "endpoints": [
+      "https://statistika.tai.ee/api/v1/et/Andmebaas/01Rahvastik/02Synnid/SR02.px"
+    ],
+    "documentation": [
+      "https://www.scb.se/globalassets/vara-tjanster/px-programmen/pxwebapi1.0_description_2024.pdf",
+      "https://www.tai.ee/et/terviseandmed/statistika/tervisestatistika-ja-terviseuuringute-andmebaas"
+    ],
+    "datasets": [
+      {
+        "id": "40e776df-4d71-4373-9c37-c40edbcd098e",
+        "title": "SR02: Fertility rates by place of residence",
+        "title_et": "SR02: Sündimuse kordajad naise elukoha järgi",
+        "url": "https://andmed.eesti.ee/datasets/sr02:-sundimuse-kordajad-naise-elukoha-jargi"
+      }
+    ]
+  },
+  {
+    "id": "4796d3d1-a691-4a7a-9458-0dfc0d4647e0",
+    "title": "the Transport Administration Smart Road DATEX II Data Gateway",
+    "title_et": "Transpordiameti Tark Tee DATEX II andmevärav",
+    "publisher": "Transport Administration",
+    "publisher_et": "Transpordiamet",
+    "updated": "2026-08-27",
+    "license": "CC_BY_NC_4.0",
+    "endpoints": [
+      "https://tarktee.mnt.ee/api/v1/datex/restrictions"
+    ],
+    "documentation": [
+      "Sisendparameetrid: puuduvad\n\nPeamised väljundandmed: viide kirjele ja sisu täpsustav kood (UUID ja SituationRecord type kood), avalik kommentaar (eesti keeles), tee nimi ja number, liikluspiirangu algus ja lõpp-punkt tee algusest (meetrites), joonobjekti (GML line string koordinaadid) või punktobjekti (pikkus- ja laiuskraad) geomeetria, sõidukite tüüp, kellele piirang kehtib, gabariidipiirangu väärtus, ümbersõit, liikluspiirangu põhjus (RoadMaintenanceTypeEnum, PublicEventTypeEnum, SpeedManagementTypeEnum), liikluspiirangu mõju (RoadOrCarriagewayOrLaneManagementTypeEnum, SpeedManagementTypeEnum, GeneralNetworkManagementTypeEnum, ReroutingManagementTypeEnum), kehtivuse aeg.\n\nSituationRecord type – kood: roadOrCarriagewayOrLaneManagement – RCLM, speedManagement – SM, publicEvent – PE, maintenanceWorks – MW, generalNetworkManagement – GNM, reroutingManagement – RM, generalObstruction – GO, environmentalObstruction – EO, animalPresenceObstruction – APO, weatherRelatedRoadConditions – WRRC.\n\nMärkused:\n\nOsa väljundvälju on tingimuslikud ja tagastatakse ainult juhul, kui vastav info on allikaandmetes olemas.",
+      "https://tarktee.mnt.ee/#/en/terms",
+      "https://tarktee.mnt.ee/#/et/terms"
+    ],
+    "datasets": [
+      {
+        "id": "ebb7c5dd-b6a8-41d1-9381-3af4b73d211f",
+        "title": "Data on traffic restrictions",
+        "title_et": "Liikluspiirangute andmed",
+        "url": "https://andmed.eesti.ee/datasets/liikluspiirangute-andmed"
+      }
+    ]
+  },
+  {
+    "id": "4b144436-0794-4265-9000-fc70247564a9",
+    "title": "The Weather Service",
+    "title_et": "Ilmateenistus",
+    "publisher": "Estonian Environment Agency",
+    "publisher_et": "Keskkonnaagentuur",
+    "updated": "2026-08-27",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://www.ilmateenistus.ee"
+    ],
+    "documentation": [
+      "https://creativecommons.org/licenses/by/4.0/deed.et"
+    ],
+    "datasets": [
+      {
+        "id": "c3bb117a-e7c4-481f-936a-2d32d2e876e6",
+        "title": "Marine Weather Report",
+        "title_et": "Mereilmateade",
+        "url": "https://andmed.eesti.ee/datasets/mereilmateade"
+      }
+    ]
+  },
+  {
+    "id": "4b84317d-2ad7-4814-8ddf-fda7cf7c41c4",
+    "title": "The Weather Service",
+    "title_et": "Ilmateenistus",
+    "publisher": "Estonian Environment Agency",
+    "publisher_et": "Keskkonnaagentuur",
+    "updated": "2026-03-22",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://www.ilmateenistus.ee"
+    ],
+    "documentation": [
+      "https://www.ilmateenistus.ee/"
+    ],
+    "datasets": [
+      {
+        "id": "75abf014-529c-4f83-80f3-27e74489b3f9",
+        "title": "Hydrological monitoring dataset",
+        "title_et": "Hüdroloogilise seire andmestik",
+        "url": "https://andmed.eesti.ee/datasets/hudroloogilise-seire-andmestik"
+      }
+    ]
+  },
+  {
+    "id": "4cc57902-4577-4645-aa85-8a67b135f992",
+    "title": "The Weather Service",
+    "title_et": "Ilmateenistus",
+    "publisher": "Estonian Environment Agency",
+    "publisher_et": "Keskkonnaagentuur",
+    "updated": "2026-03-22",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://www.ilmateenistus.ee/"
+    ],
+    "documentation": [
+      "https://www.ilmateenistus.ee/"
+    ],
+    "datasets": [
+      {
+        "id": "0b6ac75f-ab5e-41ab-87d4-7bc17d61763a",
+        "title": "Meteorological radar dataset",
+        "title_et": "Meteoroloogiliste radarite andmestik",
+        "url": "https://andmed.eesti.ee/datasets/meteoroloogiliste-radarite-andmestik"
+      },
+      {
+        "id": "c3bb117a-e7c4-481f-936a-2d32d2e876e6",
+        "title": "Marine Weather Report",
+        "title_et": "Mereilmateade",
+        "url": "https://andmed.eesti.ee/datasets/mereilmateade"
+      },
+      {
+        "id": "19d203bd-d0ae-471e-a5a9-f8e0915bd959",
+        "title": "Weather model forecasts",
+        "title_et": "Ilma mudelprognoosid",
+        "url": "https://andmed.eesti.ee/datasets/ilma-mudelprognoosid"
+      },
+      {
+        "id": "d66fc76a-396c-40c4-8339-1f790d5af9ee",
+        "title": "Meteorological monitoring dataset",
+        "title_et": "Meteoroloogilise seire andmestik",
+        "url": "https://andmed.eesti.ee/datasets/meteoroloogilise-seire-andmestik"
+      }
+    ]
+  },
+  {
+    "id": "9f3065b8-8f6d-4fa4-88af-97e5a88e3468",
+    "title": "The Weather Service",
+    "title_et": "Ilmateenistus",
+    "publisher": "Estonian Environment Agency",
+    "publisher_et": "Keskkonnaagentuur",
+    "updated": "2026-03-22",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://www.ilmateenistus.ee/"
+    ],
+    "documentation": [
+      "https://www.ilmateenistus.ee/"
+    ],
+    "datasets": [
+      {
+        "id": "0b6ac75f-ab5e-41ab-87d4-7bc17d61763a",
+        "title": "Meteorological radar dataset",
+        "title_et": "Meteoroloogiliste radarite andmestik",
+        "url": "https://andmed.eesti.ee/datasets/meteoroloogiliste-radarite-andmestik"
+      }
+    ]
+  },
+  {
+    "id": "a33f17bd-62f0-45d9-ae80-0780b5ceb3e7",
+    "title": "The Weather Service",
+    "title_et": "Ilmateenistus",
+    "publisher": "Estonian Environment Agency",
+    "publisher_et": "Keskkonnaagentuur",
+    "updated": "2026-03-22",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://www.ilmateenistus.ee/"
+    ],
+    "documentation": [
+      "https://creativecommons.org/licenses/by/4.0/deed.et"
+    ],
+    "datasets": [
+      {
+        "id": "19d203bd-d0ae-471e-a5a9-f8e0915bd959",
+        "title": "Weather model forecasts",
+        "title_et": "Ilma mudelprognoosid",
+        "url": "https://andmed.eesti.ee/datasets/ilma-mudelprognoosid"
+      }
+    ]
+  },
+  {
+    "id": "e3d67cf5-b8e5-4100-80fb-c18db94c3784",
+    "title": "The Weather Service",
+    "title_et": "Ilmateenistus",
+    "publisher": "Estonian Environment Agency",
+    "publisher_et": "Keskkonnaagentuur",
+    "updated": "2026-03-22",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://www.ilmateenistus.ee/"
+    ],
+    "documentation": [
+      "https://www.ilmateenistus.ee/"
+    ],
+    "datasets": [
+      {
+        "id": "fb838b0e-6ba6-48a1-9ffc-c3b907ada1c9",
+        "title": "Weather forecasts",
+        "title_et": "Ilmaprognoosid",
+        "url": "https://andmed.eesti.ee/datasets/ilmaprognoosid"
+      }
+    ]
+  },
+  {
+    "id": "1951f7b9-460c-4736-bc51-22ba214a327e",
+    "title": "Transport Administration Smart Road DATEX II Data Gateway",
+    "title_et": "Transpordiameti Tark Tee DATEX II andmevärav",
+    "publisher": "Transport Administration",
+    "publisher_et": "Transpordiamet",
+    "updated": "2026-08-27",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://tarktee.ee/api/v1/datex/srti/unprotectedAccident",
+      "https://tarktee.ee/api/v1/datex/srti/unprotectedAccident?format=xml"
+    ],
+    "documentation": [
+      "Sisendparameetrid puuduvad. Peamised väljundandmed: sündmuse tüüp, esinemise tõenäosus, sündmuse loomise aeg ja asukoht (koordinaadid), infoallikas. Andmestik uueneb vastavalt uute sündmuste tekkimisele.",
+      "https://tarktee.ee/#/en/terms",
+      "https://tarktee.ee/#/et/terms"
+    ],
+    "datasets": [
+      {
+        "id": "cd30c80e-0ca2-450d-a510-de28ea147841",
+        "title": "Unprotected accident area",
+        "title_et": "Kaitsmata õnnetusala",
+        "url": "https://andmed.eesti.ee/datasets/kaitsmata-onnetusala"
+      }
+    ]
+  },
+  {
+    "id": "2f900a08-145e-4b20-9a59-c6a094483277",
+    "title": "Transport Administration Smart Road DATEX II Data Gateway",
+    "title_et": "Transpordiameti Tark Tee DATEX II andmevärav",
+    "publisher": "Transport Administration",
+    "publisher_et": "Transpordiamet",
+    "updated": "2026-08-27",
+    "license": "CC_BY",
+    "endpoints": [
+      "https://tarktee.mnt.ee/api/v1/datex/vms"
+    ],
+    "documentation": [
+      "DATEX II v2.3 Sisendparameetrid: puuduvad. Peamised väljundandmed: seadme viide, tööseisund, sõnumi viimase muutmise aeg, sõnumi kirjeldus, kiiruspiirangu väärtus, kuvatav tekst.",
+      "https://tarktee.mnt.ee/#/en/terms",
+      "https://tarktee.mnt.ee/#/et/terms"
+    ],
+    "datasets": [
+      {
+        "id": "a7cad320-cf89-4235-a22b-61e4380a0eae",
+        "title": "Electronic road signs (VMS)",
+        "title_et": "Elektroonilised liiklusmärgid (VMS)",
+        "url": "https://andmed.eesti.ee/datasets/elektroonilised-liiklusmargid-(vms)"
+      }
+    ]
+  },
+  {
+    "id": "39c68ba5-eb84-49fd-b2ec-40d0fff66add",
+    "title": "Transport Administration Smart Road DATEX II Data Gateway",
+    "title_et": "Transpordiameti Tark Tee DATEX II andmevärav",
+    "publisher": "Transport Administration",
+    "publisher_et": "Transpordiamet",
+    "updated": "2026-08-27",
+    "endpoints": [
+      "https://tarktee.ee/api/v1/datex/srti/animalObstacle",
+      "https://tarktee.ee/api/v1/datex/srti/animalObstacle?format=xml"
+    ],
+    "documentation": [
+      "Sisendparameetrid puuduvad. Peamised väljundandmed: sündmuse tüüp (loomad teel, langenud puud, objekt teel), esinemise tõenäosus, sündmuse loomise aeg ja asukoht (koordinaadid), infoallikas. Andmestik uueneb vastavalt uute sündmuste tekkimisele.",
+      "https://tarktee.ee/#/en/terms",
+      "https://tarktee.ee/#/et/terms"
+    ],
+    "datasets": [
+      {
+        "id": "bad1b044-d263-4a2b-9fd2-356ee97c7c2d",
+        "title": "Animal/people/obstacles/debris on the road",
+        "title_et": "Loomad, inimesed, takistused, praht teel",
+        "url": "https://andmed.eesti.ee/datasets/loomad-inimesed-takistused-praht-teel"
+      }
+    ]
+  },
+  {
+    "id": "418591fe-119b-4bdd-8f09-95aa0674bdc7",
+    "title": "Transport Administration Smart Road DATEX II Data Gateway",
+    "title_et": "Transpordiameti Tark Tee DATEX II andmevärav",
+    "publisher": "Transport Administration",
+    "publisher_et": "Transpordiamet",
+    "updated": "2026-08-27",
+    "license": "CC_BY",
+    "endpoints": [
+      "https://tarktee.ee/api/v1/datex/trafficData"
+    ],
+    "documentation": [
+      "DATEX II v2.3  Sisendparameetrid: puuduvad\n\nPeamised väljundandmed: liiklusloenduri viide (UUID), sõidukite voog (sõidukeid tunnis), keskmine kiirus (km/h), mõõtmise ajatempel\n\nMärkused:\n\nMõõdetakse 15-minutiliste intervallidega.\n\nMõõteandmete interpreteerimiseks on vajalik andmestik “Teeilmajaamade ja liiklusloendurite asukohad”.",
+      "https://tarktee.mnt.ee/#/en/terms",
+      "https://tarktee.mnt.ee/#/et/terms"
+    ],
+    "datasets": [
+      {
+        "id": "33de8b7f-30b1-405b-8939-f9d9023425c2",
+        "title": "Measurement data of traffic counters",
+        "title_et": "Liiklusloendurite mõõtmistulemused",
+        "url": "https://andmed.eesti.ee/datasets/liiklusloendurite-mootmistulemused"
+      }
+    ]
+  },
+  {
+    "id": "4be1679b-a590-472d-afbf-a04d0d59a04d",
+    "title": "Transport Administration Smart Road DATEX II Data Gateway",
+    "title_et": "Transpordiameti Tark Tee DATEX II andmevärav",
+    "publisher": "Transport Administration",
+    "publisher_et": "Transpordiamet",
+    "updated": "2026-08-27",
+    "license": "CC_BY",
+    "endpoints": [
+      "https://tarktee.mnt.ee/api/v1/datex/vmsSites"
+    ],
+    "documentation": [
+      "DATEX II v2.3 Sisendparameetrid: puuduvad. Peamised väljundandmed: seadme nimetus ja asukoha koordinaadid. ",
+      "https://tarktee.mnt.ee/#/en/terms",
+      "https://tarktee.mnt.ee/#/et/terms"
+    ],
+    "datasets": [
+      {
+        "id": "1da91583-26c1-43df-8ded-357274610ed5",
+        "title": "Locations of electronic traffic signs (VMSs)",
+        "title_et": "Elektrooniliste liiklusmärkide (VMS) asukohad",
+        "url": "https://andmed.eesti.ee/datasets/elektrooniliste-liiklusmarkide-(vms)-asukohad"
+      }
+    ]
+  },
+  {
+    "id": "73e54f55-ec9a-460c-bb5f-b46c6da8923f",
+    "title": "Transport Administration Smart Road DATEX II Data Gateway",
+    "title_et": "Transpordiameti Tark Tee DATEX II andmevärav",
+    "publisher": "Transport Administration",
+    "publisher_et": "Transpordiamet",
+    "updated": "2026-08-27",
+    "license": "CC_BY",
+    "endpoints": [
+      "https://tarktee.ee/api/v1/datex/truckParkingSites"
+    ],
+    "documentation": [
+      "DATEX II v2.3 Sisendparameetrid: puuduvad\n\nPeamised väljundandmed: veokiparkla nimi, kontakt, tee number ja nimi, koordinaadid (pikkus- ja laiuskraad), veokiparkla varustatus (EquipmentTypeEnum), veokiparkla teenused (ServiceFacilityTypeEnum), Veokiparkla turvalisus (ParkingSecurityEnum)\n\nMärkused: \n\nOsa väljundvälju on tingimuslikud ja tagastatakse ainult juhul, kui vastav info on allikaandmetes olemas.",
+      "https://tarktee.mnt.ee/#/en/terms",
+      "https://tarktee.mnt.ee/#/et/terms"
+    ],
+    "datasets": [
+      {
+        "id": "16088aae-e4e0-4879-aaa3-457394163e75",
+        "title": "Truck parking areas",
+        "title_et": "Veokiparklad",
+        "url": "https://andmed.eesti.ee/datasets/veokiparklad"
+      }
+    ]
+  },
+  {
+    "id": "819bf92a-87ef-45fe-92a4-0270cae465b4",
+    "title": "Transport Administration Smart Road DATEX II Data Gateway",
+    "title_et": "Transpordiameti Tark Tee DATEX II andmevärav",
+    "publisher": "Transport Administration",
+    "publisher_et": "Transpordiamet",
+    "updated": "2026-08-27",
+    "license": "CC_BY",
+    "endpoints": [
+      "https://tarktee.ee/api/v1/datex/safetyData"
+    ],
+    "documentation": [
+      "Sisendparameetrid puuduvad. Peamised väljundandmed: sündmuse tüüp, sündmuse täpsustus, sündmuse algusaeg ja asukoht, infoallikas. Andmestik uueneb vastavalt uute sündmuste tekkimisele.",
+      "https://tarktee.ee/#/en/terms",
+      "https://tarktee.ee/#/et/terms"
+    ],
+    "datasets": [
+      {
+        "id": "69478fb3-679f-4e9e-8cae-6a7f90b66917",
+        "title": "Safety related road data",
+        "title_et": "Olulised liiklusohutusega seotud andmed",
+        "url": "https://andmed.eesti.ee/datasets/olulised-liiklusohutusega-seotud-andmed"
+      }
+    ]
+  },
+  {
+    "id": "83fcc47a-3f77-4a88-98c9-d42d6be4cdd0",
+    "title": "Transport Administration Smart Road DATEX II Data Gateway",
+    "title_et": "Transpordiameti Tark Tee DATEX II andmevärav",
+    "publisher": "Transport Administration",
+    "publisher_et": "Transpordiamet",
+    "updated": "2026-08-27",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://tarktee.ee/api/v1/datex/srti/temporarySlipperyRoad",
+      "https://tarktee.ee/api/v1/datex/srti/temporarySlipperyRoad?format=xml"
+    ],
+    "documentation": [
+      "Sisendparameetrid puuduvad. Peamised väljundandmed: teepinna seisund (jää, libedus), esinemise tõenäosus, sündmuse loomise aeg ja asukoht (koordinaadid). Sündmused genereeritakse automaatselt teeilmajaamade teepinna seisundi ja haardeteguri mõõtmiste põhjal. Andmestik uueneb vastavalt teeilmajaamade mõõtmistulemustele.",
+      "https://tarktee.ee/#/en/terms",
+      "https://tarktee.ee/#/et/terms"
+    ],
+    "datasets": [
+      {
+        "id": "55907c12-d3f4-43d7-bd7f-f7207d0001b3",
+        "title": "Temporarily slippery road",
+        "title_et": "Ajutiselt libe tee",
+        "url": "https://andmed.eesti.ee/datasets/ajutiselt-libe-tee"
+      }
+    ]
+  },
+  {
+    "id": "89de9546-5e50-48ee-bfc2-588f04d2e143",
+    "title": "Transport Administration Smart Road DATEX II Data Gateway",
+    "title_et": "Transpordiameti Tark Tee DATEX II andmevärav",
+    "publisher": "Transport Administration",
+    "publisher_et": "Transpordiamet",
+    "updated": "2026-08-27",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://tarktee.ee/api/v1/datex/srti/shortTermRoadWorks",
+      "https://tarktee.ee/api/v1/datex/srti/shortTermRoadWorks?format=xml"
+    ],
+    "documentation": [
+      "Sisendparameetrid puuduvad. Peamised väljundandmed: teetööde tüüp, esinemise tõenäosus, sündmuse loomise aeg ja asukoht (koordinaadid), infoallikas. Andmestik uueneb vastavalt uute sündmuste tekkimisele.",
+      "https://tarktee.ee/#/en/terms",
+      "https://tarktee.ee/#/et/terms"
+    ],
+    "datasets": [
+      {
+        "id": "a19d07da-6d63-4aa7-a6e8-4114afe19add",
+        "title": "Short-term roadworks",
+        "title_et": "Lühiajalised teetööd",
+        "url": "https://andmed.eesti.ee/datasets/luhiajalised-teetood"
+      }
+    ]
+  },
+  {
+    "id": "979183d8-be97-4c95-b21b-85941c952120",
+    "title": "Transport Administration Smart Road DATEX II Data Gateway",
+    "title_et": "Transpordiameti Tark Tee DATEX II andmevärav",
+    "publisher": "Transport Administration",
+    "publisher_et": "Transpordiamet",
+    "updated": "2026-08-27",
+    "license": "CC_BY",
+    "endpoints": [
+      "https://tarktee.ee/api/v1/datex/roadCameraImages"
+    ],
+    "documentation": [
+      "DATEX II v2.3 Sisendparameetrid: puuduvad\n\nVäljundandmed: viimase pildi URL iga kaamera kohta, teekaamera viide (UUID)\n\nMärkused: uuendatakse iga 10 minuti tagant.",
+      "https://tarktee.mnt.ee/#/en/terms",
+      "https://tarktee.mnt.ee/#/et/terms"
+    ],
+    "datasets": [
+      {
+        "id": "d93818f6-912d-4a94-a00d-60cce8fcf0c8",
+        "title": "Images from road cameras",
+        "title_et": "Teekaamerate pildid",
+        "url": "https://andmed.eesti.ee/datasets/teekaamerate-pildid"
+      }
+    ]
+  },
+  {
+    "id": "a3edf516-da4d-4df0-83db-bc3c4975de6d",
+    "title": "Transport Administration Smart Road DATEX II Data Gateway",
+    "title_et": "Transpordiameti Tark Tee DATEX II andmevärav",
+    "publisher": "Transport Administration",
+    "publisher_et": "Transpordiamet",
+    "updated": "2026-08-27",
+    "license": "CC_BY",
+    "endpoints": [
+      "https://tarktee.ee/api/v1/datex/roadCameraLocations"
+    ],
+    "documentation": [
+      "DATEX II v2.3  Sisendparameetrid: puuduvad\n\nVäljundandmed: teekaamera viide (UUID), koordinaadid (pikkus- ja laiuskraad), tee nimi ja number, kaamera nimi/asukoha nimi",
+      "https://tarktee.mnt.ee/#/en/terms",
+      "https://tarktee.mnt.ee/#/et/terms"
+    ],
+    "datasets": [
+      {
+        "id": "d7c34e70-65eb-4dc6-b276-9a902913d030",
+        "title": "Location of road cameras",
+        "title_et": "Teekaamerate asukohad",
+        "url": "https://andmed.eesti.ee/datasets/teekaamerate-asukohad"
+      }
+    ]
+  },
+  {
+    "id": "a64f0f7f-36dc-4510-a186-be779e33b894",
+    "title": "Transport Administration Smart Road DATEX II Data Gateway",
+    "title_et": "Transpordiameti Tark Tee DATEX II andmevärav",
+    "publisher": "Transport Administration",
+    "publisher_et": "Transpordiamet",
+    "updated": "2026-08-27",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://tarktee.ee/api/v1/datex/srti/reducedVisibility",
+      "https://tarktee.ee/api/v1/datex/srti/reducedVisibility?format=xml"
+    ],
+    "documentation": [
+      "Sisendparameetrid puuduvad. Peamised väljundandmed: nähtavustingimus, esinemise tõenäosus, sündmuse loomise aeg ja asukoht (koordinaadid). Sündmused genereeritakse automaatselt teeilmajaamade mõõtmistulemuste põhjal, kui nähtavus langeb alla seadistatud lävendväärtuse. Andmestik uueneb vastavalt teeilmajaamade andmetele.",
+      "https://tarktee.ee/#/en/terms",
+      "https://tarktee.ee/#/et/terms"
+    ],
+    "datasets": [
+      {
+        "id": "6bf4615c-be49-4a06-8cfc-f0b1c52394f9",
+        "title": "Reduced visibility",
+        "title_et": "Piiratud nähtavus",
+        "url": "https://andmed.eesti.ee/datasets/piiratud-nahtavus"
+      }
+    ]
+  },
+  {
+    "id": "b4337b6b-580e-4905-b86e-e044fe051a23",
+    "title": "Transport Administration Smart Road DATEX II Data Gateway",
+    "title_et": "Transpordiameti Tark Tee DATEX II andmevärav",
+    "publisher": "Transport Administration",
+    "publisher_et": "Transpordiamet",
+    "updated": "2026-08-27",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://tarktee.ee/api/v1/datex/srti/unmanagedBlockage",
+      "https://tarktee.ee/api/v1/datex/srti/unmanagedBlockage?format=xml"
+    ],
+    "documentation": [
+      "Sisendparameetrid puuduvad. Peamised väljundandmed: takistuse tüüp, esinemise tõenäosus, sündmuse loomise aeg ja asukoht (koordinaadid). Andmestik uueneb vastavalt uute sündmuste tekkimisele.",
+      "https://tarktee.ee/#/en/terms",
+      "https://tarktee.ee/#/et/terms"
+    ],
+    "datasets": [
+      {
+        "id": "df848db8-f65c-4f6a-8139-148761610a9d",
+        "title": "Unmanaged blockage of a road",
+        "title_et": "Märgistamata takistus teel",
+        "url": "https://andmed.eesti.ee/datasets/margistamata-takistus-teel"
+      }
+    ]
+  },
+  {
+    "id": "cf562863-aa75-409b-9f78-d9735a9bc424",
+    "title": "Transport Administration Smart Road DATEX II Data Gateway",
+    "title_et": "Transpordiameti Tark Tee DATEX II andmevärav",
+    "publisher": "Transport Administration",
+    "publisher_et": "Transpordiamet",
+    "updated": "2026-08-27",
+    "license": "CC_BY",
+    "endpoints": [
+      "https://tarktee.ee/api/v1/datex/weatherData"
+    ],
+    "documentation": [
+      "DATEX II v2.3  Sisendparameetrid: puuduvad Väljundandmed: teeilmajaama viide (UUID), mõõtmise aeg, sademete tüüp ja intensiivsus (PrecipitationTypeEnum ja mm/h), õhuniiskus (0–100%), tuule kiirus ja suund (m/s ja kraadid), nähtavus (meetrit), õhutemperatuur (°C), kastepunkti temperatuur (°C), teepinna temperatuur (°C), teepinna seisund (WeatherRelatedRoadConditionTypeEnum), mõõtmise ajatempel. Märkused: \n\nTeepinna seisundid ei ole vastastikku välistatavad. Libeda teekatte seisundi tüüp (*slipperyRoad*) on olemas siis, kui teel on härmatis, lumi, lörts või jää, või kui on madala haarduvuse hoiatus. Teised teekatte seisundid võetakse enamasti otse sensoriandmetest.\n\nAndmed uuendatakse iga 10 minuti tagant.\n\nMõõteandmete interpreteerimiseks on vajalik andmestik “Teeilmajaamade ja liiklusloendurite asukohad”.",
+      "https://tarktee.mnt.ee/#/en/terms",
+      "https://tarktee.mnt.ee/#/et/terms"
+    ],
+    "datasets": [
+      {
+        "id": "7cd2a8eb-1ba7-4019-8594-1fecba2099d9",
+        "title": "Measuring data of road stations",
+        "title_et": "Teeilmajaamade mõõtmistulemused",
+        "url": "https://andmed.eesti.ee/datasets/teeilmajaamade-mootmistulemused"
+      }
+    ]
+  },
+  {
+    "id": "d91db5e1-3f03-48ef-b5cc-8ec53956179d",
+    "title": "Transport Administration Smart Road DATEX II Data Gateway",
+    "title_et": "Transpordiameti Tark Tee DATEX II andmevärav",
+    "publisher": "Transport Administration",
+    "publisher_et": "Transpordiamet",
+    "updated": "2026-08-27",
+    "license": "CC_BY_4.0",
+    "endpoints": [
+      "https://tarktee.ee/api/v1/datex/srti/exceptionalWeather",
+      "https://tarktee.ee/api/v1/datex/srti/exceptionalWeather?format=xml"
+    ],
+    "documentation": [
+      "Sisendparameetrid puuduvad. Peamised väljundandmed: ilmastikutingimus (tugev lumesadu, tugev tuul, jäävihm), esinemise tõenäosus, sündmuse loomise aeg ja asukoht (koordinaadid). Sündmused genereeritakse automaatselt teeilmajaamade mõõtmiste põhjal, kui mõõdetud väärtused ületavad seadistatud lävendväärtused. Andmestik uueneb vastavalt teeilmajaamade mõõtmistulemustele.",
+      "https://tarktee.ee/#/en/terms",
+      "https://tarktee.ee/#/et/terms"
+    ],
+    "datasets": [
+      {
+        "id": "f1550d4e-365e-474e-9b5c-e1e9ebb70a56",
+        "title": "Exceptional weather conditions",
+        "title_et": "Erandlikud ilmastikuolud",
+        "url": "https://andmed.eesti.ee/datasets/erandlikud-ilmastikuolud"
+      }
+    ]
+  },
+  {
+    "id": "fe62c612-60dc-4a5f-8193-154f7cb9a308",
+    "title": "Transport Administration Smart Road DATEX II Data Gateway",
+    "title_et": "Transpordiameti Tark Tee DATEX II andmevärav",
+    "publisher": "Transport Administration",
+    "publisher_et": "Transpordiamet",
+    "updated": "2026-08-27",
+    "license": "CC_BY",
+    "endpoints": [
+      "https://tarktee.ee/api/v1/datex/measurementSites"
+    ],
+    "documentation": [
+      "DATEX II v2.3 \n\nSisendparameetrid: puuduvad\n\nVäljundandmed: teeilmajaama/liiklusloenduri viide (UUID), mõõtepunkti nimi/asukoha nimi, koordinaadid (pikkus- ja laiuskraad), tee nimi ja number, sõiduradade arv (ainult liiklusloendurid)\n\nMärkused: MeasurementSiteTable ID teeilmajaamade jaoks: WEATHER_STATION_SITES; MeasurementSiteTable ID liiklusloendurite jaoks: TRAFFIC_COUNTER_SITES; Liiklusloendurite ID formaat: UUID + sõidusuuna number (1=põhisuund, 2=vastassuund)",
+      "https://tarktee.mnt.ee/#/en/terms",
+      "https://tarktee.mnt.ee/#/et/terms"
+    ],
+    "datasets": [
+      {
+        "id": "bbeaceaf-c36d-4849-bb31-18a2a34ddc2c",
+        "title": "Locations of road weather stations and traffic counters",
+        "title_et": "Teeilmajaamade ja liiklusloendurite asukohad",
+        "url": "https://andmed.eesti.ee/datasets/teeilmajaamade-ja-liiklusloendurite-asukohad"
+      }
+    ]
+  }
+]

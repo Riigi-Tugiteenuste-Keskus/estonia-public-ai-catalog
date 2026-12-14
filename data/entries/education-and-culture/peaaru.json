@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "peaaru",
+  "name": "PeaAru",
+  "org": "Tallinn University of Technology",
+  "kind": "assistant",
+  "scope": "public",
+  "status": "operational",
+  "date": "2026-10-06",
+  "checked": "2026-12-14",
+  "url": "https://ai.taltech.ee/en/personal-student-assistant-peaaru-taltechs-new-companion-in-learning-and-teaching/",
+  "description": "Personal study assistant linked to Moodle that answers student questions about course content, homework and deadlines.",
+  "evidence": "TalTech confirmed on 3 March 2026 that the assistant was used in several courses of the School of IT, and an overview of 6 October 2026 still describes it as a student support tool. The public use case list gives the status \"In Use / Pilot\", so university-wide use cannot be concluded.",
+  "access": "For students and lecturers of connected courses, on the web and in Discord, with TalTech Azure AD login. Students see only their own data and tasks. The developer must be contacted to add a course. The sources give no public service or API address.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "TalTech: Personal student assistant PeaAru",
+      "url": "https://ai.taltech.ee/en/personal-student-assistant-peaaru-taltechs-new-companion-in-learning-and-teaching/"
+    },
+    {
+      "title": "TalTech: How AI supports learning, teaching, research and leadership",
+      "url": "https://ai.taltech.ee/en/kuidas-ai-toetab-taltechis-oppimist-opetamist-teadust-ja-juhtimist/"
+    },
+    {
+      "title": "TalTech: AI use cases at TalTech",
+      "url": "https://ai.taltech.ee/en/ai-use-cases-at-taltech/"
+    }
+  ]
+}

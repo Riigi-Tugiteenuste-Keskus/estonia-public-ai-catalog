@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "aidava",
+  "name": "AIDAVA, AI powered Data Curation & Publishing Virtual Assistant",
+  "org": "North Estonia Medical Centre, Maastricht University, AIDAVA consortium",
+  "kind": "assistant",
+  "scope": "eu",
+  "status": "completed",
+  "date": "2026-08-31",
+  "checked": "2026-12-14",
+  "url": "https://cordis.europa.eu/project/id/101057062",
+  "description": "Research prototype of an assistant that cleans structured and free-text health data and builds reusable personal health knowledge graphs.",
+  "evidence": "CORDIS marks the project as closed on 31 August 2026. The medical centre's 2025 annual report confirms that the second-generation prototype was completed and tested at the end of the year. The EU periodic report describes trials of the first prototype in four hospitals.",
+  "access": "Research prototype for hospitals, patients and data management specialists, tested with ethics committee approval. The medical centre's test areas were breast cancer and cardiovascular data. The sources describe no general production service or public API.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "European Commission, CORDIS: AIDAVA project 101057062",
+      "url": "https://cordis.europa.eu/project/id/101057062"
+    },
+    {
+      "title": "European Commission, CORDIS: AIDAVA period 2 report",
+      "url": "https://cordis.europa.eu/project/id/101057062/reporting"
+    },
+    {
+      "title": "North Estonia Medical Centre: 2025 annual report",
+      "url": "https://www.regionaalhaigla.ee/sites/default/files/documents/2026-05/PERH_majandusaasta-aruanne-2025_210x297_EN_V2.pdf"
+    }
+  ]
+}

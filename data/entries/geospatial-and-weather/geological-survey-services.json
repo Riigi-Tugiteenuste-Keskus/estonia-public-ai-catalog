@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "geological-survey-services",
+  "name": "Geological Survey map services",
+  "name_et": "Eesti Geoloogiateenistuse WMS- ja WFS-teenused",
+  "org": "Geological Survey of Estonia",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://gis.egt.ee/geoportaal/teenused",
+  "description": "Geological base and overview maps, mineral resources, deposits and geological archive data as map images and vector layers.",
+  "evidence": "The official service list publishes separate WMS and WFS services. A WFS 1.1.0 GetCapabilities request for the geological base map returned a valid XML description. The publication date of the list could not be determined.",
+  "access": "Public OGC services. The survey's spatial data licence applies CC BY 4.0 with a special condition to respect map scale limits. Publications must name the institution, the dataset and the age or extraction date of the data.",
+  "license": "CC BY 4.0 with special terms of the Geological Survey of Estonia",
+  "formats": [
+    "WMS",
+    "WFS",
+    "XML"
+  ],
+  "endpoints": [
+    {
+      "type": "WFS",
+      "url": "https://maps.egt.ee/geoserver/k50/ows?service=WFS&version=1.1.0&request=GetCapabilities"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Geological Survey of Estonia: WMS and WFS services",
+      "url": "https://gis.egt.ee/geoportaal/teenused"
+    },
+    {
+      "title": "Geological Survey of Estonia: spatial data licence",
+      "url": "https://gis.egt.ee/geoportaal/juhendid/Eesti_Geoloogiateenistuse_ruumiandmete_litsents.pdf"
+    }
+  ]
+}

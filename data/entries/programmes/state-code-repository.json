@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "state-code-repository",
+  "name": "State code repository (Koodivaramu)",
+  "name_et": "e-riigi koodivaramu",
+  "org": "Information System Authority (RIA), Ministry of Economic Affairs and Communications",
+  "kind": "infra",
+  "scope": "public",
+  "status": "operational",
+  "date": "2019-04-26",
+  "checked": "2026-12-14",
+  "url": "https://koodivaramu.eesti.ee/",
+  "description": "Shared government source code repository for browsing, reusing and jointly developing published software projects.",
+  "evidence": "On 26 April 2019 the ministry and RIA announced that the first version was complete. The current front page confirms public code and RIA user support. Publishing all government software is described as a goal, not as a fulfilled obligation.",
+  "access": "Anyone can browse published projects. To create a project or group for an institution, contact RIA at help@ria.ee. The front page warns that the first TARA login must be made with an ID card because of a technical limit. Check the reuse licence of each project.",
+  "license": null,
+  "formats": [],
+  "endpoints": [
+    {
+      "type": "Code repository",
+      "url": "https://koodivaramu.eesti.ee/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RIA: state code repository",
+      "url": "https://koodivaramu.eesti.ee/"
+    },
+    {
+      "title": "Ministry of Economic Affairs and Communications: Source code of government software becomes freely available",
+      "url": "https://www.mkm.ee/uudised/koodivaramu-muudab-riigile-loodud-tarkvaralahenduste-lahtekoodi-vabalt-kattesaadavaks"
+    }
+  ]
+}

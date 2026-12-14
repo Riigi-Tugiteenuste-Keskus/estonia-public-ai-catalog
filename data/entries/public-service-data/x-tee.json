@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "x-tee",
+  "name": "X-tee data exchange layer",
+  "name_et": "Andmevahetuskiht X-tee",
+  "org": "Information System Authority (RIA) and X-tee members",
+  "kind": "infra",
+  "scope": "state",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://www.ria.ee/riigi-infosusteem/andmevahetuse-platvormid/andmevahetuskiht-x-tee",
+  "description": "Secure data exchange layer between public and private information systems, with REST and SOAP services and evidential value.",
+  "evidence": "RIA's official description confirms the data exchange layer in use and the service owner's control over access rights. The 2026 service level agreement describes the joining and certificate services of the X-tee self-service.",
+  "access": "Public and private organisations must join, run a security server and agree on use with the data service owner. Membership gives the technical ability to exchange data, not an automatic right to register or patient data. A legal basis is needed separately.",
+  "license": null,
+  "formats": [
+    "REST",
+    "SOAP"
+  ],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "RIA: X-tee data exchange layer",
+      "url": "https://www.ria.ee/riigi-infosusteem/andmevahetuse-platvormid/andmevahetuskiht-x-tee"
+    },
+    {
+      "title": "RIA: X-tee self-service environment service level agreement",
+      "url": "https://www.ria.ee/sites/default/files/documents/2026-03/X-tee-iseteeninduskeskkonna-teenustaseme-lepe.pdf"
+    }
+  ]
+}

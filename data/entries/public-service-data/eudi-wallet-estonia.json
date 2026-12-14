@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "eudi-wallet-estonia",
+  "name": "EU Digital Identity Wallet in Estonia",
+  "name_et": "Digikukkur (EUDI Wallet)",
+  "org": "Ministry of Justice and Digital Affairs, Information System Authority (RIA)",
+  "kind": "infra",
+  "scope": "state",
+  "status": "planned",
+  "date": "2026-10-01",
+  "checked": "2026-12-14",
+  "url": "https://www.justdigi.ee/uudised/valitsus-kiitis-heaks-seaduseelnou-euroopa-liidu-digiidentiteedikukru-kasutuselevotuks",
+  "description": "Planned mobile app for identification, signing and presenting digital credentials.",
+  "evidence": "The government approved the bill on 1 October 2026. Public launch of the Estonian app is planned for 2028.",
+  "access": "The TARA authentication service is being prepared to accept certified wallets of other EU countries.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Ministry of Justice and Digital Affairs, RIA: Government approved the digital identity wallet bill",
+      "url": "https://www.justdigi.ee/uudised/valitsus-kiitis-heaks-seaduseelnou-euroopa-liidu-digiidentiteedikukru-kasutuselevotuks"
+    }
+  ]
+}

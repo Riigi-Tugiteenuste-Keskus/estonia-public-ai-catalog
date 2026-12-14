@@ -1,0 +1,76 @@
+import { formatDate, formatNumber } from '../lib/text.js';
+import { ALTERNATIVE, FACETS, LINK, TEXT, TITLE } from './assets/scripts/register-rows.js';
+import { html, raw } from './html.js';
+
+/** Words that the search on the catalog page looks at, besides the visible text of a card. */
+const searchWords = (entry, taxonomy) =>
+  [
+    entry.id,
+    entry.name_et,
+    taxonomy.sections[entry.section].label,
+    taxonomy.scopes[entry.scope].label,
+    ...entry.formats,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+/** Everything that the search can match, as one string. */
+export const searchText = (entry, taxonomy) =>
+  [entry.name, entry.org, entry.description, searchWords(entry, taxonomy)].join(' ');
+
+/** @param {{ entry: import('../lib/catalog.js').Entry, taxonomy: object, root: string, level?: number }} props */
+export function entryCard({ entry, taxonomy, root, level = 3 }) {
+  return html`<li class="card" data-entry data-type="${entry.kind}" data-topic="${entry.section}" data-status="${entry.status}" data-scope="${entry.scope}" data-date="${entry.date ?? ''}" data-words="${searchWords(entry, taxonomy)}">
+<p class="card__kind">${taxonomy.kinds[entry.kind].label}</p>
+${raw(`<h${level} class="card__title">`)}<a href="${root}catalog/${entry.id}/">${entry.name}</a>${raw(`</h${level}>`)}
+<p class="card__org">${entry.org}</p>
+<p class="card__text">${entry.description}</p>
+<p class="card__meta"><span>${taxonomy.statuses[entry.status].label}</span>${entry.date && html`<span>${formatDate(entry.date)}</span>`}</p>
+</li>
+`;
+}
+
+/** Width of the longest bar in percent. The rest of the row is left for the value. */
+const LONGEST_BAR = 76;
+
+/**
+ * Ranked bars on one scale. Every row is a link, and the value is printed at the end of the bar.
+ *
+ * @param {{ label: string, value: number, href: string, title: string }[]} rows
+ */
+export function barList(rows) {
+  const max = Math.max(...rows.map((row) => row.value));
+  return html`<ol class="bars">
+${rows.map(({ label, value, href, title }) => {
+  const width = ((value / max) * LONGEST_BAR).toFixed(2);
+  return html`<li><a class="bars__row" href="${href}" title="${title}">
+<span class="bars__label">${label}</span>
+<svg class="bars__plot" aria-hidden="true">${value > 0 && html`<rect width="${width}%" height="12" rx="4"/><rect width="4" height="12"/>`}<text x="${width}%" dx="${value > 0 ? 8 : 0}" y="10.5">${formatNumber(value)}</text></svg>
+<span class="visually-hidden">${formatNumber(value)}</span>
+</a></li>
+`;
+})}</ol>`;
+}
+
+/** A row of a register index. Same markup as drawRow in assets/scripts/register.js. */
+export function recordItem(row, index) {
+  const values = index.facets.flatMap((facet, position) =>
+    row[FACETS + position].map((value) => facet.values[value]),
+  );
+  return html`<li class="record"><p class="record__title">${
+    row[LINK] ? html`<a href="${index.baseUrl}${row[LINK]}">${row[TITLE]}</a>` : row[TITLE]
+  }</p>${row[ALTERNATIVE] && html`<p class="record__alternative" lang="et">${row[ALTERNATIVE]}</p>`}${
+    row[TEXT] && html`<p class="record__text">${row[TEXT]}</p>`
+  }${(values.length > 0 || index.copyId) && html`<ul class="record__meta">${values.map((value) => html`<li>${value}</li>`)}</ul>`}</li>
+`;
+}
+
+/** Code with a copy button, which site.js adds. */
+export const codeBlock = (code, label) =>
+  html`<div class="code" data-copy>${label && html`<p class="code__label">${label}</p>`}<pre tabindex="0"><code>${code}</code></pre></div>`;
+
+/** Drop-down filter. @param {[string, string][]} options Values and labels. */
+export const selectFilter = ({ name, label, all, options }) =>
+  html`<label class="field"><span class="field__label">${label}</span>
+<select name="${name}"><option value="">${all}</option>${options.map(([value, text]) => html`<option value="${value}">${text}</option>`)}</select></label>
+`;

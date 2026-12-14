@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "unemployment-insurance-fund-ott",
+  "name": "OTT decision support",
+  "name_et": "Töötukassa otsustustugi OTT",
+  "org": "Estonian Unemployment Insurance Fund, University of Tartu CITIS, Nortal",
+  "kind": "ai",
+  "scope": "public",
+  "status": "operational",
+  "date": "2025-05-07",
+  "checked": "2026-12-14",
+  "url": "https://www.oiguskantsler.ee/sites/default/files/2025-05/Prognoosimudeli%20OTT%20kasutamine%20Eesti%20Tootukassa%20toos.pdf",
+  "description": "Machine learning model that helps advisers estimate a person's probability of finding work and of becoming unemployed again.",
+  "evidence": "A letter of the Chancellor of Justice of 7 May 2025 confirms the use of OTT since 2020 and describes observing it in the fund's offices in 2024. The model estimates the probability of finding work on day 35 after registration as unemployed.",
+  "access": "Working tool for the fund's advisers, with no public interface described. The model shows the ten main factors behind a prediction, makes no legally binding automatic decisions and uses no special categories of personal data. The adviser makes the final decision.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Chancellor of Justice: Use of the OTT prediction model in the Unemployment Insurance Fund",
+      "url": "https://www.oiguskantsler.ee/sites/default/files/2025-05/Prognoosimudeli%20OTT%20kasutamine%20Eesti%20Tootukassa%20toos.pdf"
+    }
+  ]
+}

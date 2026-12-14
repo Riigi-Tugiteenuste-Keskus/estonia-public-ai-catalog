@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "curated-national-bibliography",
+  "name": "Curated Estonian National Bibliography",
+  "name_et": "Kureeritud Eesti rahvusbibliograafia",
+  "org": "National Library of Estonia, University of Tartu, Tallinn University",
+  "kind": "data",
+  "scope": "public",
+  "status": "operational",
+  "date": "2026-08-31",
+  "checked": "2026-12-14",
+  "url": "https://digilab.rara.ee/en/datasets/curated-enb/",
+  "description": "Cleaned and harmonised tables of books and persons from the Estonian National Bibliography for research use.",
+  "evidence": "Version 7 of the book dataset on Zenodo, linked by the library, was published on 31 August 2026 and has a 200.4 MB TSV file. The repository gives CC BY 4.0 as the licence.",
+  "access": "Public downloads on Zenodo. The specific version must be cited under CC BY 4.0. The book metadata file contains no full texts.",
+  "license": "CC BY 4.0",
+  "formats": [
+    "TSV"
+  ],
+  "endpoints": [
+    {
+      "type": "File",
+      "url": "https://zenodo.org/records/22205912/files/enb_books.tsv?download=1"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Library DigiLab: Curated Estonian National Bibliography",
+      "url": "https://digilab.rara.ee/en/datasets/curated-enb/"
+    },
+    {
+      "title": "National Library, Zenodo: Curated Estonian National Bibliography, books, version 7",
+      "url": "https://zenodo.org/records/14083326"
+    }
+  ]
+}

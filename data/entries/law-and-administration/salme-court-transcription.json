@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "salme-court-transcription",
+  "name": "Salme court transcription",
+  "name_et": "Salme, kohtuistungite automaatne transkribeerimine",
+  "org": "Centre of Registers and Information Systems (RIK), Estonian courts, Tilde, CGI Eesti",
+  "kind": "ai",
+  "scope": "state",
+  "status": "operational",
+  "date": "2024-08-06",
+  "checked": "2026-12-14",
+  "url": "https://tilde.ai/case-study/asr-solution-for-estonian-courts/",
+  "description": "Turns live or recorded court hearings into text that court staff check and correct when preparing the record.",
+  "evidence": "A Tilde case study of 6 August 2024 describes the rollout of Salme in Estonian courts and RIK's positive experience. RIK's undated official list of solutions confirms the use of automatic transcription.",
+  "access": "Working tool of the courts, integrated with the court information system, not a public transcription service. The text needs checking, and quality depends on the recording and on people speaking one at a time.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "RIK: AI solutions",
+      "url": "https://www.rik.ee/en/international/ai-solutions"
+    },
+    {
+      "title": "Tilde: Estonian courts shift to automated transcription with Salme",
+      "url": "https://tilde.ai/case-study/asr-solution-for-estonian-courts/"
+    }
+  ]
+}

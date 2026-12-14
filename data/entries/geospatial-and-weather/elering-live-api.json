@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "elering-live-api",
+  "name": "Elering Live data API",
+  "name_et": "Elering Live'i avalik andmeliides",
+  "org": "Elering AS",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://dashboard.elering.ee/assets/api-doc.html",
+  "description": "JSON time series of electricity market prices and system production, consumption, balance and plans.",
+  "evidence": "Direct requests for price and system data returned a JSON response with success:true on 14 December 2026. Price data had timestamps at 15-minute intervals. The publication date of the API documentation could not be determined.",
+  "access": "The checked requests worked without authentication or an API key. A public Swagger page exists, but no reuse licence or request quota was found. An exchange price is not the final consumer price.",
+  "license": null,
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "API",
+      "url": "https://dashboard.elering.ee/api/nps/price"
+    },
+    {
+      "type": "API",
+      "url": "https://dashboard.elering.ee/api/system/with-plan"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Elering: Elering Live API documentation",
+      "url": "https://dashboard.elering.ee/assets/api-doc.html"
+    },
+    {
+      "title": "Elering: electricity market prices API response",
+      "url": "https://dashboard.elering.ee/api/nps/price"
+    },
+    {
+      "title": "Elering: system data API response",
+      "url": "https://dashboard.elering.ee/api/system/with-plan"
+    }
+  ]
+}

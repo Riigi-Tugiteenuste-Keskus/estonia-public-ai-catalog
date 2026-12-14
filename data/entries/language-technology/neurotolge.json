@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "neurotolge",
+  "name": "Neurotõlge machine translation",
+  "name_et": "Neurotõlge",
+  "org": "University of Tartu, TartuNLP",
+  "kind": "ai",
+  "scope": "public",
+  "status": "operational",
+  "date": "2025-02-16",
+  "checked": "2026-12-14",
+  "url": "https://translate.ut.ee/",
+  "description": "Machine translation between Estonian and other languages, including smaller Finno-Ugric languages, as a web app and REST API.",
+  "evidence": "A University of Tartu notice of 16 February 2025 says Neurotõlge supported 30 languages, 23 of them Finno-Ugric, and had collected over 700 translation corrections in three months. The public API documentation describes version 2.5.0. The 2025 language count is not confirmed for 2026.",
+  "access": "The web demo and public REST API are open to users and developers. TartuNLP asks to be told about integrations, and some custom domains or language directions may need an API key. MIT covers the API code, not all translation models and source data.",
+  "license": "MIT (API code)",
+  "formats": [
+    "JSON",
+    "text",
+    "OpenAPI"
+  ],
+  "endpoints": [
+    {
+      "type": "Web app",
+      "url": "https://translate.ut.ee/"
+    },
+    {
+      "type": "API",
+      "url": "https://api.tartunlp.ai/translation/v2"
+    },
+    {
+      "type": "OpenAPI",
+      "url": "https://api.tartunlp.ai/translation/openapi.json"
+    }
+  ],
+  "sources": [
+    {
+      "title": "University of Tartu: Language award 2024 for preserving and developing Finno-Ugric languages",
+      "url": "https://ut.ee/en/news/university-tartu-language-award-2024-given-contribution-preserving-and-developing-finno-ugric"
+    },
+    {
+      "title": "TartuNLP: Neurotõlge API",
+      "url": "https://masintolge.ut.ee/api"
+    },
+    {
+      "title": "TartuNLP: Translation API OpenAPI description",
+      "url": "https://api.tartunlp.ai/translation/openapi.json"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "kaia-environment-file-store",
+  "name": "Environmental portal open data store (KAIA)",
+  "name_et": "Keskkonnaportaali avaandmete failihoidla (KAIA)",
+  "org": "Estonian Environment Agency",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-07-28",
+  "checked": "2026-12-14",
+  "url": "https://keskkonnaportaal.ee/et/avaandmed/kaia-teenus",
+  "description": "Files from weather radars and stations, weather warnings, fire danger maps and NEMO, SWAN and SWAT model forecasts.",
+  "evidence": "The guide updated on 28 July 2026 describes an API for files and metadata and ZIP package downloads. The current OpenAPI specification describes /api/lists interfaces that differ from the older /_vti_bin/RmApi.svc addresses in the guide.",
+  "access": "Data is freely available by hand and through the API, with 100 GB per download package and user. File name times are in UTC and user interface times in Estonian time. A NEMO forecast needs two files with the same time and extent. Check the licence of each distribution.",
+  "license": null,
+  "formats": [
+    "JSON",
+    "ZIP",
+    "OpenAPI"
+  ],
+  "endpoints": [
+    {
+      "type": "File store",
+      "url": "https://avaandmed.keskkonnaportaal.ee/dhs/Active"
+    },
+    {
+      "type": "OpenAPI",
+      "url": "https://avaandmed.keskkonnaportaal.ee/swagger/v1/swagger.json"
+    },
+    {
+      "type": "API",
+      "url": "https://avaandmed.keskkonnaportaal.ee/api/lists/active"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Estonian Environment Agency: KAIA service",
+      "url": "https://keskkonnaportaal.ee/et/avaandmed/kaia-teenus"
+    },
+    {
+      "title": "Estonian Environment Agency: KAIA OpenAPI specification",
+      "url": "https://avaandmed.keskkonnaportaal.ee/swagger/v1/swagger.json"
+    }
+  ]
+}

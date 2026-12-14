@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tax-board-ai-strategy",
+  "name": "Revenue Administration's Strategy on Artificial Intelligence",
+  "org": "Estonian Tax and Customs Board, European Commission DG REFORM, Deloitte",
+  "kind": "programme",
+  "scope": "state",
+  "status": "completed",
+  "date": "2023-12-04",
+  "checked": "2026-12-14",
+  "url": "https://reforms-investments.ec.europa.eu/publications-0/revenue-administrations-strategy-artificial-intelligence_en",
+  "description": "EU technical support project that produced an AI feasibility study, strategy and action plan for the Estonian tax administration.",
+  "evidence": "The final report published by the European Commission on 4 December 2023 describes a completed 14-month project. Prototypes for two use cases, X-ray image analysis and network-based fraud detection, were made in Figma and do not prove working AI models or customs services.",
+  "access": "The English final report is a public PDF. Technical support was aimed at the tax board, and no prediction or analysis interface was published.",
+  "license": null,
+  "formats": [
+    "PDF"
+  ],
+  "endpoints": [
+    {
+      "type": "File",
+      "url": "https://reforms-investments.ec.europa.eu/document/download/72e6479d-fe63-4b3c-846a-035a42e1479d_en?filename=Revenue%20Administration%20Strategy%20on%20Artificial%20Intelligence.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "title": "European Commission: Revenue Administration's Strategy on Artificial Intelligence",
+      "url": "https://reforms-investments.ec.europa.eu/publications-0/revenue-administrations-strategy-artificial-intelligence_en"
+    },
+    {
+      "title": "European Commission: Preparing an AI strategy for the Estonian revenue authority",
+      "url": "https://reforms-investments.ec.europa.eu/technical-support-instrument-0/revenue-administration-and-public-financial-management/preparing-artificial-intelligence-ai-strategy-estonian-revenue-authority_en"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "riigi-teataja-search-api",
+  "name": "Riigi Teataja legislation search",
+  "name_et": "Riigi Teataja õigusaktide otsing",
+  "org": "Riigi Teataja (State Gazette)",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-12-14",
+  "checked": "2026-12-14",
+  "url": "https://www.riigiteataja.ee/",
+  "description": "Searches legal acts by title and date and returns JSON with version identifiers and a relative XML address.",
+  "evidence": "A title search for the Public Information Act returned seven results. The kehtiv parameter required a date in the form YYYY-MM-DD.",
+  "access": "The checked request worked without an account. Check validity and entry into force in the official text before quoting.",
+  "license": null,
+  "formats": [
+    "JSON",
+    "XML"
+  ],
+  "endpoints": [
+    {
+      "type": "Sample search",
+      "url": "https://www.riigiteataja.ee/api/oigusakt_otsing/1/otsi?pealkiri=Avaliku%20teabe%20seadus&kehtiv=2026-12-14"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Riigi Teataja: search for the Public Information Act",
+      "url": "https://www.riigiteataja.ee/api/oigusakt_otsing/1/otsi?pealkiri=Avaliku%20teabe%20seadus&kehtiv=2026-12-14"
+    }
+  ]
+}

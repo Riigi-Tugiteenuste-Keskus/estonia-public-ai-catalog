@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "road-register-reports",
+  "name": "Road register reports",
+  "name_et": "Teeregistri valmisaruanded",
+  "org": "Transport Administration",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-01-01",
+  "checked": "2026-12-14",
+  "url": "https://www.transpordiamet.ee/teeregister",
+  "description": "Ready-made reports on state roads, road surfaces, maintainers and bridges.",
+  "evidence": "The administration's public page has XLSX reports as of 1 January 2026 on state roads, surfaces and maintainers, and bridges. A test request for the list of state roads returned a valid XLSX file.",
+  "access": "Reports download publicly, and the map view and simple search of the register are public too. Changing data and building personal reports need authorisation. The page names no separate reuse licence.",
+  "license": null,
+  "formats": [
+    "XLSX"
+  ],
+  "endpoints": [
+    {
+      "type": "File",
+      "url": "https://www.transpordiamet.ee/sites/default/files/documents/2026-02/Riigiteede%20nimekiri%2001.01.2026.xlsx"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Transport Administration: road register",
+      "url": "https://www.transpordiamet.ee/teeregister"
+    }
+  ]
+}

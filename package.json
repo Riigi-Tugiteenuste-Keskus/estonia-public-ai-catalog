@@ -1,0 +1,36 @@
+{
+  "name": "estonia-public-ai-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Structured JSON and Markdown catalog of Estonian public-sector MCP servers, AI agents, open-data APIs, and AI initiatives.",
+  "license": "MIT",
+  "author": "Alvar Laigna",
+  "homepage": "https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Riigi-Tugiteenuste-Keskus/estonia-public-ai-catalog.git"
+  },
+  "bugs": "https://github.com/Riigi-Tugiteenuste-Keskus/estonia-public-ai-catalog/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "validate": "node scripts/validate.js",
+    "generate": "node scripts/generate.js",
+    "build": "node scripts/build-site.js",
+    "test": "node --test",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "check": "npm run lint && npm run validate && npm run generate -- --check && npm test",
+    "check:links": "node scripts/check-links.js",
+    "sync:portal": "node scripts/sync-portal.js"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "marked": "^18.4.1"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "annual-report-open-data",
+  "name": "e-Business Register annual report data",
+  "name_et": "e-äriregistri majandusaasta aruannete avaandmed",
+  "org": "Centre of Registers and Information Systems (RIK)",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-11-30",
+  "checked": "2026-12-14",
+  "url": "https://avaandmed.ariregister.rik.ee/en/downloading-open-data",
+  "description": "CSV files with general annual report data, unconsolidated revenue by activity and region, and financial indicators.",
+  "evidence": "The official download page offers report files as of 30 November 2026 and describes monthly updates. The ZIP file of general data answered a test request with HTTP 200.",
+  "access": "Public download under the licence terms, with files joined by report_id. Indicators cover the main reporting period. A consolidated report may appear with unconsolidated figures, and audit details may be missing for reports filed only as PDF. The files do not contain full report texts or all annexes.",
+  "license": "CC BY 4.0",
+  "formats": [
+    "CSV",
+    "ZIP"
+  ],
+  "endpoints": [
+    {
+      "type": "File",
+      "url": "https://avaandmed.ariregister.rik.ee/sites/default/files/1.aruannete_yldandmed_kuni_30112026_0.zip"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RIK: Downloading open data",
+      "url": "https://avaandmed.ariregister.rik.ee/en/downloading-open-data"
+    }
+  ]
+}

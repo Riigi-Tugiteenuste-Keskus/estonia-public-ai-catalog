@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "land-board-wms",
+  "name": "Public WMS map services",
+  "name_et": "Maa- ja Ruumiameti avalikud WMS-kaarditeenused",
+  "org": "Land and Spatial Development Board",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2025-03-03",
+  "checked": "2026-12-14",
+  "url": "https://geoportaal.maaruum.ee/eng/services/public-wms-wfs-p346.html",
+  "description": "National base maps, orthophotos, cadastral units and administrative borders as raster map layers for GIS software and map apps.",
+  "evidence": "The official service list updated on 3 March 2025 describes free public WMS services. A GetCapabilities request for the base map returned a valid WMS 1.3.0 XML description.",
+  "access": "Public and free OGC WMS interface. The origin of the data must be credited on map images and prints, and a final product must also state the dataset and extraction date.",
+  "license": null,
+  "formats": [
+    "WMS",
+    "XML",
+    "raster images"
+  ],
+  "endpoints": [
+    {
+      "type": "WMS",
+      "url": "https://kaart.maaamet.ee/wms/alus?service=WMS&version=1.3.0&request=GetCapabilities"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Land and Spatial Development Board: Public WMS, WFS",
+      "url": "https://geoportaal.maaruum.ee/eng/services/public-wms-wfs-p346.html"
+    }
+  ]
+}

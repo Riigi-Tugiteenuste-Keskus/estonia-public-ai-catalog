@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "reason-reserve-aruait",
+  "name": "Reason Reserve (Aruait)",
+  "name_et": "Aruait",
+  "org": "Information System Authority (RIA), Government Office innovation fund",
+  "kind": "infra",
+  "scope": "state",
+  "status": "development",
+  "date": "2026-10-21",
+  "checked": "2026-12-14",
+  "url": "https://www.ria.ee/en/state-information-system/artificial-intelligence/reason-reserve-aruait",
+  "description": "Project that prepares rules and technical solutions for checking the authority of AI agents that act for a person or company in public services.",
+  "evidence": "RIA's English project page, updated on 21 October 2026, sets the project period from May 2026 to April 2028 and the budget at one million euros. An information day took place on 12 June 2026. The permit application on the page is an illustrative example, not a service in use.",
+  "access": "The project introduction and information day materials are public, and institutions, researchers and technology partners can register interest with RIA. The page publishes no ready nationwide API or MCP interface for checking agent rights.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "RIA: Aruait",
+      "url": "https://www.ria.ee/riigi-infosusteem/tehisaru/aruait"
+    },
+    {
+      "title": "RIA: Reason Reserve / Aruait, updated 21 October 2026",
+      "url": "https://www.ria.ee/en/state-information-system/artificial-intelligence/reason-reserve-aruait"
+    },
+    {
+      "title": "Government Office: projects selected by the innovation fund, 20 February 2026",
+      "url": "https://riigikantselei.ee/tehisaru-agentide-prototuubist-kuni-plastjaatmetest-teekatte-katsetuseni-uued-innofondi-projektid"
+    }
+  ]
+}

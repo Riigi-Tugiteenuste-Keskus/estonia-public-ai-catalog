@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "bmvision-kidney",
+  "name": "BMVision Kidney",
+  "org": "Tartu University Hospital, Better Medicine",
+  "kind": "ai",
+  "scope": "public",
+  "status": "pilot",
+  "date": "2026-08-26",
+  "checked": "2026-12-14",
+  "url": "https://bettermedicine.ai/bmvision/kidney/",
+  "description": "Deep learning tool that detects, outlines and characterises kidney lesions on abdominal CT scans for radiologists.",
+  "evidence": "A hospital notice of 26 August 2026 says scans of 4276 patients were analysed in a six-month trial, and in four patients kidney lesions were noticed that the first radiology report had not described. Final analysis and testing of a newer model version were still planned. A 2025 paper describes the 3D U-Net architecture of the model.",
+  "access": "Trial aid for the hospital's radiologists, used alongside the normal workflow. It is a manufacturer's medical device, and the sources describe no public interface or patient self-service.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Tartu University Hospital: AI helped find unnoticed kidney lesions in four patients",
+      "url": "https://www.kliinikum.ee/tehisintellekt-aitas-tartu-ulikooli-kliinikumis-avastada-neljal-patsiendil-markamata-jaanud-neerukasvaja/"
+    },
+    {
+      "title": "Petryshak et al.: A clinically validated AI framework for kidney cancer detection and characterization",
+      "url": "https://www.nature.com/articles/s43856-025-01264-0"
+    },
+    {
+      "title": "Better Medicine: BMVision Kidney",
+      "url": "https://bettermedicine.ai/bmvision/kidney/"
+    }
+  ]
+}

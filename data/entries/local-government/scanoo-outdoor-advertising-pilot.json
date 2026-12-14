@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "scanoo-outdoor-advertising-pilot",
+  "name": "Scanoo outdoor advertising mapping pilot",
+  "name_et": "Scanoo välireklaami kaardistamise piloot",
+  "org": "City of Tallinn, Scanoo OÜ",
+  "kind": "ai",
+  "scope": "local",
+  "status": "pilot",
+  "date": "2025-10-01",
+  "checked": "2026-12-14",
+  "url": "https://www.tallinn.ee/en/news/tallinn-becomes-test-platform-drone-pilots-and-smart-ai-solutions",
+  "description": "Vehicle camera system that detects, measures and maps outdoor advertising in Tallinn to support advertising tax checks.",
+  "evidence": "A city news item of 1 October 2025 confirms that Scanoo was selected in the September test round. The list changed on 19 June 2026 describes a trial of 6 to 12 months and model training in different weather.",
+  "access": "City and company pilot. The sources publish no image dataset or machine interface.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Tallinn: Tallinn becomes a test platform for drone pilots and smart AI solutions",
+      "url": "https://www.tallinn.ee/en/news/tallinn-becomes-test-platform-drone-pilots-and-smart-ai-solutions"
+    },
+    {
+      "title": "Tallinn: test projects",
+      "url": "https://www.tallinn.ee/et/tallinnovatsioon/testimisprojektid"
+    }
+  ]
+}

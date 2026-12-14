@@ -1,0 +1,24 @@
+name: Report a broken link
+description: A link in the catalog no longer works.
+title: 'Broken link: '
+labels: [broken link]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Broken address
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Where it is
+      description: Identifier of the entry or address of the page.
+    validations:
+      required: true
+  - type: input
+    id: replacement
+    attributes:
+      label: New address
+      description: If you know it.

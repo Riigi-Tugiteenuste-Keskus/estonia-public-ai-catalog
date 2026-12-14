@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "most-ai-literate-nation",
+  "name": "The Most AI-Literate Nation",
+  "name_et": "Kõige AI-targem rahvas",
+  "org": "Government Office",
+  "kind": "programme",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-12",
+  "checked": "2026-12-14",
+  "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=17",
+  "description": "Practical AI training for working-age people in every county.",
+  "evidence": "By 27 November 2026, 19,165 participations had been recorded, including the AI week Arunädal. The figure does not count unique people.",
+  "access": null,
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Government Office: Eesti.ai 2026 summary, p. 17",
+      "url": "https://www.eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf#page=17"
+    }
+  ]
+}

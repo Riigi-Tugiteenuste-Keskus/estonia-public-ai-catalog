@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "tartu-woody-plants",
+  "name": "Tartu trees and woody plants",
+  "name_et": "Tartu puittaimede avaandmed",
+  "org": "Tartu City Government",
+  "kind": "data",
+  "scope": "local",
+  "status": "operational",
+  "date": "2026-12-08",
+  "checked": "2026-12-14",
+  "url": "https://avaandmed.tartulv.ee/maps/55933c642eaa49d186b327907bdc1aaf",
+  "description": "Spatial layer of woody plants in Tartu and a table on the condition of trees.",
+  "evidence": "Metadata of the public ArcGIS item PU_puittaimed_avaandmed was changed on 8 December 2026. The service answers public requests and allows the Query operation and JSON output.",
+  "access": "Public use without login, with credit to Tartu City Government. The service structure and address may change. A response returns at most 2000 objects, so larger datasets need several requests.",
+  "license": "CC BY 4.0",
+  "formats": [
+    "JSON"
+  ],
+  "endpoints": [
+    {
+      "type": "ArcGIS REST API",
+      "url": "https://gis.tartulv.ee/arcgis/rest/services/Haljastus/PU_puittaimed_avaandmed/FeatureServer"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tartu City Government: open data",
+      "url": "https://avaandmed.tartulv.ee/"
+    },
+    {
+      "title": "Tartu geoHUB: PU_puittaimed_avaandmed",
+      "url": "https://avaandmed.tartulv.ee/maps/55933c642eaa49d186b327907bdc1aaf"
+    },
+    {
+      "title": "Tartu: PU_puittaimed_avaandmed service description",
+      "url": "https://gis.tartulv.ee/arcgis/rest/services/Haljastus/PU_puittaimed_avaandmed/FeatureServer?f=pjson"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "data-portal-file-access",
+  "name": "Data portal file preview and download",
+  "name_et": "Andmete teabevärava failide eelvaade ja allalaadimine",
+  "org": "Information System Authority (RIA)",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": null,
+  "checked": "2026-12-14",
+  "url": "https://andmed.eesti.ee/api/dataset-docs/",
+  "description": "Interface that returns an access link or temporary signed download link for a public file, and a paged preview once the file has been processed.",
+  "evidence": "Listing a public JSON distribution and requesting its download link succeeded on 14 December 2026. The preview returned status partial with the reason PARSED_DATA_NOT_AVAILABLE, and the download link was valid for 3600 seconds.",
+  "access": "Public MCP use needs no authentication, and public tools do not open restricted files even with an organisation token. The preview limit is 1000 rows over MCP and 10,000 over REST v3, depending on file processing. Temporary signed URLs are not stored in this catalog.",
+  "license": null,
+  "formats": [
+    "JSON",
+    "files"
+  ],
+  "endpoints": [
+    {
+      "type": "MCP",
+      "url": "https://andmed.eesti.ee/api/mcp"
+    },
+    {
+      "type": "API documentation",
+      "url": "https://andmed.eesti.ee/api/dataset-docs/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RIA code repository: MCP workflow examples",
+      "url": "https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/main/guides/mcp-workflows.md"
+    },
+    {
+      "title": "RIA: Data Dataset API",
+      "url": "https://andmed.eesti.ee/api/dataset-docs/"
+    },
+    {
+      "title": "RIA: data portal user guide",
+      "url": "https://abi.ria.ee/teabevarav/andmete-teabevarava-uldjuhend"
+    }
+  ]
+}

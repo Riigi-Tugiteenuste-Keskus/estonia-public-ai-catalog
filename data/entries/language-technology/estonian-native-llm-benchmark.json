@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "estonian-native-llm-benchmark",
+  "name": "Estonian Native Large Language Model Benchmark",
+  "org": "Tallinn University of Technology",
+  "kind": "data",
+  "scope": "public",
+  "status": "documented",
+  "date": "2026-02-19",
+  "checked": "2026-12-14",
+  "url": "https://github.com/taltechnlp/lm-eval-harness-tasks-estonian/",
+  "description": "Seven-task benchmark built from Estonian sources that tests knowledge, grammar, word meaning, inflection, summarisation and speaker name extraction.",
+  "evidence": "The first version of the paper was published on 24 October 2025 and the second on 19 February 2026. It compares six base models and 26 instruction-following models. The public configuration repository has examples for running the seven tasks, and the inflection_et dataset has 1400 records.",
+  "access": "Datasets are on the TalTechNLP Hugging Face account and lm-evaluation-harness configurations on GitHub. Users need computing resources or access to a model service. No clear licence was found in the checked code repository or on the inflection dataset page, and a public download does not automatically mean unrestricted reuse.",
+  "license": null,
+  "formats": [
+    "JSON",
+    "Parquet"
+  ],
+  "endpoints": [
+    {
+      "type": "Source code",
+      "url": "https://github.com/taltechnlp/lm-eval-harness-tasks-estonian/"
+    },
+    {
+      "type": "Data repository",
+      "url": "https://huggingface.co/datasets/TalTechNLP/inflection_et"
+    }
+  ],
+  "sources": [
+    {
+      "title": "TalTech authors: Estonian Native Large Language Model Benchmark",
+      "url": "https://arxiv.org/abs/2510.21193"
+    },
+    {
+      "title": "TalTechNLP: lm-eval-harness-tasks-estonian repository",
+      "url": "https://github.com/taltechnlp/lm-eval-harness-tasks-estonian/"
+    },
+    {
+      "title": "TalTechNLP: inflection_et dataset",
+      "url": "https://huggingface.co/datasets/TalTechNLP/inflection_et"
+    }
+  ]
+}

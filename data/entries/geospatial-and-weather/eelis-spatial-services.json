@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "eelis-spatial-services",
+  "name": "EELIS public spatial data services",
+  "name_et": "EELIS-e avalikud ruumiandmeteenused",
+  "org": "Estonian Environment Agency, Ministry of Climate",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-05-27",
+  "checked": "2026-12-14",
+  "url": "https://keskkonnaportaal.ee/et/avaandmed/geoserver",
+  "description": "Public nature and water layers of the Estonian Nature Information System through WMS and WFS.",
+  "evidence": "The GeoServer guide updated on 27 May 2026 publishes the EELIS service address and a sample GeoJSON request for springs. A WFS 2.0.0 service description returned XML.",
+  "access": "Public layers are free to use, and restricted data is not exposed. The data owner of each layer must be credited. Without special terms, CC BY 4.0 applies with attribution to the Ministry of Climate.",
+  "license": "CC BY 4.0 unless a map layer has special terms",
+  "formats": [
+    "WMS",
+    "WFS",
+    "SHP",
+    "GeoJSON",
+    "TAB"
+  ],
+  "endpoints": [
+    {
+      "type": "WFS",
+      "url": "https://gsavalik.envir.ee/geoserver/eelis/ows?service=WFS&version=2.0.0&request=GetCapabilities"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Estonian Environment Agency: GeoServer guide",
+      "url": "https://keskkonnaportaal.ee/et/avaandmed/geoserver"
+    }
+  ]
+}

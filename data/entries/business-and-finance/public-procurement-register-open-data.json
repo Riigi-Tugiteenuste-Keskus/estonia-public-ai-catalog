@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "public-procurement-register-open-data",
+  "name": "Public Procurement Register open data",
+  "name_et": "Riigihangete registri avaandmed",
+  "org": "State Shared Service Centre (RTK)",
+  "kind": "data",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-12-01",
+  "checked": "2026-12-14",
+  "url": "https://andmed.eesti.ee/datasets/riigihangete-register",
+  "description": "Data on procurements, contracts, disputes and procurement plans, with monthly XML exports of contract notices and contract award notices.",
+  "evidence": "The data portal record was updated on 1 December 2026 and described daily updates. Export requests for November 2026 returned HTTP 200 with the XML files HT_2026_11.xml and HLST_2026_11.xml.",
+  "access": "Public search and the checked XML exports needed no login. The terms of use updated on 23 November 2026 set CC BY-SA 4.0 for published materials, but rights in materials of users and third parties must be assessed separately. Limits on automated use do not apply to open data, but do apply to other register requests.",
+  "license": "CC BY-SA 4.0",
+  "formats": [
+    "XML"
+  ],
+  "endpoints": [
+    {
+      "type": "API",
+      "url": "https://riigihanked.riik.ee/rhr/api/public/v1/opendata/notice/2026/month/11/xml"
+    },
+    {
+      "type": "API",
+      "url": "https://riigihanked.riik.ee/rhr/api/public/v1/opendata/notice_award/2026/month/11/xml"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Estonian data portal: Public Procurement Register",
+      "url": "https://andmed.eesti.ee/datasets/riigihangete-register"
+    },
+    {
+      "title": "RTK: Public Procurement Register terms of use",
+      "url": "https://rtk.ee/riigihangete-korraldamine/registri-haldamine/rhr-kasutustingimused"
+    },
+    {
+      "title": "Public Procurement Register: public application script with export paths",
+      "url": "https://riigihanked.riik.ee/rhr-web/scripts/scripts.c4a99fd3.js"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "photo-monitoring",
+  "name": "Photo monitoring",
+  "name_et": "Fotoseire",
+  "org": "Agricultural Registers and Information Board (PRIA)",
+  "kind": "ai",
+  "scope": "state",
+  "status": "operational",
+  "date": "2026-04-09",
+  "checked": "2026-12-14",
+  "url": "https://www.pria.ee/infokeskus/pinnaseiresusteem",
+  "description": "AI checks geotagged photos taken with the Iva app for compliance with agricultural support requirements.",
+  "evidence": "The PRIA guide updated on 9 April 2026 confirms that photo monitoring was introduced in 2025. AI checks incoming photos, and a PRIA officer reviews those where compliance cannot be determined.",
+  "access": "Applicants take the required photos with the Iva app, which records time and location. Photos are mandatory for some additional support activities, and an on-site check may follow.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "PRIA: area monitoring system and photo monitoring",
+      "url": "https://www.pria.ee/infokeskus/pinnaseiresusteem"
+    }
+  ]
+}

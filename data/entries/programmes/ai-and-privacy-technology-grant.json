@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schema/entry.schema.json",
+  "id": "ai-and-privacy-technology-grant",
+  "name": "Grant for AI solutions and privacy-enhancing technologies",
+  "name_et": "Tehisarulahenduste ja privaatsuskaitse tehnoloogiate toetus",
+  "org": "Ministry of Justice and Digital Affairs",
+  "kind": "programme",
+  "scope": "public",
+  "status": "operational",
+  "date": "2026-06-04",
+  "checked": "2026-12-14",
+  "url": "https://www.justdigi.ee/digi-side-ja-kuber/tehisaru/tehisarulahenduste-privaatsuskaitse-toetus",
+  "description": "Two million euro measure for applied research, testing and experimental development of AI and privacy protection in the public sector.",
+  "evidence": "According to the launch notice of 4 June 2026, the call opened on 17 June and activities must end by 31 October 2027. The official page now reports that the budget is used up and names nine funded projects, which does not prove their completion.",
+  "access": "The call is exhausted and accepts no new applications. Grants were 60,000 to 1,000,000 euros per project with 15% co-financing. Supported products must be open source, but the general notice sets no specific licence.",
+  "license": null,
+  "formats": [],
+  "endpoints": [],
+  "sources": [
+    {
+      "title": "Ministry of Justice and Digital Affairs: Grant for AI solutions and privacy-enhancing technologies",
+      "url": "https://www.justdigi.ee/digi-side-ja-kuber/tehisaru/tehisarulahenduste-privaatsuskaitse-toetus"
+    },
+    {
+      "title": "Ministry of Justice and Digital Affairs: Several million euros for AI adoption in public institutions and municipalities",
+      "url": "https://www.justdigi.ee/uudised/justiits-ja-digiministeerium-suunab-mitu-miljonit-eurot-tehisaru-kasutuselevotuks"
+    }
+  ]
+}
