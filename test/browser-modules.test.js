@@ -89,6 +89,11 @@ test('addresses are encoded as the schema expects', () => {
 test('the last word of a link is found without cutting a tag', () => {
   assert.deepEqual(splitLastWord('Open data (CSV)'), ['Open data ', '(CSV)']);
   assert.deepEqual(splitLastWord('see <code>a b</code>'), ['see <code>a b</code>', '']);
+  for (let length = 8; length < 20; length += 1) {
+    const [start, end] = splitLastWord(`https://example.org/?a=1&amp;b=${'1'.repeat(length)}`);
+    assert.doesNotMatch(start, /&[a-z]*$/, `${start} | ${end}`);
+    assert.doesNotMatch(end, /^[a-z]*;/, `${start} | ${end}`);
+  }
   assert.equal(splitLastWord(`https://example.org/${'x'.repeat(50)}`)[1].length, 16);
 });
 

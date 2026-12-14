@@ -140,14 +140,9 @@ function search({ q, ...values }) {
 const pagePainted = () => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve)));
 
 async function loadIndex() {
-  try {
-    const response = await fetch(list.dataset.index);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return await response.json();
-  } catch (error) {
-    count.textContent = 'The register could not be loaded. Reload the page to try again.';
-    throw error;
-  }
+  const response = await fetch(list.dataset.index);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
 }
 
 more.addEventListener('click', () => {
@@ -161,7 +156,13 @@ async function start() {
   if (location.search) list.replaceChildren();
   else await pagePainted();
 
-  index = await loadIndex();
+  try {
+    index = await loadIndex();
+  } catch (error) {
+    count.textContent = 'The register could not be loaded. Reload the page to try again.';
+    console.error(error);
+    return;
+  }
   texts = index.rows.map((row) =>
     normalize([row[TITLE], row[ALTERNATIVE], row[IDENTIFIER], row[TEXT], ...facetValues(row)].join(' ')),
   );

@@ -2,6 +2,12 @@
 
 Changes to the structure of the data, the site and the registers. Changes to single entries are in the commit history.
 
+## 1.1.1 - 2026-12-14
+
+- Links to other sites keep characters such as "&" whole when the text is a long address.
+- The local preview sends compressed files only to programs that ask for them.
+- A character that does not exist in the export of the data portal no longer stops a refresh.
+
 ## 1.1.0 - 2026-12-14
 
 - The site is built to meet WCAG 2.2 level AAA, with stronger contrast, larger areas for links and buttons, shorter lines and more space. A new page names the known limits.

@@ -10,11 +10,11 @@ export const NEW_TAB_HINT = ' (opens in a new tab)';
  * Splits the text of a link before its last word. The word stays on one line with the icon of external links.
  * Of a very long word, only the end does.
  *
- * @param {string} text Plain text, or HTML of which no tag is cut.
+ * @param {string} text Plain text, or HTML of which no tag and no character reference is cut.
  * @returns {[string, string]}
  */
 export function splitLastWord(text) {
-  const [end] = text.match(/[^\s<>]{0,16}$/);
+  const [end] = text.match(/(?:&[a-z0-9#]+;|[^\s<>]){0,16}$/i);
   return [text.slice(0, text.length - end.length), end];
 }
 

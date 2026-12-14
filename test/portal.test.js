@@ -62,7 +62,7 @@ test('entities are decoded once', () => {
   assert.equal(record.distributions[0].url, 'https://example.org/?q=&quot;a&quot;&amp;b=1');
   assert.equal(parseExport(EXPORT.replace('a.csv', 'a &lt; b'))[0].distributions[0].title, 'a &lt; b');
   const title = (xml) => parseExport(EXPORT.replace('<![CDATA[a.csv]]>', xml))[0].distributions[0].title;
-  assert.equal(title('a &lt; &#228;&#xE4; &#12ab;'), 'a < ää &#12ab;');
+  assert.equal(title('a &lt; &#228;&#xE4; &#12ab; &#x110000;'), 'a < ää &#12ab; &#x110000;');
   assert.equal(title('<![CDATA[a]]]]><![CDATA[> &amp;]]>'), 'a]]> &amp;');
 });
 

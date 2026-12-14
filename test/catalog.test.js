@@ -98,6 +98,7 @@ test('addresses lead to public hosts and hold no passwords', () => {
     ['http://[::1]/', 'must lead to a public host'],
     ['http://printer.local/', 'must lead to a public host'],
     ['http://localhost/', 'must lead to a public host'],
+    ['http://.ee/', 'must lead to a public host'],
   ]) {
     assert.deepEqual(problemsOf({ url }), [`url: ${problem}`]);
     assert.deepEqual(problemsOf({ sources: [{ title: 'Sample', url }] }), [`sources.0.url: ${problem}`]);
