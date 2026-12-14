@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+*.png binary
+*.woff2 binary
+
+# Collapsed in pull requests, because they are built from other files or taken from other registers.
+catalog/** linguist-generated
+data/registers/** linguist-generated
+package-lock.json linguist-generated
