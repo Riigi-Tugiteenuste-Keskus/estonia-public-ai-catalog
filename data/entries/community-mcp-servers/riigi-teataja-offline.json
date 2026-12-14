@@ -9,9 +9,9 @@
   "date": "2026-09-15",
   "checked": "2026-12-14",
   "url": "https://github.com/HeaNimi/riigiteataja-offline",
-  "description": "Searches a local copy of the Riigi Teataja XML archive and gives acts and single sections to an AI client without a network connection.",
+  "description": "Searches a local copy of the Riigi Teataja XML archive and gives acts and single sections to an AI client without an internet connection.",
   "evidence": "The README documents a web application with four MCP tools over a full-text index in SQLite. The code was published on 15 September 2026 and has not changed since. Riigi Teataja is not the publisher.",
-  "access": "Public source code for the user's own computer, with Docker or Node.js 22. The user adds the XML archive, or lets the application download it. The addresses that import and delete the data ask for no sign-in, so the server should not be open to the internet.",
+  "access": "Public source code for the user's own computer, with Docker or Node.js 22. The user adds a ZIP file of the XML archive, or sets an address for the download. The default address gave a web page and no archive on 14 December 2026. The program reads the whole file into memory, which Node.js allows only up to 2 GiB, and the Estonian files of 2025 and 2026 are larger. The addresses that import and delete the data ask for no sign-in, so the server should not be open to the internet.",
   "license": null,
   "formats": [
     "XML",
@@ -23,6 +23,10 @@
     {
       "title": "HeaNimi: riigiteataja-offline README",
       "url": "https://github.com/HeaNimi/riigiteataja-offline"
+    },
+    {
+      "title": "Riigi Teataja: files of the XML archive",
+      "url": "https://www.riigiteataja.ee/avaandmed/ERT/"
     }
   ]
 }

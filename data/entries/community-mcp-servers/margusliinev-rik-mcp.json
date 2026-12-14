@@ -11,12 +11,13 @@
   "url": "https://github.com/margusliinev/rik-mcp",
   "description": "Lets an AI client query companies, people in company roles, owners and annual reports from e-Business Register open data in a local database.",
   "evidence": "The README documents nine tools and the import of general data, roles, shareholders, beneficial owners and annual reports. The code was last changed on 24 August 2026. RIK is not the publisher.",
-  "access": "Public source code for the user's own computer or server, with Bun, Docker and PostgreSQL. The user downloads the files from RIK and imports them again to refresh the data. The files name people, so their use must follow the GDPR. RIK's page says that beneficial owner data is no longer published from 10 July 2026, but the file was still updated on 14 December 2026.",
+  "access": "Public source code for the user's own computer, with Bun, Docker and PostgreSQL. The server answers only at the address localhost. The user downloads the files from RIK. The import only adds rows, so a refresh needs an empty database and a full import. The files name people, so their use must follow the GDPR. RIK's page says that beneficial owner data is not published from 10 July 2026, but the Ministry of Finance postponed the change, and the file was updated on 14 December 2026.",
   "license": "MIT (code)",
   "formats": [
     "XML",
     "CSV",
-    "PostgreSQL"
+    "PostgreSQL",
+    "Streamable HTTP"
   ],
   "endpoints": [],
   "sources": [
@@ -27,6 +28,10 @@
     {
       "title": "RIK: download files and notices",
       "url": "https://avaandmed.ariregister.rik.ee/et/avaandmete-allalaadimine"
+    },
+    {
+      "title": "Ministry of Finance: New access rules for beneficial owner data start later than planned",
+      "url": "https://www.fin.ee/uudised/tegelike-kasusaajate-andmetele-ligipaasu-uus-kord-joustub-kavandatust-hiljem"
     }
   ]
 }

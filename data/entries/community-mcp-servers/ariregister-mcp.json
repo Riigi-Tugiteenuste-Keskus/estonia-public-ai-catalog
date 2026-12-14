@@ -11,7 +11,7 @@
   "url": "https://github.com/aanndryyyy/ariregister-mcp",
   "description": "Looks up Estonian companies, representation rights, annual reports and e-invoice readiness through the official services of the e-Business Register.",
   "evidence": "The README documents twelve read-only tools over the company search, the REST API and the XML service of RIK. The code was first published on 10 November 2026 and last changed on 13 December 2026. RIK is not the publisher.",
-  "access": "Runs on the user's computer with Node.js 20 or newer. Company search and the e-invoice check need no account. The other tools need a contract with RIK, and an API key or the user name of the XML service. Data on beneficial owners is given only to those with a legal basis, and RIK logs each query.",
+  "access": "Runs on the user's computer with Node.js 20 or newer. Company search and the e-invoice check need no account. Six tools need an API key, and four need the user name and password of the XML service. Both need a contract with RIK, which is free when it covers only the API services. RIK's description says that the API checks the right to see beneficial owners and logs each query.",
   "license": "MIT (code)",
   "formats": [
     "JSON",
@@ -25,8 +25,12 @@
       "url": "https://github.com/aanndryyyy/ariregister-mcp"
     },
     {
-      "title": "RIK: Introduction of API services",
+      "title": "RIK: Introduction to API Services",
       "url": "https://avaandmed.ariregister.rik.ee/en/open-data-api/introduction-api-services"
+    },
+    {
+      "title": "RIK: Beneficial owners in the REST API",
+      "url": "https://avaandmed.ariregister.rik.ee/en/business-registry-rest-api/beneficial-owner"
     }
   ]
 }

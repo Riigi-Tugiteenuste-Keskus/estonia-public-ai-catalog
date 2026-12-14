@@ -11,7 +11,7 @@
   "url": "https://ted-mcp.eu/",
   "description": "Searches EU public procurement notices of all member states, including Estonia, by keyword, sector code, country, value and deadline.",
   "evidence": "The public server answered an MCP initialize request with HTTP 200 on 14 December 2026 and listed 19 tools over data of Tenders Electronic Daily (TED). The site states that the service is independent and not an official service of the European Union. The maintainer of this catalog is one of the people behind it.",
-  "access": "Searching and reading notices is free, without an account or a key. Buyer profiles, market analytics, saved projects and AI tools need a paid riigihanked.eu subscription and sign-in with OAuth. TED mainly carries notices above the EU thresholds, so most smaller Estonian procurements are only in the national register.",
+  "access": "Searching and reading notices is free, without an account or a key. Buyer profiles, market analytics, legal basis, saved projects and AI tools need a paid riigihanked.eu subscription and sign-in with OAuth. The keyword search reads only the titles of notices. TED mainly carries notices above the EU thresholds, so most smaller Estonian procurements are only in the national register.",
   "license": "Reuse under Commission Decision 2011/833/EU (notices)",
   "formats": [
     "Streamable HTTP",

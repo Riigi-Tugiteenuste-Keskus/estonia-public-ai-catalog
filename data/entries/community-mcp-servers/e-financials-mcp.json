@@ -5,21 +5,28 @@
   "org": "Werkstatt OÜ",
   "kind": "mcp",
   "scope": "community",
-  "status": "documented",
+  "status": "operational",
   "date": "2026-12-02",
   "checked": "2026-12-14",
   "url": "https://github.com/werkstatt-jasper/e-financials-mcp",
   "description": "Connects an AI client to a company's accounts in RIK's e-arveldaja (e-Financials) to read and post invoices, bank transactions and journals.",
-  "evidence": "The README documents 101 tools over the e-Financials API of RIK. The code was last changed on 2 December 2026. The provider also offers a hosted version, where 49 of 100 tools only read data. RIK is not the publisher.",
+  "evidence": "The README documents 101 tools over the e-Financials API of RIK. The code was last changed on 2 December 2026. The provider also runs a hosted version, where 49 of 100 tools only read data. Its address answered an MCP initialize request on 14 December 2026 with HTTP 401 and asked for sign-in. RIK is not the publisher.",
   "access": "Runs on the user's computer, or as a hosted service at werkzeug.ee. It needs an API permit that the company creates in e-Financials for a set IP address. The tools can create, change, confirm and delete accounting data. On the hosted service reading is free, and writing is part of a paid plan.",
   "license": "MIT (code)",
   "formats": [
     "JSON",
     "XML",
     "PDF",
-    "CAMT.053"
+    "CSV",
+    "CAMT.053",
+    "Streamable HTTP"
   ],
-  "endpoints": [],
+  "endpoints": [
+    {
+      "type": "MCP",
+      "url": "https://werkzeug.ee/mcp"
+    }
+  ],
   "sources": [
     {
       "title": "Werkstatt OÜ: e-financials-mcp README",
@@ -28,6 +35,10 @@
     {
       "title": "Werkstatt OÜ: e-arveldaja MCP server",
       "url": "https://werkzeug.ee/e-arveldaja-mcp/"
+    },
+    {
+      "title": "Werkstatt OÜ: Setup guide",
+      "url": "https://werkzeug.ee/docs/"
     },
     {
       "title": "RIK: e-Financials API documentation",

@@ -5,13 +5,13 @@
   "org": "Leo-Martin Pala",
   "kind": "mcp",
   "scope": "community",
-  "status": "development",
+  "status": "documented",
   "date": "2026-12-06",
   "checked": "2026-12-14",
   "url": "https://github.com/south-estonian-nlp/south-estonian-mcp",
   "description": "Gives AI clients dictionaries, text collections, parallel texts and proofing tools for Võro, Seto, Mulgi and other South Estonian varieties.",
   "evidence": "The data release of 6 December 2026 has 95,180 dictionary entries, 278,251 text units and 87,914 parallel pairs. The sources include the University of Tartu, TartuNLP, the Institute of the Estonian Language and DIGAR. The README calls the project pre-1.0. Its earlier name was Võro MCP.",
-  "access": "Runs on the user's computer with Python 3.11 or newer, without a key. The default data is only for non-commercial use, and an older release without this limit is available. The translation tool can send text to the Neurotõlge service of TartuNLP.",
+  "access": "Runs on the user's computer with Python 3.11 or newer, without a key. The default data is only for non-commercial use, and the reuse terms of its texts from 25 websites are unknown. An older release without these texts and this limit is available. The translation tool can send text to the Neurotõlge service of TartuNLP.",
   "license": "MIT (code), separate terms for the data",
   "formats": [],
   "endpoints": [],
@@ -23,6 +23,10 @@
     {
       "title": "South Estonian MCP: terms of the data",
       "url": "https://github.com/south-estonian-nlp/south-estonian-mcp/blob/main/NOTICE.md"
+    },
+    {
+      "title": "South Estonian MCP: audit of the data",
+      "url": "https://github.com/south-estonian-nlp/south-estonian-mcp/blob/main/docs/public-data-audit.md"
     }
   ]
 }

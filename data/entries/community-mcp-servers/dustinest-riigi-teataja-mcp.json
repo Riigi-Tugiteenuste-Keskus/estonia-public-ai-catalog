@@ -2,7 +2,7 @@
   "$schema": "../../../schema/entry.schema.json",
   "id": "dustinest-riigi-teataja-mcp",
   "name": "Riigi Teataja MCP by dustinest",
-  "org": "dustinest",
+  "org": "Margus Rebane",
   "kind": "mcp",
   "scope": "community",
   "status": "documented",
@@ -17,7 +17,7 @@
   "endpoints": [],
   "sources": [
     {
-      "title": "dustinest: riigiteataja_ee_ai_mcp repository",
+      "title": "Margus Rebane: riigiteataja_ee_ai_mcp repository",
       "url": "https://github.com/dustinest/riigiteataja_ee_ai_mcp"
     }
   ]

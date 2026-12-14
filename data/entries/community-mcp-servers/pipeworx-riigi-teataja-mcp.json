@@ -5,15 +5,17 @@
   "org": "Pipeworx",
   "kind": "mcp",
   "scope": "community",
-  "status": "documented",
+  "status": "operational",
   "date": "2026-11-15",
   "checked": "2026-12-14",
   "url": "https://github.com/pipeworx-io/mcp-estonia-law",
   "description": "Finds Estonian legal acts by title or abbreviation and returns their consolidated text, whole or one section at a time.",
   "evidence": "The developer calls the interface independent and unofficial. The gateway address answered an MCP initialize request with HTTP 200 on 14 December 2026, and listed two tools for Estonian law and five shared ones.",
-  "access": "Requests pass through the Pipeworx gateway. The README gives a limit of 50 requests a day without a key and 200 with a free account. The shared tools use sources outside Estonia.",
+  "access": "Requests pass through the Pipeworx gateway. The limit is 50 requests a day without a key and 200 with a free account, and use beyond that is paid. The shared tools reach sources of many countries, including the e-Business Register.",
   "license": "MIT (adapter code)",
-  "formats": [],
+  "formats": [
+    "Streamable HTTP"
+  ],
   "endpoints": [
     {
       "type": "MCP",
@@ -24,6 +26,10 @@
     {
       "title": "Pipeworx: mcp-estonia-law repository",
       "url": "https://github.com/pipeworx-io/mcp-estonia-law"
+    },
+    {
+      "title": "Pipeworx: Pricing",
+      "url": "https://pipeworx.io/pricing"
     }
   ]
 }

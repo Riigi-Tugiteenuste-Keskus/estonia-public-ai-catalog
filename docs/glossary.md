@@ -45,7 +45,7 @@ This page explains the words and short forms of the catalog in plain words. The 
 | --- | --- | --- |
 | AI | Artificial intelligence | Programs that do tasks such as writing, or seeing what is in a picture. |
 | API | Application programming interface | Rules by which one program asks another for data or a task. |
-| GraphQL | Graph Query Language | A kind of API in which the program names the exact data that it wants. |
+| GraphQL | Graph Query Language | A query language for APIs, in which the program names the exact data that it wants. |
 | HPC | High-performance computing | Work on very powerful computers. |
 | HTTP, HTTPS | Hypertext Transfer Protocol | Rules by which web pages and data are sent. HTTPS is the protected form. |
 | IP address | Internet Protocol address | The number of a device on the internet. |
@@ -104,6 +104,7 @@ This page explains the words and short forms of the catalog in plain words. The 
 | WMS, WMTS | Web Map Service, Web Map Tile Service | Services that give pictures of maps, whole or in small tiles. |
 | XML | Extensible Markup Language | Data as text with named parts. |
 | YAML | YAML Ain't Markup Language | Text that holds the settings of a program. |
+| Z39.50 | Name of a standard | An older way for programs to search library catalogs. |
 | ZIP | Name of a file type | One file that packs several files together. |
 
 ## Licences and law
@@ -146,7 +147,7 @@ This page explains the words and short forms of the catalog in plain words. The 
 | EELIS | Estonian Nature Information System |
 | EHIS | Estonian Education Information System |
 | EMS | Estonian Subject Thesaurus, a list of terms for describing works in libraries |
-| ESTER | Shared catalog of Estonian libraries |
+| ESTER | Shared catalog of the largest Estonian libraries |
 | ETAK | Estonian Topographic Database, the base data of maps |
 | KAIA | File store of the environmental portal |
 | KeTa | Research infrastructure for language data |
@@ -168,7 +169,7 @@ This page explains the words and short forms of the catalog in plain words. The 
 | DIGIT | Department of the European Commission for digital services |
 | EDIH | European Digital Innovation Hub, a centre that advises companies on digital technology |
 | EU, EUR | European Union, and the euro |
-| HUDOC | Database of judgments of the European Court of Human Rights |
+| HUDOC | Database of the case law of the European Court of Human Rights |
 | HVD | High-value dataset |
 | ITB | Interoperability Test Bed of the European Commission |
 | ITS-NAP | National access point for transport data |

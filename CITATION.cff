@@ -6,7 +6,7 @@ abstract: Structured catalog of MCP servers, AI agents, open-data APIs and AI pr
 authors:
   - family-names: Laigna
     given-names: Alvar
-version: 1.2.0
+version: 1.2.1
 date-released: 2026-12-14
 license: MIT
 url: https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/

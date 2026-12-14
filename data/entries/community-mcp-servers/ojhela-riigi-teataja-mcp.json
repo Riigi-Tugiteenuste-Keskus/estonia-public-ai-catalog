@@ -10,12 +10,13 @@
   "checked": "2026-12-14",
   "url": "https://github.com/OJHela/riigiteataja-mcp",
   "description": "Reads the metadata and full text of a legal act in Riigi Teataja, the Estonian State Gazette, by its identifier or web address.",
-  "evidence": "The README documents two tools and says that the server has not been deployed. The code was last changed on 1 September 2026. The developer left out court decisions, because the site asks robots not to collect them. Riigi Teataja is not the publisher.",
-  "access": "Public source code for the user's own computer or server, with Python 3.12 and without a key. It cannot search by topic, so the user has to know the act. Texts are cut to 6000 characters, unless the request names a search word or a higher limit.",
+  "evidence": "The README documents two tools and says that the server has not been deployed. The code was last changed on 1 September 2026. The developer left out court decisions, because the search parameters could not be found out and the site asks robots not to collect them. Riigi Teataja is not the publisher.",
+  "access": "Public source code for the user's own computer or server, with Python 3.12 and without a key. It cannot search by topic or title, so the user needs the identifier or the link of the act. Texts are cut to 6000 characters, unless the request sets another limit. With a search word, the extract is taken around the first match.",
   "license": null,
   "formats": [
     "JSON",
-    "HTML"
+    "HTML",
+    "Streamable HTTP"
   ],
   "endpoints": [],
   "sources": [

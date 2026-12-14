@@ -6,19 +6,28 @@
   "kind": "ai",
   "scope": "community",
   "status": "documented",
-  "date": null,
+  "date": "2026-09-23",
   "checked": "2026-12-14",
   "url": "https://kivilaid.ee/projects/hangete-radar",
   "description": "Commercial service that searches Estonian procurements, summarises their documents with AI and sends alerts on matching ones.",
-  "evidence": "The developer's page describes data taken from the Public Procurement Register, summaries in Estonian written by a language model, and analysis of buyers and competitors. The page gives no date.",
-  "access": "The developer's page links to the service. Use needs an account, and after a 14-day trial a paid plan.",
+  "evidence": "The developer's page, last changed on 23 September 2026, describes data taken from the Public Procurement Register, summaries in Estonian written by a language model, and analysis of buyers and competitors.",
+  "access": "Use needs an account. The site offers a 14-day trial and two paid plans.",
   "license": null,
   "formats": [],
-  "endpoints": [],
+  "endpoints": [
+    {
+      "type": "Web app",
+      "url": "https://hanked.vercel.app/"
+    }
+  ],
   "sources": [
     {
       "title": "Ando Kivilaid: Hangete Radar",
       "url": "https://kivilaid.ee/projects/hangete-radar"
+    },
+    {
+      "title": "Hangete Radar: home page",
+      "url": "https://hanked.vercel.app/"
     }
   ]
 }

@@ -5,7 +5,7 @@
   "org": "Pipeworx",
   "kind": "mcp",
   "scope": "community",
-  "status": "documented",
+  "status": "operational",
   "date": null,
   "checked": "2026-12-14",
   "url": "https://github.com/pipeworx-io/mcp-stat-ee",
@@ -13,7 +13,9 @@
   "evidence": "The developer calls the interface independent and unofficial. The gateway address answered an MCP initialize request with HTTP 200 on 14 December 2026.",
   "access": "Requests pass through the Pipeworx gateway. The first calls work without a key, while further use may need a provider key and may be paid.",
   "license": "MIT (adapter code)",
-  "formats": [],
+  "formats": [
+    "Streamable HTTP"
+  ],
   "endpoints": [
     {
       "type": "MCP",

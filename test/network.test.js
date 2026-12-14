@@ -97,6 +97,10 @@ test('links are sorted into working, refused and broken ones', async () => {
     state: 'broken',
     detail: 'ENOTFOUND',
   });
+  mock.restoreAll();
+
+  answerWith(Object.assign(new TypeError('fetch failed'), { cause: new Error('redirect count exceeded') }));
+  assert.equal((await checkLink('https://example.org/', NO_WAIT)).state, 'refused');
 });
 
 test('an MCP server gets the first message of a client, because it has no page', async () => {

@@ -2,6 +2,12 @@
 
 Changes to the structure of the data, the site and the registers. Changes to single entries are in the commit history.
 
+## 1.2.1 - 2026-12-14
+
+- The entries added in 1.2.0 were compared with their sources a second time, also with the source code. They say more about limits, personal data and what is paid.
+- The Pipeworx adapters have the stage "In use", like the other MCP servers that answered when they were checked.
+- The link check accepts sites that answer only after they have set a cookie.
+
 ## 1.2.0 - 2026-12-14
 
 - Agent skills have a type and a topic of their own.

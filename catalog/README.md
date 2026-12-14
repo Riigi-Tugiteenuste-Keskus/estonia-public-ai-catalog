@@ -24,7 +24,7 @@
 - [@estonia-ai-kit/open-data-mcp-server](https://github.com/stefanoamorelli/estonia-ai-kit/tree/main/mcp/open-data) - Connects an AI client to the Statistics Estonia database to browse tables and query population or economic data with filters.
 - [@estonia-ai-kit/rik-mcp-server](https://github.com/stefanoamorelli/estonia-ai-kit/tree/main/mcp/rik) - Lets an AI agent search Estonian companies by name, registry code or address and query board members and register statistics in a local database.
 - [Ansvar MCP servers for Estonia](https://github.com/Ansvar-Systems/Estonian-law-mcp) - Four MCP servers over Estonian legislation and over decisions and guidance on data protection, cybersecurity and competition.
-- [Ärikratt MCP](https://arikratt.ee/et/mcp) - Gives AI clients public data on Estonian companies, such as taxes, tax debt, annual reports, state aid, permits, open grant calls and procurements.
+- [Ärikratt MCP](https://arikratt.ee/et/mcp) - Gives AI clients public data on Estonian companies, taxes, grants and procurements, and extracts from legislation, statistics, the land cadastre and other registers.
 - [ariregister-mcp](https://github.com/aanndryyyy/ariregister-mcp) - Looks up Estonian companies, representation rights, annual reports and e-invoice readiness through the official services of the e-Business Register.
 - [Dokumendiregister MCP](https://dokumendiregister.ee/mcp) - Searches the public document registers of Estonian authorities in one place, reads the text of files and lists the documents that name a company.
 - [e-arveldaja MCP server](https://github.com/iseppo/e-arveldaja-mcp) - Connects an AI client to the RIK e-arveldaja (e-Financials) REST API to process invoices, bank transactions and accounting entries.
@@ -41,7 +41,7 @@
 - [Riigi Teataja MCP adapter by Pipeworx](https://github.com/pipeworx-io/mcp-estonia-law) - Finds Estonian legal acts by title or abbreviation and returns their consolidated text, whole or one section at a time.
 - [Riigi Teataja MCP by dustinest](https://github.com/dustinest/riigiteataja_ee_ai_mcp) - Read-only MCP server for full-text search of Estonian legislation and retrieval of a single legal act.
 - [Riigi Teataja MCP by OJHela](https://github.com/OJHela/riigiteataja-mcp) - Reads the metadata and full text of a legal act in Riigi Teataja, the Estonian State Gazette, by its identifier or web address.
-- [Riigi Teataja Offline](https://github.com/HeaNimi/riigiteataja-offline) - Searches a local copy of the Riigi Teataja XML archive and gives acts and single sections to an AI client without a network connection.
+- [Riigi Teataja Offline](https://github.com/HeaNimi/riigiteataja-offline) - Searches a local copy of the Riigi Teataja XML archive and gives acts and single sections to an AI client without an internet connection.
 - [Riigikogu MCP adapter by Pipeworx](https://github.com/pipeworx-io/mcp-riigikogu-ee) - Finds members of the Riigikogu (Estonian parliament), parliamentary groups and roll-call voting results.
 - [RIK MCP by Margus Liinev](https://github.com/margusliinev/rik-mcp) - Lets an AI client query companies, people in company roles, owners and annual reports from e-Business Register open data in a local database.
 - [South Estonian MCP](https://github.com/south-estonian-nlp/south-estonian-mcp) - Gives AI clients dictionaries, text collections, parallel texts and proofing tools for Võro, Seto, Mulgi and other South Estonian varieties.
@@ -50,7 +50,7 @@
 
 ## [Agent skills](agent-skills.md)
 
-- [ESTER library search skill](https://github.com/taivop/marketplace/tree/master/skills/ester) - Teaches an AI agent to find books in ESTER, the shared catalog of Estonian libraries, and to see which branch has a copy on the shelf.
+- [ESTER library search skill](https://github.com/taivop/marketplace/tree/master/skills/ester) - Teaches an AI agent to find books in ESTER, the shared catalog of the largest Estonian libraries, and to see which branch has a copy on the shelf.
 - [estonia-skills](https://github.com/dmihhailov/estonia-skills) - Eight guides with which an AI agent explains Estonian services, such as tax returns, identity documents, residence, benefits and driving licences.
 - [Estonian newspaper archive skill](https://github.com/taivop/marketplace/tree/master/skills/estonian-newspaper-archive) - Teaches an AI agent to search DIGAR Estonian Articles, the newspaper archive of the National Library, and to read texts, clippings and whole issues.
 - [Kodaniku Kratt](https://kratt.taivo.ai/) - Instructions with which a person's own AI agent answers questions from Estonian registers and legislation and names the source of each fact.
