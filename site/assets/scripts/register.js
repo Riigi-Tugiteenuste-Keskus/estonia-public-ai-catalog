@@ -22,7 +22,6 @@ const empty = document.querySelector('#no-results');
 
 const number = new Intl.NumberFormat('en-GB');
 
-/** Index of the register, or null until it has been loaded. */
 let index = null;
 
 /** Searchable text of every row, in the order of the rows. */
@@ -45,7 +44,6 @@ function element(tag, className, text) {
 const facetValues = (row) =>
   index.facets.flatMap((facet, position) => row[FACETS + position].map((value) => facet.values[value]));
 
-/** Adds a button that copies the identifier, in registers that have one. */
 function addCopyButton(item, row) {
   if (!index.copyId) return;
   const copy = element('button', 'record__copy', 'Copy ID');

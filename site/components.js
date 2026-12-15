@@ -6,11 +6,30 @@ import { html, raw } from './html.js';
 const hostsOf = ({ url, endpoints }) =>
   new Set([url, ...endpoints.map((endpoint) => endpoint.url)].map((address) => new URL(address).hostname));
 
-/** Words that the search on the catalog page looks at, besides the visible text of a card. */
+/**
+ * Filters of the catalog page for MCP servers. The names are used in addresses, and the labels
+ * continue the sentence "Only MCP servers that".
+ */
+export const MCP_TRAITS = {
+  'no-account': { label: 'work without an account', fits: ({ mcp }) => mcp.authentication !== 'required' },
+  'read-only': { label: 'only read data', fits: ({ mcp }) => mcp.operations === 'read' },
+  'self-hosted': { label: 'can run on your own server', fits: ({ mcp }) => mcp.deployment !== 'remote' },
+  'open-source': { label: 'are open source', fits: ({ mcp }) => mcp.source_code === 'open' },
+  official: { label: 'come from a public body', fits: ({ scope }) => scope !== 'community' },
+};
+
+const traitsOf = (entry) =>
+  Object.keys(MCP_TRAITS).filter((name) => entry.mcp && MCP_TRAITS[name].fits(entry));
+
+/** Names that mean the same as the one on the card, for the search on the catalog page. */
+const otherNames = (entry) => [entry.name_et, ...entry.name_keywords].filter(Boolean).join(' ');
+
+/** Words that the search on the catalog page looks at, besides the visible text and the other names. */
 const searchWords = (entry, taxonomy) =>
   [
     entry.id,
-    entry.name_et,
+    ...entry.keywords,
+    ...entry.source_names,
     taxonomy.sections[entry.section].label,
     taxonomy.scopes[entry.scope].label,
     ...entry.formats,
@@ -19,13 +38,12 @@ const searchWords = (entry, taxonomy) =>
     .filter(Boolean)
     .join(' ');
 
-/** Everything that the search can match, as one string. */
 export const searchText = (entry, taxonomy) =>
-  [entry.name, entry.org, entry.description, searchWords(entry, taxonomy)].join(' ');
+  [entry.name, entry.org, entry.description, otherNames(entry), searchWords(entry, taxonomy)].join(' ');
 
 /** @param {{ entry: import('../lib/catalog.js').Entry, taxonomy: object, root: string, level?: number }} props */
 export function entryCard({ entry, taxonomy, root, level = 3 }) {
-  return html`<li class="card" data-entry data-type="${entry.kind}" data-topic="${entry.section}" data-status="${entry.status}" data-scope="${entry.scope}" data-date="${entry.date ?? ''}" data-words="${searchWords(entry, taxonomy)}">
+  return html`<li class="card" data-entry="${entry.id}" data-type="${entry.kind}" data-topic="${entry.section}" data-status="${entry.status}" data-scope="${entry.scope}" data-date="${entry.date ?? ''}"${entry.mcp && html` data-traits="${traitsOf(entry).join(' ')}"`} data-connections="${entry.used_by.length + entry.parts.length}" data-names="${otherNames(entry)}" data-words="${searchWords(entry, taxonomy)}">
 <p class="card__kind">${taxonomy.kinds[entry.kind].label}</p>
 ${raw(`<h${level} class="card__title">`)}<a href="${root}catalog/${entry.id}/">${entry.name}</a>${raw(`</h${level}>`)}
 <p class="card__org">${entry.org}</p>

@@ -16,6 +16,9 @@
   "license": null,
   "formats": [],
   "endpoints": [],
+  "part_of": [
+    "eesti-ai-initiative"
+  ],
   "sources": [
     {
       "title": "Government Office: Eesti.ai 2026 summary, p. 15",

@@ -23,6 +23,10 @@
       "url": "https://riigikantselei.ee/sites/default/files/documents/2026-11/Rakendusaruanne_-_MTA_N%C3%A4rviv%C3%B5rgu_mudelitel_p%C3%B5hinev_riskianal%C3%BC%C3%BCs.pdf"
     }
   ],
+  "data_from": [
+    "annual-report-open-data",
+    "business-register-open-data"
+  ],
   "sources": [
     {
       "title": "Tax and Customs Board: Risk analysis implementation report",

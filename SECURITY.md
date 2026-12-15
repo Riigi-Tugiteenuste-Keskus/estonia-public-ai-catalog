@@ -14,4 +14,4 @@ The catalog only describes the services. Report a vulnerability in a service to 
 
 ## Using community MCP servers
 
-An MCP server can read what your AI client sends to it, and some servers can change data. Read the source code and the access notes of an entry before you connect a server that is not run by the data owner.
+An MCP server can read what your AI client sends to it, and some servers can change data. Read the source code and the access notes of an entry before you connect a server that is not run by the data owner. The [catalog page](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?type=mcp) can show only the servers that read data and change nothing, or the ones that can run on your own server.

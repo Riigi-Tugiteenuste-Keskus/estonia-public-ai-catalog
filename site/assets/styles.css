@@ -119,6 +119,10 @@ fieldset {
   border: 0;
 }
 
+legend {
+  padding: 0;
+}
+
 h1 {
   font-size: 3.5rem;
   font-weight: 600;
@@ -1015,17 +1019,44 @@ select {
 
 /* The padding of a link inside a line does not move the line, but it enlarges the area that reacts. */
 .sources a,
+.relations a,
 .record__title a {
   padding: 12px 0;
 }
 
-.sources li {
+.sources li,
+.relations li {
   padding: 10px 0;
 }
 
-.sources li > span {
+.sources li > span,
+.relations li > span {
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+.entry__main h3 {
+  margin-top: 20px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tools code {
+  display: block;
+  font-family: var(--font-code);
+  font-size: 0.8125rem;
+  padding: 4px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--canvas);
+  overflow-wrap: anywhere;
 }
 
 .entry__facts dl {
@@ -1109,6 +1140,7 @@ select {
 
 .prose a,
 .lead a,
+.relations a,
 .empty a {
   text-decoration: underline;
   text-decoration-thickness: 1px;

@@ -12,9 +12,19 @@
   "description": "Read-only MCP server for full-text search of Estonian legislation and retrieval of a single legal act.",
   "evidence": "The developer describes a remote server intended only for reading.",
   "access": "The code repository describes the interface. Riigi Teataja is not the publisher of this adapter.",
-  "license": null,
+  "license": "MIT (code)",
   "formats": [],
+  "mcp": {
+    "deployment": "self-hosted",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "open",
+    "price": "free"
+  },
   "endpoints": [],
+  "data_from": [
+    "riigi-teataja-search-api"
+  ],
   "sources": [
     {
       "title": "Margus Rebane: riigiteataja_ee_ai_mcp repository",

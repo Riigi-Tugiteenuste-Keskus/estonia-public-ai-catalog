@@ -36,7 +36,6 @@ async function copyToClipboard(text) {
   }
 }
 
-/** Copies text and confirms it on the button for a moment. */
 export async function copyText(text, button) {
   const result = await copyToClipboard(text);
   const { label = [...button.childNodes], timer } = confirming.get(button) ?? {};

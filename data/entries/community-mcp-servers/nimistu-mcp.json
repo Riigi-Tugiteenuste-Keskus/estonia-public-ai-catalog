@@ -12,20 +12,40 @@
   "description": "Read-only queries about Estonian companies, links between people and companies, business activities and trademarks.",
   "evidence": "The provider labels the interface a beta version and documents a Streamable HTTP connection. The server answered an MCP initialize request with HTTP 200 on 14 December 2026.",
   "access": "Read-only, without an API key. Requests go to the Nimistu service, not directly to RIK.",
-  "license": null,
+  "license": "MIT (documentation)",
   "formats": [
     "Streamable HTTP"
   ],
+  "mcp": {
+    "deployment": "remote",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "not-found",
+    "price": "free"
+  },
   "endpoints": [
     {
       "type": "MCP",
       "url": "https://nimistu.ee/api/mcp"
     }
   ],
+  "data_from": [
+    "annual-report-open-data",
+    "business-register-open-data",
+    "public-procurement-register-open-data",
+    "public-sector-payment-data",
+    "riigikogu-open-data-api",
+    "tax-debtors-list",
+    "taxes-turnover-employees"
+  ],
   "sources": [
     {
       "title": "Nimistu MTÜ: Nimistu MCP",
       "url": "https://nimistu.ee/mcp"
+    },
+    {
+      "title": "Nimistu MTÜ: nimistu-mcp README",
+      "url": "https://github.com/Nimistu/nimistu-mcp"
     }
   ]
 }

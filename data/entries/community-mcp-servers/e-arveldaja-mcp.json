@@ -6,19 +6,26 @@
   "kind": "mcp",
   "scope": "community",
   "status": "development",
-  "date": "2026-12-04",
+  "date": "2026-12-14",
   "checked": "2026-12-14",
   "url": "https://github.com/iseppo/e-arveldaja-mcp",
   "description": "Connects an AI client to the RIK e-arveldaja (e-Financials) REST API to process invoices, bank transactions and accounting entries.",
-  "evidence": "The changelog dates version 0.48.1 to 4 December 2026. The README calls the project an experimental, unofficial solution in active development and rules out any affiliation with or endorsement by RIK.",
-  "access": "Runs on the user's own computer through an MCP client with npx -y e-arveldaja-mcp. It needs e-arveldaja API access and an allowed IP address, and can read, create, change, confirm and delete data. The developer recommends starting in the demo environment and checking every operation.",
-  "license": null,
+  "evidence": "The changelog dates version 0.51.0 to 14 December 2026. The README calls the project an experimental, unofficial solution in active development and rules out any affiliation with or endorsement by RIK.",
+  "access": "Runs on the user's own computer through an MCP client with npx -y e-arveldaja-mcp. It needs e-arveldaja API access and an allowed IP address, and can read, create, change, confirm and delete data. The developer recommends starting in the demo environment and checking every operation. RIK charges a fee for e-arveldaja itself after the first year.",
+  "license": "Apache 2.0 (code)",
   "formats": [
     "JSON",
     "PDF",
     "CSV",
     "CAMT.053"
   ],
+  "mcp": {
+    "deployment": "self-hosted",
+    "authentication": "required",
+    "operations": "read-write",
+    "source_code": "open",
+    "price": "free"
+  },
   "endpoints": [],
   "sources": [
     {
@@ -28,6 +35,10 @@
     {
       "title": "Indrek Seppo: e-arveldaja-mcp changelog",
       "url": "https://github.com/iseppo/e-arveldaja-mcp/blob/master/CHANGELOG.md"
+    },
+    {
+      "title": "RIK: Fees of e-arveldaja",
+      "url": "https://www.rik.ee/et/e-arveldaja/teenustasu"
     }
   ]
 }

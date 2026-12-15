@@ -25,6 +25,7 @@ This page explains the words and short forms of the catalog in plain words. The 
 | Kratt | A helper from Estonian folk tales. The public sector uses the word for AI. |
 | Mandate | The right to act for someone else. |
 | Metadata | Data about data, such as the title, the owner and the date. |
+| Open source | Code that everybody may read, use and change under a licence. |
 | Orthophoto | An aerial photo that is corrected so that it fits a map. |
 | Pilot | A trial with a small group or in a few places. |
 | Plugin | An addition that gives a program new functions. |
@@ -34,6 +35,7 @@ This page explains the words and short forms of the catalog in plain words. The 
 | Repository | A place that keeps the files of a project and their history. |
 | Sandbox | A closed place for safe tests. |
 | Scope | Two meanings. In the catalog, who stands behind an item. In OAuth, what a program may do. |
+| Self-hosted | Run on your own computer or server, not by the provider. |
 | Semantic search | A search by meaning, not by exact words. |
 | Snapshot | A copy of data from one day. |
 | Usage story | An example of how somebody has used open data. |
@@ -111,10 +113,13 @@ This page explains the words and short forms of the catalog in plain words. The 
 
 | Short form | Stands for | What it means |
 | --- | --- | --- |
+| AGPL | GNU Affero General Public License | Open-source licence. Changed versions have to be shared on the same terms, also when people only use them over a network. |
+| Apache 2.0 | Named after the Apache Software Foundation | Open-source licence for almost any use, with rights to patents. |
 | CC BY | Creative Commons Attribution | You may use and share the work if you name its source. |
 | CC BY-SA | Attribution, ShareAlike | As CC BY. Changed versions have to be shared on the same terms. |
 | CC BY-NC | Attribution, NonCommercial | As CC BY, but not for business use. |
 | CC0 | Creative Commons Zero | The owner gives up all rights to the work. |
+| EUPL | European Union Public Licence | Open-source licence of the EU. |
 | GDPR | General Data Protection Regulation | The EU law on personal data. |
 | MIT licence | Massachusetts Institute of Technology licence | Anyone may use, change and share the code, if the licence text stays with it. |
 

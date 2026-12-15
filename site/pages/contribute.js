@@ -70,7 +70,7 @@ export function renderContribute({ taxonomy, schema }) {
     scripts: ['entry-form.js'],
     content: html`<section class="tile tile--parchment tile--compact">
 <h1>Add an entry</h1>
-<p class="lead lead--small">The form stays in your browser until you open GitHub, where you sign in and submit. To correct an existing entry, use the edit link on its page or <a href="${issueUrl('update-entry')}">open an issue</a>. The <a href="../guides/data-model/">data model</a> explains all fields.</p>
+<p class="lead lead--small">The form stays in your browser until you open GitHub, where you sign in and submit. Everything there is public, so leave out passwords, keys, signed links and personal data. To correct an existing entry, use the edit link on its page or <a href="${issueUrl('update-entry')}">open an issue</a>. The <a href="../guides/data-model/">data model</a> explains all fields.</p>
 <div class="entry-form">
 <form id="entry-form" data-repository="${REPOSITORY_URL}" data-branch="${BRANCH}">
 <fieldset>
@@ -90,6 +90,12 @@ ${choice('status', 'Stage', taxonomy.statuses)}
 ${choice('scope', 'Scope', taxonomy.scopes)}
 </div>
 ${field({ name: 'id', label: 'Identifier', type: 'text', hint: 'Lowercase English words joined by hyphens. Leave it empty to use the name.', ...limits.id })}
+</fieldset>
+<fieldset id="mcp-facts" disabled hidden>
+<legend>MCP server</legend>
+<div class="field-grid">
+${Object.entries(taxonomy.mcp).map(([name, { label, values }]) => choice(`mcp-${name}`, label, values))}
+</div>
 </fieldset>
 <fieldset>
 <legend>Evidence</legend>

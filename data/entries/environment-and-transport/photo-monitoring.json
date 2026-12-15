@@ -16,6 +16,9 @@
   "license": null,
   "formats": [],
   "endpoints": [],
+  "part_of": [
+    "area-monitoring-system"
+  ],
   "sources": [
     {
       "title": "PRIA: area monitoring system and photo monitoring",

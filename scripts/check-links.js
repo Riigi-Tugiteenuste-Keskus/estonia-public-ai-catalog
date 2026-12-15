@@ -3,16 +3,16 @@
  * Checks that the links in entries, guides and root documents still answer.
  *
  * Usage: npm run check:links
- * Links that refuse automated requests are listed, but do not fail the check. MCP servers are asked
- * with the first message of an MCP client, as they do not answer requests for a page.
+ * Links that refuse automated requests are listed, but do not fail the check. Addresses of MCP servers
+ * have a check of their own, "npm run check:mcp", as they do not answer requests for a page.
  */
-import { appendFile, readdir, readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { loadCatalog } from '../lib/catalog.js';
-import { checkLink, checkLinks, checkMcpServer, collectLinks } from '../lib/links.js';
-import { table } from '../lib/markdown.js';
+import { checkLinks, collectLinks } from '../lib/links.js';
+import { mcpAddress, table } from '../lib/markdown.js';
 import { fromRoot } from '../lib/paths.js';
+import { publishReport } from '../lib/report.js';
 import { REPOSITORY_URL, SITE_URL } from '../lib/repository.js';
-import { MCP } from '../site/assets/scripts/entry.js';
 
 /** The site and the repository are tested separately, and may not be public yet. */
 const OWN_ADDRESSES = [SITE_URL, REPOSITORY_URL];
@@ -25,12 +25,12 @@ const documents = await Promise.all(
 
 const { entries } = await loadCatalog();
 const links = collectLinks({ entries, documents });
-const urls = [...links.keys()].filter((url) => !OWN_ADDRESSES.some((own) => url.startsWith(own)));
-
-const servers = new Set(
-  entries.flatMap(({ endpoints }) => endpoints.filter(({ type }) => type === MCP).map(({ url }) => url)),
+const servers = new Set(entries.filter(({ kind }) => kind === 'mcp').map(mcpAddress));
+const urls = [...links.keys()].filter(
+  (url) => !servers.has(url) && !OWN_ADDRESSES.some((own) => url.startsWith(own)),
 );
-const results = await checkLinks(urls, (url) => (servers.has(url) ? checkMcpServer(url) : checkLink(url)));
+
+const results = await checkLinks(urls);
 
 const rowsOf = (state) =>
   results
@@ -51,7 +51,5 @@ const report = [
   .filter(Boolean)
   .join('\n\n');
 
-console.log(report);
-if (process.env.GITHUB_STEP_SUMMARY)
-  await appendFile(process.env.GITHUB_STEP_SUMMARY, `# Links\n\n${report}\n`);
+await publishReport('Links', report);
 if (broken.length > 0) process.exitCode = 1;

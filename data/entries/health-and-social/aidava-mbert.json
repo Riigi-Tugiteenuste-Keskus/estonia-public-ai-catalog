@@ -15,6 +15,9 @@
   "license": null,
   "formats": [],
   "endpoints": [],
+  "part_of": [
+    "aidava"
+  ],
   "sources": [
     {
       "title": "European Commission, CORDIS: AIDAVA period 2 report",

@@ -16,11 +16,21 @@
   "formats": [
     "Streamable HTTP"
   ],
+  "mcp": {
+    "deployment": "remote",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "not-found",
+    "price": "partly-paid"
+  },
   "endpoints": [
     {
       "type": "MCP",
       "url": "https://gateway.pipeworx.io/estonia-law/mcp"
     }
+  ],
+  "data_from": [
+    "riigi-teataja-search-api"
   ],
   "sources": [
     {

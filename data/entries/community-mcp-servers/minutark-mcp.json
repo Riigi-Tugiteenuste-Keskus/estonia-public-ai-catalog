@@ -17,6 +17,13 @@
   "formats": [
     "JSON"
   ],
+  "mcp": {
+    "deployment": "remote",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "not-found",
+    "price": "free"
+  },
   "endpoints": [
     {
       "type": "MCP",
@@ -26,6 +33,9 @@
       "type": "JSON",
       "url": "https://mcp.minutark.ee/status"
     }
+  ],
+  "data_from": [
+    "riigi-teataja-xml-open-data"
   ],
   "sources": [
     {

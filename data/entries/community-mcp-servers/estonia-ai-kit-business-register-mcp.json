@@ -12,13 +12,23 @@
   "description": "Lets an AI agent search Estonian companies by name, registry code or address and query board members and register statistics in a local database.",
   "evidence": "The Estonia AI Kit documentation marks the RIK MCP package as work in progress and states that the project is not affiliated with the Estonian state or its authorities. The package README documents building the local database and the company search tools. No publication date is shown.",
   "access": "Public source code, self-hosted with Node.js and Bun. RIK data files must first be downloaded and built into a local SQLite database, and refreshed by a new download and import. No central public MCP address is documented.",
-  "license": null,
+  "license": "AGPL 3.0 (code)",
   "formats": [
     "CSV",
     "JSON",
     "SQLite"
   ],
+  "mcp": {
+    "deployment": "self-hosted",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "open",
+    "price": "free"
+  },
   "endpoints": [],
+  "data_from": [
+    "business-register-open-data"
+  ],
   "sources": [
     {
       "title": "Stefano Amorelli: Estonia AI Kit",

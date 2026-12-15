@@ -24,6 +24,9 @@
       "url": "https://github.com/buerokratt/Common-Knowledge"
     }
   ],
+  "part_of": [
+    "burokratt"
+  ],
   "sources": [
     {
       "title": "RIA, Bürokratt: Common Knowledge repository",

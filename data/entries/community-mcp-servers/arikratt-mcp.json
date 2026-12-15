@@ -16,11 +16,32 @@
   "formats": [
     "Streamable HTTP"
   ],
+  "mcp": {
+    "deployment": "remote",
+    "authentication": "required",
+    "operations": "read",
+    "source_code": "not-found",
+    "price": "free"
+  },
   "endpoints": [
     {
       "type": "MCP",
       "url": "https://arikratt.ee/mcp"
     }
+  ],
+  "data_from": [
+    "annual-report-open-data",
+    "business-register-open-data",
+    "eesti-pank-statistics-api",
+    "land-board-wms",
+    "public-procurement-register-open-data",
+    "public-sector-payment-data",
+    "riigi-teataja-search-api",
+    "riigi-teataja-xml-open-data",
+    "riigikogu-open-data-api",
+    "statistics-estonia-api",
+    "tax-debtors-list",
+    "taxes-turnover-employees"
   ],
   "sources": [
     {

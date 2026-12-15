@@ -107,7 +107,13 @@ test('the site has its pages and downloads, and no other files', async () => {
   );
   assert.deepEqual([...pages.keys()].sort(), [...addresses, '404.html'].sort());
 
-  const others = [...files].filter((file) => !file.endsWith('.html') && !file.startsWith('assets/'));
+  const isEntry = (file) => /^catalog\/[^/]+\/entry\.json$/.test(file);
+  const entries = addresses.filter((address) => /^catalog\/./.test(address));
+  assert.deepEqual([...files].filter(isEntry).sort(), entries.map((page) => `${page}entry.json`).sort());
+
+  const others = [...files].filter(
+    (file) => !file.endsWith('.html') && !file.startsWith('assets/') && !isEntry(file),
+  );
   assert.deepEqual(others.sort(), [
     'catalog.csv',
     'catalog.json',
@@ -123,6 +129,7 @@ test('the site has its pages and downloads, and no other files', async () => {
     'registers/snapshot.json',
     'registers/usage-stories.json',
     'registers/usage-stories/index.json',
+    'schema/catalog.schema.json',
     'schema/entry.schema.json',
     'sitemap.xml',
   ]);
@@ -148,6 +155,21 @@ test('every page says where it is in the site and links to the list of terms', (
     assert.equal(trail.includes('<a href='), !isFirstLevel, address);
     assert.match(page, /<a href="[^"]*guides\/glossary\/">Terms and abbreviations<\/a>/, address);
   }
+});
+
+test('every entry is linked from the page of another one', () => {
+  const linked = new Set();
+  const entries = [...pages.keys()].filter((address) => /^catalog\/./.test(address));
+  for (const address of entries) {
+    for (const link of attributes(pages.get(address), 'href')) {
+      const target = new URL(link, new URL(address, base)).href.slice(SITE_URL.length);
+      if (target !== address) linked.add(target);
+    }
+  }
+  assert.deepEqual(
+    entries.filter((address) => !linked.has(address)),
+    [],
+  );
 });
 
 test('every entry is also described in plain words', () => {

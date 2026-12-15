@@ -16,6 +16,9 @@
   "license": null,
   "formats": [],
   "endpoints": [],
+  "part_of": [
+    "tallinn-digital-twin"
+  ],
   "sources": [
     {
       "title": "Tallinn: digital twin overview",

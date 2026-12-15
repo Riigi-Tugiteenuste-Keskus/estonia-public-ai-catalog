@@ -17,6 +17,13 @@
     "Streamable HTTP",
     "SSE"
   ],
+  "mcp": {
+    "deployment": "remote",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "not-found",
+    "price": "free"
+  },
   "endpoints": [
     {
       "type": "MCP",

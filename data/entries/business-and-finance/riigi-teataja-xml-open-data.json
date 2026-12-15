@@ -13,7 +13,7 @@
   "description": "Yearly ZIP archives of Estonian legislation in XML from the State Gazette, including separate English files and checksums.",
   "evidence": "A direct response of LOEMIND.txt confirmed that the data was generated as of 13 December 2026. The public index has XML ZIP files for 2024, 2025 and 2026 with MD5, SHA1 and SHA256 checksums.",
   "access": "Files download without authentication. The index shows no separate licence, so unrestricted reuse of all documents and personal data cannot be assumed. Yearly files can be very large, and English translations are not the authentic Estonian text of a legal act.",
-  "license": null,
+  "license": "CC BY-SA 4.0",
   "formats": [
     "XML",
     "ZIP",
@@ -45,6 +45,10 @@
     {
       "title": "Riigi Teataja: open data generation status",
       "url": "https://www.riigiteataja.ee/avaandmed/ERT/LOEMIND.txt"
+    },
+    {
+      "title": "Estonian data portal: Legal acts published in Riigi Teataja",
+      "url": "https://andmed.eesti.ee/datasets/riigi-teatajas-avaldatud-oigusaktid"
     }
   ]
 }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, mock, test } from 'node:test';
 import { fetchWithRetry } from '../lib/http.js';
-import { checkLink, checkLinks, checkMcpServer, collectLinks } from '../lib/links.js';
+import { checkLink, checkLinks, collectLinks } from '../lib/links.js';
 import { fetchAllPages } from '../lib/portal/api.js';
 
 const NO_WAIT = { pauseMs: 0 };
@@ -101,19 +101,6 @@ test('links are sorted into working, refused and broken ones', async () => {
 
   answerWith(Object.assign(new TypeError('fetch failed'), { cause: new Error('redirect count exceeded') }));
   assert.equal((await checkLink('https://example.org/', NO_WAIT)).state, 'refused');
-});
-
-test('an MCP server gets the first message of a client, because it has no page', async () => {
-  for (const [status, state] of [
-    [200, 'ok'],
-    [401, 'refused'],
-    [404, 'broken'],
-  ]) {
-    const calls = answerWith(status);
-    assert.equal((await checkMcpServer('https://example.org/mcp', NO_WAIT)).state, state);
-    assert.deepEqual(calls, ['POST https://example.org/mcp']);
-    mock.restoreAll();
-  }
 });
 
 test('links are collected once, with every place that uses them', () => {

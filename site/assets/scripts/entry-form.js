@@ -1,11 +1,19 @@
 /** Contribution form: builds the entry file and hands it over to GitHub. */
-import { isOneSentence, todayInEstonia, toEntry, toFile, toId } from './entry.js';
+import {
+  isOneSentence,
+  isRealDate,
+  problemOfAddress,
+  todayInEstonia,
+  toEntry,
+  toFile,
+  toId,
+} from './entry.js';
 
 const form = document.querySelector('#entry-form');
 const preview = document.querySelector('#entry-preview');
+const mcpFacts = document.querySelector('#mcp-facts');
 const { repository, branch } = form.dataset;
 
-/** Adds an empty copy of the last row of a repeated group. */
 function addRow(group) {
   const rows = group.querySelectorAll('[data-row]');
   const row = rows[rows.length - 1].cloneNode(true);
@@ -23,12 +31,19 @@ const readRows = (name) =>
     Object.fromEntries([...row.querySelectorAll('input')].map((input) => [input.dataset.field, input.value])),
   );
 
+/** Answers about an MCP server, such as "deployment" from the list "mcp-deployment". */
+const readMcpFacts = () =>
+  Object.fromEntries(
+    [...mcpFacts.querySelectorAll('select')].map(({ name, value }) => [name.replace('mcp-', ''), value]),
+  );
+
 const readEntry = () =>
   toEntry(
     {
       ...Object.fromEntries(new FormData(form)),
       endpoints: readRows('endpoints'),
       sources: readRows('sources'),
+      mcp: readMcpFacts(),
     },
     todayInEstonia(),
   );
@@ -40,7 +55,9 @@ function problemOf(control, text) {
   if (control.maxLength > 0 && text.length > control.maxLength) {
     return `Use up to ${control.maxLength} characters, counting the full stop.`;
   }
-  return '';
+  if (control.name === 'date' && !isRealDate(text)) return 'Use a date that exists.';
+  const problem = control.type === 'url' && problemOfAddress(text);
+  return problem ? `This address ${problem}.` : '';
 }
 
 /** Adds messages for answers that the browser would accept, but the catalog does not. */
@@ -75,6 +92,8 @@ function showDefinitions() {
 }
 
 function refresh() {
+  mcpFacts.disabled = form.elements.kind.value !== 'mcp';
+  mcpFacts.hidden = mcpFacts.disabled;
   const entry = readEntry();
   checkAnswers(entry);
   showDefinitions();

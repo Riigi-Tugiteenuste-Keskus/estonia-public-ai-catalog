@@ -20,6 +20,9 @@
       "url": "https://hanked.vercel.app/"
     }
   ],
+  "data_from": [
+    "public-procurement-register-open-data"
+  ],
   "sources": [
     {
       "title": "Ando Kivilaid: Hangete Radar",

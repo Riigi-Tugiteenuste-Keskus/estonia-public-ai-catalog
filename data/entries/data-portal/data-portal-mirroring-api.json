@@ -24,6 +24,9 @@
       "url": "https://abi.ria.ee/teabevarav/atv-mirroring-jobs-api-v2"
     }
   ],
+  "part_of": [
+    "estonian-data-portal"
+  ],
   "sources": [
     {
       "title": "RIA: Mirroring Jobs API V2 documentation",

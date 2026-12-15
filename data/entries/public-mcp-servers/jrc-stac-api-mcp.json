@@ -12,11 +12,18 @@
   "description": "Connects an MCP client to a STAC catalog of satellite imagery and other spatial data, with search by area, time range and collection.",
   "evidence": "The initial v1.0.0 change of the README in the official JRC repository is dated 26 June 2025 and carries a European Union copyright notice. The documentation describes four MCP tools and a Docker installation.",
   "access": "Source code is public and self-hosted. The user sets STAC_API_BASE_URL and runs the server. The documentation names no public MCP address run by JRC, and data reuse rights depend on the chosen STAC service.",
-  "license": null,
+  "license": "EUPL 1.2 (code)",
   "formats": [
     "JSON",
     "STAC"
   ],
+  "mcp": {
+    "deployment": "self-hosted",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "open",
+    "price": "free"
+  },
   "endpoints": [],
   "sources": [
     {

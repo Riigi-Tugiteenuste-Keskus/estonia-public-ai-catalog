@@ -18,7 +18,17 @@
     "PostgreSQL",
     "Streamable HTTP"
   ],
+  "mcp": {
+    "deployment": "self-hosted",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "open",
+    "price": "free"
+  },
   "endpoints": [],
+  "data_from": [
+    "public-procurement-register-open-data"
+  ],
   "sources": [
     {
       "title": "Margus Liinev: RHR MCP README",

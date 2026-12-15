@@ -1,6 +1,6 @@
 {
   "checked": "2026-12-14",
-  "note": "\"not_confirmed\" means that no primary source confirms a public MCP server of the institution itself. It does not rule out internal development. community_mcp lists servers of others over the same source, without a mandate from its owner.",
+  "note": "\"not_confirmed\" means that no primary source confirms a public MCP server of the institution itself. It does not rule out internal development.",
   "sources": [
     {
       "name": "Estonian data portal",
@@ -9,7 +9,6 @@
         "data-portal-rest-api"
       ],
       "official_mcp": "confirmed",
-      "community_mcp": [],
       "interface": "Public search, preview and download. Actions of an institution require OAuth.",
       "advice_for_agents": "Use the catalog to find datasets. Keep the dataset UUID and check the preview status."
     },
@@ -20,14 +19,6 @@
         "business-register-rest-api"
       ],
       "official_mcp": "not_confirmed",
-      "community_mcp": [
-        "ariregister-mcp",
-        "arikratt-mcp",
-        "eesti-data-mcp",
-        "estonia-ai-kit-business-register-mcp",
-        "margusliinev-rik-mcp",
-        "nimistu-mcp"
-      ],
       "interface": "Public files and a contract-based REST API.",
       "advice_for_agents": "Prepare files by registry code in advance. For real-time data, check the contract and service rights."
     },
@@ -37,12 +28,6 @@
         "statistics-estonia-api"
       ],
       "official_mcp": "not_confirmed",
-      "community_mcp": [
-        "arikratt-mcp",
-        "eesti-data-mcp",
-        "estonia-ai-kit-statistics-mcp",
-        "pipeworx-statistics-estonia-mcp"
-      ],
       "interface": "Public PxWeb. GET returns variables and POST returns a chosen slice of data.",
       "advice_for_agents": "Choose the unit, codes and period before the query. A model does not need the whole table."
     },
@@ -53,10 +38,6 @@
         "in-ads-address-search"
       ],
       "official_mcp": "not_confirmed",
-      "community_mcp": [
-        "arikratt-mcp",
-        "eesti-data-mcp"
-      ],
       "interface": "WMS returns map images and In-ADS a normalised address with its location.",
       "advice_for_agents": "Check the coordinate system. Calculate distance or area with a spatial data tool."
     },
@@ -67,15 +48,6 @@
         "riigi-teataja-xml-open-data"
       ],
       "official_mcp": "not_confirmed",
-      "community_mcp": [
-        "arikratt-mcp",
-        "dustinest-riigi-teataja-mcp",
-        "lahend-mcp",
-        "minutark-mcp",
-        "ojhela-riigi-teataja-mcp",
-        "pipeworx-riigi-teataja-mcp",
-        "riigi-teataja-offline"
-      ],
       "interface": "Public JSON search and XML texts, including yearly archives.",
       "advice_for_agents": "Filter the version by date and link each extract to its section and act identifier."
     },
@@ -85,10 +57,6 @@
         "riigikogu-open-data-api"
       ],
       "official_mcp": "not_confirmed",
-      "community_mcp": [
-        "eesti-data-mcp",
-        "pipeworx-riigikogu-mcp"
-      ],
       "interface": "Public JSON API for members and voting data.",
       "advice_for_agents": "Link a vote to its decision and document by UUID. Read the explanatory memorandum for the reasons."
     },
@@ -98,10 +66,6 @@
         "public-procurement-register-open-data"
       ],
       "official_mcp": "not_confirmed",
-      "community_mcp": [
-        "arikratt-mcp",
-        "margusliinev-rhr-mcp"
-      ],
       "interface": "Public monthly XML exports of contract notices and contract award notices.",
       "advice_for_agents": "Keep the publication of a notice apart from the award of a contract. A notice does not replace analysis of the procurement documents."
     }

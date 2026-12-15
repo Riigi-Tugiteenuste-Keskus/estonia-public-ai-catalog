@@ -2,6 +2,17 @@
 
 Changes to the structure of the data, the site and the registers. Changes to single entries are in the commit history.
 
+## 1.3.0 - 2026-12-14
+
+- MCP servers have five facts that can be compared: who runs the server, whether it needs an account, whether it can change data, whether its code is public, and the price. The catalog page filters by them.
+- Entries can name the registers whose data they use and the systems that they belong to. The pages show these connections in both directions.
+- The search understands Estonian words and names of institutions, and puts the best match first. Short words such as "RIA" have to begin a word.
+- The catalog records what 14 MCP servers answer, such as the names of their tools, and a workflow compares it every week.
+- `catalog.json` follows a schema of its own, which the build checks. It also names the version and the commit. Its `metadata.schema` now leads to this new schema.
+- Every entry page has its data as `entry.json`, and `catalog.csv` has more columns at the end.
+- Impossible dates and addresses with keys or signatures are rejected, also in the contribution form.
+- The site is published only when its tests pass. A monthly list names entries that are due for a review.
+
 ## 1.2.1 - 2026-12-14
 
 - The entries added in 1.2.0 were compared with their sources a second time, also with the source code. They say more about limits, personal data and what is paid.

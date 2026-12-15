@@ -1,29 +1,70 @@
-import { editUrl, issueUrl, viewUrl } from '../../lib/repository.js';
-import { formatDate } from '../../lib/text.js';
+import { editUrl, issueUrl } from '../../lib/repository.js';
+import { formatDate, plural } from '../../lib/text.js';
 import { entryCard } from '../components.js';
 import { html } from '../html.js';
 import { layout } from '../layout.js';
 
 const ROOT = '../../';
-const RELATED = 3;
+const MORE = 3;
 
 const hostOf = (url) => new URL(url).hostname.replace(/^www\./, '');
 
-/** Entries of the same topic that follow this one, so that every entry is linked from others. */
-function relatedEntries(entry, entries) {
+/**
+ * Entries of the same topic: the ones that share most data with this one, and the one that follows it in
+ * the catalog, so that every entry is linked from another.
+ */
+function moreOfTopic(entry, entries) {
   const topic = entries.filter((other) => other.section === entry.section);
   const index = topic.indexOf(entry);
-  return [...topic.slice(index + 1), ...topic.slice(0, index)].slice(0, RELATED);
+  const [next, ...others] = [...topic.slice(index + 1), ...topic.slice(0, index)];
+  const shared = (other) => other.data_from.filter((id) => entry.data_from.includes(id)).length;
+  return [...others.sort((a, b) => shared(b) - shared(a)).slice(0, MORE - 1), next].filter(Boolean);
 }
+
+const RELATIONS = {
+  part_of: 'Part of',
+  parts: 'Its parts',
+  data_from: 'Uses the data of',
+  used_by: 'Its data is used by',
+};
+
+function relations(entry, { entries, taxonomy }) {
+  const groups = Object.entries(RELATIONS).filter(([field]) => entry[field].length > 0);
+  if (groups.length === 0) return null;
+  const byId = new Map(entries.map((other) => [other.id, other]));
+  const item = ({ id, name, kind, scope }) =>
+    html`<li><a href="../${id}/">${name}</a> <span>${taxonomy.kinds[kind].label}, ${taxonomy.scopes[scope].label}</span></li>\n`;
+  return html`<section aria-labelledby="relations">
+<h2 id="relations">Connections</h2>
+${groups.map(
+  ([field, label]) => html`<h3 id="${field}">${label}</h3>
+<ul class="relations" aria-labelledby="${field}">
+${entry[field].map((id) => item(byId.get(id)))}</ul>
+`,
+)}</section>`;
+}
+
+const tools = ({ mcp_check: check }) =>
+  check?.tools &&
+  html`<section aria-labelledby="tools">
+<h2 id="tools">Tools</h2>
+<p>On ${formatDate(check.checked)} the server listed ${plural(check.tools.length, 'tool', 'tools')} to a client without an account.</p>
+<ul class="tools">
+${check.tools.map((name) => html`<li><code>${name}</code></li>\n`)}</ul>
+</section>`;
 
 const fact = (label, value) => html`<div><dt>${label}</dt><dd>${value}</dd></div>\n`;
 
-export function renderEntry(entry, { entries, taxonomy }) {
+const mcpFacts = (entry, { mcp }) =>
+  entry.mcp &&
+  Object.entries(entry.mcp).map(([name, value]) => fact(mcp[name].label, mcp[name].values[value].label));
+
+export function renderEntry(entry, context) {
+  const { entries, taxonomy } = context;
   const kind = taxonomy.kinds[entry.kind];
   const topic = taxonomy.sections[entry.section];
   const status = taxonomy.statuses[entry.status];
   const scope = taxonomy.scopes[entry.scope];
-  const related = relatedEntries(entry, entries);
 
   return layout({
     path: `catalog/${entry.id}/`,
@@ -41,6 +82,7 @@ export function renderEntry(entry, { entries, taxonomy }) {
       url: entry.url,
       creator: { '@type': 'Organization', name: entry.org },
       dateModified: entry.checked,
+      keywords: entry.keywords,
     },
     content: html`<article>
 <header class="tile tile--light tile--compact entry-header">
@@ -76,6 +118,8 @@ ${entry.endpoints.map(
 )}</ul>
 </section>`
 }
+${relations(entry, context)}
+${tools(entry)}
 <section aria-labelledby="sources">
 <h2 id="sources">Sources</h2>
 <ol class="sources">
@@ -92,15 +136,16 @@ ${fact('Evidence dated', formatDate(entry.date))}
 ${fact('Checked', formatDate(entry.checked))}
 ${fact('Licence', entry.license ?? 'Not named by the sources')}
 ${entry.formats.length > 0 && fact('Formats', entry.formats.join(', '))}
+${mcpFacts(entry, taxonomy)}
 </dl>
-<p class="entry__links"><a href="${issueUrl('update-entry', { title: `Update: ${entry.name}`, entry: entry.id })}">Report a change to this entry</a> <a href="${viewUrl(entry.file)}">View this entry as JSON</a></p>
+<p class="entry__links"><a href="${issueUrl('update-entry', { title: `Update: ${entry.name}`, entry: entry.id })}">Report a change to this entry</a> <a href="entry.json">View this entry as JSON</a></p>
 </aside>
 </div>
 </div>
-<section class="tile tile--light tile--compact" aria-labelledby="related">
-<h2 id="related">More in ${topic.label}</h2>
+<section class="tile tile--light tile--compact" aria-labelledby="more">
+<h2 id="more">More in ${topic.label}</h2>
 <ul class="cards cards--three">
-${related.map((other) => entryCard({ entry: other, taxonomy, root: ROOT }))}</ul>
+${moreOfTopic(entry, entries).map((other) => entryCard({ entry: other, taxonomy, root: ROOT }))}</ul>
 </section>
 </article>`,
   });

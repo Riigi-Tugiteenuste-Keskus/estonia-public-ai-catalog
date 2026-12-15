@@ -27,6 +27,23 @@
       "url": "https://kratt.taivo.ai/authorities.json"
     }
   ],
+  "data_from": [
+    "business-register-open-data",
+    "cultural-monuments-register-api",
+    "eelis-spatial-services",
+    "election-open-data",
+    "elering-live-api",
+    "estonian-data-portal",
+    "estonian-topographic-database",
+    "health-statistics-database",
+    "in-ads-address-search",
+    "land-board-wms",
+    "riigi-teataja-search-api",
+    "riigikogu-open-data-api",
+    "statistics-estonia-api",
+    "tallinn-open-data-api",
+    "weather-observations-xml"
+  ],
   "sources": [
     {
       "title": "Taivo Pungas: Kodaniku Kratt, about the project",

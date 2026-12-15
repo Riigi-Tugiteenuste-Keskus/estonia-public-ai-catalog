@@ -17,6 +17,13 @@
     "JSON",
     "Streamable HTTP"
   ],
+  "mcp": {
+    "deployment": "self-hosted",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "open",
+    "price": "free"
+  },
   "endpoints": [],
   "sources": [
     {

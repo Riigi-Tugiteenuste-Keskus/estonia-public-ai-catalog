@@ -18,7 +18,17 @@
     "XML",
     "SOAP"
   ],
+  "mcp": {
+    "deployment": "self-hosted",
+    "authentication": "optional",
+    "operations": "read",
+    "source_code": "open",
+    "price": "free"
+  },
   "endpoints": [],
+  "data_from": [
+    "business-register-rest-api"
+  ],
   "sources": [
     {
       "title": "Andry Pedak: ariregister-mcp README",

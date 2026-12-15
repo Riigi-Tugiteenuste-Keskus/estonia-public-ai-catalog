@@ -15,7 +15,11 @@ export function bindFilters(form, apply) {
 
   const fillFromAddress = () => {
     const parameters = new URLSearchParams(location.search);
-    for (const name of names) form.elements[name].value = parameters.get(name) ?? '';
+    for (const name of names) {
+      const control = form.elements[name];
+      if (control.type === 'checkbox') control.checked = parameters.has(name);
+      else control.value = parameters.get(name) ?? '';
+    }
     // An unknown value would leave a group of radio buttons or a list without a choice.
     for (const list of form.querySelectorAll('select')) if (list.selectedIndex < 0) list.selectedIndex = 0;
     for (const option of form.querySelectorAll('input[type="radio"][value=""]')) {

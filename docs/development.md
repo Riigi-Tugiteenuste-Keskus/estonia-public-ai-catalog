@@ -2,6 +2,15 @@
 
 The catalog is data first. JSON files are edited by people, and everything else is built from them with plain Node.js scripts. Node.js 22 or later is needed.
 
+## Principles
+
+- GitHub is the only place where the project lives. Actions check and build it, and Pages serves files. There is no server, database, account or cookie of its own.
+- The site works without any other service. Addresses of others are checked in workflows, and a service that is down never stops the publishing.
+- Every statement rests on a public source, and official services stay apart from those of others.
+- Automatic checks report. A person decides and changes the entry.
+- The catalog describes services and links to them. It does not call their tools, act for anyone or ask for passwords.
+- A new part has to be worth its upkeep. Information is written once, and everything that follows from it is generated.
+
 ## Commands
 
 | Command | What it does |
@@ -14,7 +23,10 @@ The catalog is data first. JSON files are edited by people, and everything else 
 | `npm run lint` | Checks the style and common mistakes in JavaScript, CSS and JSON |
 | `npm run format` | Formats the code and fixes what can be fixed automatically |
 | `npm run check` | Runs the linter, validation, the check of generated lists and the tests |
-| `npm run check:links` | Requests every external link, and asks MCP servers as an MCP client does |
+| `npm run check:links` | Requests every external link |
+| `npm run check:mcp` | Compares the MCP servers with `data/mcp-checks.json` |
+| `npm run check:age` | Lists active entries that nobody has compared with their sources for half a year |
+| `npm run sync:mcp` | Records what the MCP servers answer now |
 | `npm run sync:portal` | Refreshes the data portal registers from the public APIs |
 
 ## Structure
@@ -32,10 +44,10 @@ The catalog is data first. JSON files are edited by people, and everything else 
 
 ## How it works
 
-1. `lib/catalog.js` reads the entry files. The folder of a file sets its topic.
-2. `lib/validate.js` checks them with the JSON Schema, and adds rules that a schema cannot express, such as unique names.
+1. `lib/catalog.js` reads the entry files. The folder of a file sets its topic. `lib/enrich.js` adds what follows from other files: connections in the opposite direction, words for the search and the answers of MCP servers.
+2. `lib/validate.js` checks the files with the JSON Schema, and adds rules that a schema cannot express, such as unique names.
 3. `lib/markdown.js` writes the lists, and fills the blocks between `<!-- generated:name -->` and `<!-- /generated:name -->`.
-4. `scripts/build-site.js` validates the entries, and then renders the pages, the search indexes of the registers and the download files.
+4. `scripts/build-site.js` validates the entries, and then renders the pages, the search indexes of the registers and the download files. `lib/published-schema.js` makes the schema of `catalog.json` from the one of the entries, and the build stops when the file does not follow it.
 
 Pages are complete without JavaScript. Browser scripts add filters, copy buttons and the contribution form. Registers are the exception, because their indexes are loaded and searched in the browser.
 
@@ -43,7 +55,9 @@ Templates use the `html` tag from `site/html.js`, which escapes every value. Tex
 
 Links to other sites open in a new tab, which `site/external-links.js` adds to every finished page.
 
-The limits of the contribution form come from the JSON Schema, and the form and the validator share their text rules in `site/assets/scripts/entry.js`. Filters use readable values in the address, so that shared links survive a refresh of the registers.
+The limits of the contribution form come from the JSON Schema, and the form and the validator share their rules for texts, dates and addresses in `site/assets/scripts/entry.js`. Filters use readable values in the address, so that shared links survive a refresh of the registers.
+
+The search looks at names, organisations, descriptions, formats, sites and Estonian words. A row of `data/search-terms.json` adds its words under `also` to every entry whose name or description has one of the `words`. Estonian names of institutions come from `data/organisations.json`, and an entry is also found under the words of the registers in its `data_from`. The best match comes first: the exact name, then words of the name, then the organisation. Among equals, public bodies come first, and then the entries that most others are connected to.
 
 ## Packages and workflows
 
@@ -51,6 +65,7 @@ The site ships no packages. Development uses [Ajv](https://ajv.js.org/) for the 
 
 - `.npmrc` stops packages from running code of their own during installation, and a test checks that all of them come from the npm registry.
 - GitHub Actions are pinned to a commit, with the version next to it. They have read access only, apart from the job that deploys the site.
+- The site is deployed only when its tests pass.
 - Dependabot proposes updates of packages and actions once a month, a week after their release at the earliest. A maintainer reviews and merges them.
 - `.nvmrc` sets the Node.js version of the workflows, which is the current long-term support release.
 
@@ -76,8 +91,12 @@ The site follows WCAG 2.2 level AAA, and the [accessibility page](accessibility.
 
 **Refreshing the registers.** Run `npm run sync:portal`. It takes a minute or two. Review the difference, and update the counts in [dataset-register.md](dataset-register.md). `data/organisations.json` holds the English names of publishers. Add new ones there and run the command again.
 
-**Checking the MCP server.** Compare the answer of `tools/list` with [data-portal-mcp.json](../data/data-portal-mcp.json), and update the file and the [guide](data-portal-mcp.md).
+**MCP servers.** Every Monday a workflow asks the servers for their names and tools. It signs in nowhere and calls no tool. It fails when a server does not answer, asks for an account for the first time, or has other tools than in [mcp-checks.json](../data/mcp-checks.json). Look at the change, correct the entry, run `npm run sync:mcp` and commit the new record. Run it also after adding a server. When the data portal has new tools, [data-portal-mcp.json](../data/data-portal-mcp.json) and the [guide](data-portal-mcp.md) need them as well, and a test reminds you.
 
-**Links.** A workflow checks external links once a month. Run it by hand from the Actions tab at any time.
+**Links and age.** Once a month a workflow checks external links, and lists active entries that were last compared with their sources more than 180 days ago. After comparing an entry, set `checked` to the day when you did it. A passed automatic check is no reason to change that date.
+
+**Workflows on a schedule.** GitHub stops them in a repository without any activity for 60 days. The Actions tab then offers to turn them on again.
+
+**Versions.** `CHANGELOG.md`, `package.json`, `package-lock.json` and `CITATION.cff` name the version, and the [data model](data-model.md#versions) says what its numbers mean. In `CITATION.cff`, `cff-version` belongs to the file format and stays.
 
 **Publishing.** Every push to the main branch deploys the site with GitHub Actions. The public address is the `homepage` in `package.json`. Change it there when the site moves, and replace the old address in `README.md`, `docs/` and `.github/`.

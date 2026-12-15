@@ -14,6 +14,13 @@
   "access": "The source code can still be read and run, but the repositories leave out the databases. The gateway needs an account, and has a free plan and paid plans.",
   "license": "Apache 2.0 (code)",
   "formats": [],
+  "mcp": {
+    "deployment": "self-hosted",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "open",
+    "price": "free"
+  },
   "endpoints": [],
   "sources": [
     {

@@ -98,7 +98,6 @@ export function renderGuide(markdown, options) {
   return { title, intro, body, sections };
 }
 
-/** Plain text of a Markdown paragraph, for descriptions. */
 export const toPlainText = (markdown) =>
   markdown
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')

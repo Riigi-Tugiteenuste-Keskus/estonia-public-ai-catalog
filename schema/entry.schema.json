@@ -96,10 +96,46 @@
       "items": { "type": "string", "minLength": 1 },
       "uniqueItems": true
     },
+    "mcp": {
+      "type": "object",
+      "description": "How an MCP server can be used. Every MCP server has it, and no other item. Labels are in data/taxonomy.json.",
+      "properties": {
+        "deployment": {
+          "description": "Who runs the server.",
+          "enum": ["remote", "self-hosted", "both"]
+        },
+        "authentication": {
+          "description": "Whether the tools need an account or a key.",
+          "enum": ["none", "optional", "required"]
+        },
+        "operations": {
+          "description": "Whether the tools can change data in the system behind the server.",
+          "enum": ["read", "read-write"]
+        },
+        "source_code": {
+          "description": "Whether the code of the server is public, and whether a licence allows its reuse.",
+          "enum": ["open", "public", "not-found"]
+        },
+        "price": {
+          "description": "Whether the use of the server costs money.",
+          "enum": ["free", "partly-paid", "paid"]
+        }
+      },
+      "required": ["deployment", "authentication", "operations", "source_code", "price"],
+      "additionalProperties": false
+    },
     "endpoints": {
       "type": "array",
       "description": "Technical addresses: MCP servers, APIs, files, source code.",
       "items": { "$ref": "#/$defs/endpoint" }
+    },
+    "data_from": {
+      "description": "Identifiers of the official entries of the registers whose data the item uses.",
+      "$ref": "#/$defs/identifiers"
+    },
+    "part_of": {
+      "description": "Identifiers of the entries of the larger systems or programmes that the item belongs to.",
+      "$ref": "#/$defs/identifiers"
     },
     "sources": {
       "type": "array",
@@ -128,6 +164,12 @@
   ],
   "additionalProperties": false,
   "$defs": {
+    "identifiers": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
     "endpoint": {
       "type": "object",
       "properties": {

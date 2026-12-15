@@ -22,6 +22,9 @@
       "url": "https://github.com/buerokratt/DMR"
     }
   ],
+  "part_of": [
+    "burokratt"
+  ],
   "sources": [
     {
       "title": "RIA, Bürokratt: Distributed Message Rooms repository",

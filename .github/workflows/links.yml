@@ -22,5 +22,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # The result is also in the summary of the run.
       - run: npm run check:links
+      - run: npm run check:age
+        if: always()

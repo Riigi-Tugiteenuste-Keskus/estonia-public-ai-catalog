@@ -13,17 +13,27 @@
   "description": "Official MCP server that lets AI clients search the data portal, read metadata, preview files and get download links.",
   "evidence": "RIA gives 15 October 2026 as the start of MCP support. Public initialize and tools/list calls succeeded on 14 December 2026, and the production server listed five public and ten organisation tools.",
   "access": "Connect to https://andmed.eesti.ee/api/mcp over Streamable HTTP with JSON-RPC. Public use needs no account or API key. Organisation tools require existing rights and OAuth tokens, and MCP opens no new or restricted data. Two extra tools documented in the development branch were not in the production list.",
-  "license": null,
+  "license": "MIT (code)",
   "formats": [
     "JSON-RPC 2.0",
     "JSON",
     "SSE"
   ],
+  "mcp": {
+    "deployment": "remote",
+    "authentication": "optional",
+    "operations": "read-write",
+    "source_code": "open",
+    "price": "free"
+  },
   "endpoints": [
     {
       "type": "MCP",
       "url": "https://andmed.eesti.ee/api/mcp"
     }
+  ],
+  "part_of": [
+    "estonian-data-portal"
   ],
   "sources": [
     {

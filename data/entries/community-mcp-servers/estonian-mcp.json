@@ -12,10 +12,17 @@
   "description": "Gives AI agents that write or edit Estonian text spell checking, morphological analysis, inflected forms, synonyms and style checks.",
   "evidence": "The developer's changelog dates version 1.2.0 to 5 December 2026, which fixed compound words being wrongly flagged as invented. The documented public MCP address answered an initialize request with HTTP 200.",
   "access": "Public HTTPS MCP server without authentication, with local stdio installation or self-hosting as alternatives. A fully local installation processes text without sending it to a third party, while the remote service receives the text. It uses EstNLTK, Vabamorf, WordNet, EKI spelling rules and Riigi Teataja texts, and is not an official EKI service.",
-  "license": null,
+  "license": "Apache 2.0 (code), separate terms for the data",
   "formats": [
     "JSON"
   ],
+  "mcp": {
+    "deployment": "both",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "open",
+    "price": "free"
+  },
   "endpoints": [
     {
       "type": "MCP",

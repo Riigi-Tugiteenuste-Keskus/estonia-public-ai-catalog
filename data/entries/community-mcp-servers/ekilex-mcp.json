@@ -16,6 +16,13 @@
   "formats": [
     "JSON"
   ],
+  "mcp": {
+    "deployment": "self-hosted",
+    "authentication": "required",
+    "operations": "read",
+    "source_code": "open",
+    "price": "free"
+  },
   "endpoints": [],
   "sources": [
     {

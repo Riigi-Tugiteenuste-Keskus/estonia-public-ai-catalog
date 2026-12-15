@@ -27,6 +27,9 @@
       "url": "https://inaadress.maaamet.ee/inaadress/gazetteer?address=Tamme%206&results=1"
     }
   ],
+  "part_of": [
+    "address-data-system"
+  ],
   "sources": [
     {
       "title": "Land and Spatial Development Board: In-ADS",

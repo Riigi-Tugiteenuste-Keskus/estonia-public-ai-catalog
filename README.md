@@ -34,38 +34,38 @@ Servers with the scope Community are unofficial. Their authors have no mandate f
 
 <!-- generated:mcpServers -->
 
-| Server | Published by | Scope | Address | Stage |
-| --- | --- | --- | --- | --- |
-| [Estonian data portal MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/data-portal-mcp/) | Information System Authority (RIA) | State | `https://andmed.eesti.ee/api/mcp` | In use |
-| [Waldur remote MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/waldur-mcp/) | University of Tartu and OpenNode | Other public body | [See documentation](https://docs.waldur.com/latest/admin-guide/mcp-server/) | Documented |
-| [Interoperability Test Bed MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/eu-interoperability-test-bed-mcp/) | European Commission, DIGIT | European Union | `https://www.itb.ec.europa.eu/mcp` | In use |
-| [STAC API MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/jrc-stac-api-mcp/) | European Commission, Joint Research Centre (JRC) | European Union | [See documentation](https://code.europa.eu/jrc-dais/mcp-servers/stac-api-mcp-server) | Documented |
-| [@estonia-ai-kit/open-data-mcp-server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/estonia-ai-kit-statistics-mcp/) | Stefano Amorelli, Estonia AI Kit | Community | [See documentation](https://github.com/stefanoamorelli/estonia-ai-kit/tree/main/mcp/open-data) | In development |
-| [@estonia-ai-kit/rik-mcp-server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/estonia-ai-kit-business-register-mcp/) | Stefano Amorelli, Estonia AI Kit | Community | [See documentation](https://github.com/stefanoamorelli/estonia-ai-kit/tree/main/mcp/rik) | In development |
-| [Ansvar MCP servers for Estonia](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/ansvar-estonian-mcp-servers/) | Ansvar Systems AB | Community | [See documentation](https://github.com/Ansvar-Systems/Estonian-law-mcp) | Discontinued |
-| [Ärikratt MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/arikratt-mcp/) | R-53 OÜ | Community | `https://arikratt.ee/mcp` | In use |
-| [ariregister-mcp](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/ariregister-mcp/) | Andry Pedak | Community | [See documentation](https://github.com/aanndryyyy/ariregister-mcp) | Documented |
-| [Dokumendiregister MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/dokumendiregister-mcp/) | Nimistu MTÜ | Community | `https://dokumendiregister.ee/api/dokreg-mcp/mcp` | In use |
-| [e-arveldaja MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/e-arveldaja-mcp/) | Indrek Seppo | Community | [See documentation](https://github.com/iseppo/e-arveldaja-mcp) | In development |
-| [e-Financials MCP by Werkstatt](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/e-financials-mcp/) | Werkstatt OÜ | Community | `https://werkzeug.ee/mcp` | In use |
-| [Eesti Data MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/eesti-data-mcp/) | Ando Kivilaid | Community | `https://eesti-data.myservice.ee/mcp` | In use |
-| [Eesti.ai events MCP by dustinest](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/eesti-ai-events-mcp/) | Margus Rebane | Community | [See documentation](https://github.com/dustinest/eesti_ee_ai_mcp) | Documented |
-| [Ekilex MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/ekilex-mcp/) | TisteAI | Community | [See documentation](https://github.com/TisteAI/ekilex_mcp) | Documented |
-| [Estonian Transport MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/estonian-transport-mcp/) | Allan Rank | Community | [See documentation](https://github.com/a-rank/estonian-transport-mcp) | Documented |
-| [estonian-mcp](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/estonian-mcp/) | Silly Geese Solutions | Community | `https://estonian-mcp.fly.dev/mcp` | In use |
-| [Lahend MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/lahend-mcp/) | Nimistu MTÜ | Community | `https://lahend.ee/api/lahend-mcp/mcp` | In use |
-| [minutark.ee Riigi Teataja MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/minutark-mcp/) | Teststuff OÜ | Community | `https://mcp.minutark.ee/` | In use |
-| [Nimistu MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/nimistu-mcp/) | Nimistu MTÜ | Community | `https://nimistu.ee/api/mcp` | Pilot |
-| [RHR MCP by Margus Liinev](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/margusliinev-rhr-mcp/) | Margus Liinev | Community | [See documentation](https://github.com/margusliinev/rhr-mcp) | Documented |
-| [Riigi Teataja MCP adapter by Pipeworx](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/pipeworx-riigi-teataja-mcp/) | Pipeworx | Community | `https://gateway.pipeworx.io/estonia-law/mcp` | In use |
-| [Riigi Teataja MCP by dustinest](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/dustinest-riigi-teataja-mcp/) | Margus Rebane | Community | [See documentation](https://github.com/dustinest/riigiteataja_ee_ai_mcp) | Documented |
-| [Riigi Teataja MCP by OJHela](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/ojhela-riigi-teataja-mcp/) | OJHela | Community | [See documentation](https://github.com/OJHela/riigiteataja-mcp) | Documented |
-| [Riigi Teataja Offline](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/riigi-teataja-offline/) | HeaNimi | Community | [See documentation](https://github.com/HeaNimi/riigiteataja-offline) | Documented |
-| [Riigikogu MCP adapter by Pipeworx](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/pipeworx-riigikogu-mcp/) | Pipeworx | Community | `https://gateway.pipeworx.io/riigikogu-ee/mcp` | In use |
-| [RIK MCP by Margus Liinev](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/margusliinev-rik-mcp/) | Margus Liinev | Community | [See documentation](https://github.com/margusliinev/rik-mcp) | Documented |
-| [South Estonian MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/south-estonian-mcp/) | Leo-Martin Pala | Community | [See documentation](https://github.com/south-estonian-nlp/south-estonian-mcp) | Documented |
-| [Statistics Estonia MCP adapter by Pipeworx](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/pipeworx-statistics-estonia-mcp/) | Pipeworx | Community | `https://gateway.pipeworx.io/stat-ee/mcp` | In use |
-| [TED MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/ted-mcp/) | Pearls and Roses OÜ | Community | `https://ted-mcp.eu/mcp` | In use |
+| Server | Published by | Scope | Address | Account or key | Stage |
+| --- | --- | --- | --- | --- | --- |
+| [Estonian data portal MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/data-portal-mcp/) | Information System Authority (RIA) | State | `https://andmed.eesti.ee/api/mcp` | Needed for some tools | In use |
+| [Waldur remote MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/waldur-mcp/) | University of Tartu and OpenNode | Other public body | [See documentation](https://docs.waldur.com/latest/admin-guide/mcp-server/) | Needed | Documented |
+| [Interoperability Test Bed MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/eu-interoperability-test-bed-mcp/) | European Commission, DIGIT | European Union | `https://www.itb.ec.europa.eu/mcp` | Not needed | In use |
+| [STAC API MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/jrc-stac-api-mcp/) | European Commission, Joint Research Centre (JRC) | European Union | [See documentation](https://code.europa.eu/jrc-dais/mcp-servers/stac-api-mcp-server) | Not needed | Documented |
+| [@estonia-ai-kit/open-data-mcp-server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/estonia-ai-kit-statistics-mcp/) | Stefano Amorelli, Estonia AI Kit | Community | [See documentation](https://github.com/stefanoamorelli/estonia-ai-kit/tree/main/mcp/open-data) | Not needed | In development |
+| [@estonia-ai-kit/rik-mcp-server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/estonia-ai-kit-business-register-mcp/) | Stefano Amorelli, Estonia AI Kit | Community | [See documentation](https://github.com/stefanoamorelli/estonia-ai-kit/tree/main/mcp/rik) | Not needed | In development |
+| [Ansvar MCP servers for Estonia](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/ansvar-estonian-mcp-servers/) | Ansvar Systems AB | Community | [See documentation](https://github.com/Ansvar-Systems/Estonian-law-mcp) | Not needed | Discontinued |
+| [Ärikratt MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/arikratt-mcp/) | R-53 OÜ | Community | `https://arikratt.ee/mcp` | Needed | In use |
+| [ariregister-mcp](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/ariregister-mcp/) | Andry Pedak | Community | [See documentation](https://github.com/aanndryyyy/ariregister-mcp) | Needed for some tools | Documented |
+| [Dokumendiregister MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/dokumendiregister-mcp/) | Nimistu MTÜ | Community | `https://dokumendiregister.ee/api/dokreg-mcp/mcp` | Not needed | In use |
+| [e-arveldaja MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/e-arveldaja-mcp/) | Indrek Seppo | Community | [See documentation](https://github.com/iseppo/e-arveldaja-mcp) | Needed | In development |
+| [e-Financials MCP by Werkstatt](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/e-financials-mcp/) | Werkstatt OÜ | Community | `https://werkzeug.ee/mcp` | Needed | In use |
+| [Eesti Data MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/eesti-data-mcp/) | Ando Kivilaid | Community | `https://eesti-data.myservice.ee/mcp` | Not needed | In use |
+| [Eesti.ai events MCP by dustinest](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/eesti-ai-events-mcp/) | Margus Rebane | Community | [See documentation](https://github.com/dustinest/eesti_ee_ai_mcp) | Not needed | Documented |
+| [Ekilex MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/ekilex-mcp/) | TisteAI | Community | [See documentation](https://github.com/TisteAI/ekilex_mcp) | Needed | Documented |
+| [Estonian Transport MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/estonian-transport-mcp/) | Allan Rank | Community | [See documentation](https://github.com/a-rank/estonian-transport-mcp) | Not needed | Documented |
+| [estonian-mcp](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/estonian-mcp/) | Silly Geese Solutions | Community | `https://estonian-mcp.fly.dev/mcp` | Not needed | In use |
+| [Lahend MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/lahend-mcp/) | Nimistu MTÜ | Community | `https://lahend.ee/api/lahend-mcp/mcp` | Not needed | In use |
+| [minutark.ee Riigi Teataja MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/minutark-mcp/) | Teststuff OÜ | Community | `https://mcp.minutark.ee/` | Not needed | In use |
+| [Nimistu MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/nimistu-mcp/) | Nimistu MTÜ | Community | `https://nimistu.ee/api/mcp` | Not needed | Pilot |
+| [RHR MCP by Margus Liinev](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/margusliinev-rhr-mcp/) | Margus Liinev | Community | [See documentation](https://github.com/margusliinev/rhr-mcp) | Not needed | Documented |
+| [Riigi Teataja MCP adapter by Pipeworx](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/pipeworx-riigi-teataja-mcp/) | Pipeworx | Community | `https://gateway.pipeworx.io/estonia-law/mcp` | Not needed | In use |
+| [Riigi Teataja MCP by dustinest](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/dustinest-riigi-teataja-mcp/) | Margus Rebane | Community | [See documentation](https://github.com/dustinest/riigiteataja_ee_ai_mcp) | Not needed | Documented |
+| [Riigi Teataja MCP by OJHela](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/ojhela-riigi-teataja-mcp/) | OJHela | Community | [See documentation](https://github.com/OJHela/riigiteataja-mcp) | Not needed | Documented |
+| [Riigi Teataja Offline](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/riigi-teataja-offline/) | HeaNimi | Community | [See documentation](https://github.com/HeaNimi/riigiteataja-offline) | Not needed | Documented |
+| [Riigikogu MCP adapter by Pipeworx](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/pipeworx-riigikogu-mcp/) | Pipeworx | Community | `https://gateway.pipeworx.io/riigikogu-ee/mcp` | Not needed | In use |
+| [RIK MCP by Margus Liinev](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/margusliinev-rik-mcp/) | Margus Liinev | Community | [See documentation](https://github.com/margusliinev/rik-mcp) | Not needed | Documented |
+| [South Estonian MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/south-estonian-mcp/) | Leo-Martin Pala | Community | [See documentation](https://github.com/south-estonian-nlp/south-estonian-mcp) | Not needed | Documented |
+| [Statistics Estonia MCP adapter by Pipeworx](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/pipeworx-statistics-estonia-mcp/) | Pipeworx | Community | `https://gateway.pipeworx.io/stat-ee/mcp` | Not needed | In use |
+| [TED MCP](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/ted-mcp/) | Pearls and Roses OÜ | Community | `https://ted-mcp.eu/mcp` | Needed for some tools | In use |
 
 <!-- /generated:mcpServers -->
 
@@ -146,9 +146,12 @@ CATALOG=https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog
 
 # Open data APIs that are in use
 curl -s $CATALOG/catalog.json | jq -r '.items[] | select(.kind == "data" and .status == "operational") | [.name, .url] | @tsv'
+
+# MCP servers that need no account and only read data
+curl -s $CATALOG/catalog.json | jq -r '.items[] | select(.mcp.authentication == "none" and .mcp.operations == "read") | [.name, .url] | @tsv'
 ```
 
-The same data is available as [CSV](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog.csv) and as [llms.txt](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/llms.txt) for language models. The [JSON Schema](schema/entry.schema.json) describes an entry.
+The same data is available as [CSV](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog.csv) and as [llms.txt](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/llms.txt) for language models. Every entry page has the same data as `entry.json` next to it. The [data model](docs/data-model.md) explains the fields, the connections between entries and the versions.
 
 ## Contribute
 
@@ -197,3 +200,5 @@ The map uses [Natural Earth](https://www.naturalearthdata.com/) borders, and the
 Code and catalog texts are under the [MIT licence](LICENSE). Records in [data/registers](data/registers) come from other publishers and keep their terms. Tech Watch and AI Watch records are published under CC BY 4.0. The licence of a listed service or dataset is set by its owner.
 
 Maintained by [Alvar Laigna](https://github.com/alvarlaigna) in the GitHub organisation of the [State Shared Service Centre](https://rtk.ee/).
+
+*Note: This is an experimental hobby project intended to showcase Estonia AI initiatives and work to expats, e-Residents, and international peers rather than an official production service.*

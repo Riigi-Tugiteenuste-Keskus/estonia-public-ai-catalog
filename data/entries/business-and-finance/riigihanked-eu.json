@@ -20,6 +20,11 @@
       "url": "https://riigihanked.eu/"
     }
   ],
+  "data_from": [
+    "public-procurement-register-open-data",
+    "riigi-teataja-search-api",
+    "riigi-teataja-xml-open-data"
+  ],
   "sources": [
     {
       "title": "Pearls and Roses OÜ: riigihanked.eu",

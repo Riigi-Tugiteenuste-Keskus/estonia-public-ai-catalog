@@ -17,7 +17,17 @@
     "GraphQL",
     "TXT"
   ],
+  "mcp": {
+    "deployment": "self-hosted",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "open",
+    "price": "free"
+  },
   "endpoints": [],
+  "data_from": [
+    "public-transport-register-gtfs"
+  ],
   "sources": [
     {
       "title": "Allan Rank: estonian-transport-mcp README",

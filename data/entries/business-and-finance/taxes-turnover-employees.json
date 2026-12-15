@@ -13,7 +13,7 @@
   "description": "Quarterly dataset of state and labour taxes paid, declared turnover and number of employees by registry code.",
   "evidence": "The data status field of the public CSV file was 10 October 2026, and the file had quarterly columns for 2025 and 2026. The tax board describes publication on the 10th day of the month after each quarter.",
   "access": "CSV and XLSX files are free to use and share. Turnover includes reverse-charge purchases and is not equal to revenue in an annual report. An average salary cannot be calculated from the data, and employee numbers show the last day of the quarter.",
-  "license": null,
+  "license": "CC BY-SA 3.0",
   "formats": [
     "CSV",
     "XLSX"
@@ -28,6 +28,10 @@
     {
       "title": "Tax and Customs Board: statistics and open data",
       "url": "https://www.emta.ee/eraklient/amet-uudised-ja-kontakt/uudised-pressiinfo-statistika/statistika-ja-avaandmed"
+    },
+    {
+      "title": "Estonian data portal: Taxes paid, turnover and number of employees",
+      "url": "https://andmed.eesti.ee/datasets/maksu-ja-tolliamet-tasutud-maksud-kaive-ja-tootajate-arv"
     }
   ]
 }

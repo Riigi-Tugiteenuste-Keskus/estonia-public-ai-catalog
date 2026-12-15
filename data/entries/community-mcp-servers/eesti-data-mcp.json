@@ -16,11 +16,32 @@
   "formats": [
     "Streamable HTTP"
   ],
+  "mcp": {
+    "deployment": "remote",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "not-found",
+    "price": "free"
+  },
   "endpoints": [
     {
       "type": "MCP",
       "url": "https://eesti-data.myservice.ee/mcp"
     }
+  ],
+  "data_from": [
+    "annual-report-open-data",
+    "business-register-open-data",
+    "education-information-system-open-data",
+    "eelis-spatial-services",
+    "elering-live-api",
+    "in-ads-address-search",
+    "public-transport-register-gtfs",
+    "riha",
+    "riigikogu-open-data-api",
+    "statistics-estonia-api",
+    "taxes-turnover-employees",
+    "weather-observations-xml"
   ],
   "sources": [
     {

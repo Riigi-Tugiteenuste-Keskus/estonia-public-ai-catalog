@@ -16,11 +16,21 @@
   "formats": [
     "Streamable HTTP"
   ],
+  "mcp": {
+    "deployment": "remote",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "not-found",
+    "price": "partly-paid"
+  },
   "endpoints": [
     {
       "type": "MCP",
       "url": "https://gateway.pipeworx.io/stat-ee/mcp"
     }
+  ],
+  "data_from": [
+    "statistics-estonia-api"
   ],
   "sources": [
     {

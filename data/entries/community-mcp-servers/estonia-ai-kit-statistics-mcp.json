@@ -12,12 +12,22 @@
   "description": "Connects an AI client to the Statistics Estonia database to browse tables and query population or economic data with filters.",
   "evidence": "The package README states that only the Statistics Estonia interface at andmed.stat.ee is implemented, although the package name refers to the wider open data portal. The main documentation marks the package as work in progress and confirms independence from the state. No publication date is shown.",
   "access": "Self-hosted MCP adapter that uses public Statistics Estonia data without authentication. The client needs Bun or a build from source, and no hosted public MCP address is documented.",
-  "license": null,
+  "license": "AGPL 3.0 (code)",
   "formats": [
     "JSON",
     "CSV"
   ],
+  "mcp": {
+    "deployment": "self-hosted",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "open",
+    "price": "free"
+  },
   "endpoints": [],
+  "data_from": [
+    "statistics-estonia-api"
+  ],
   "sources": [
     {
       "title": "Stefano Amorelli: Estonia AI Kit",

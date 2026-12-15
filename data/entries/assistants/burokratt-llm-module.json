@@ -24,6 +24,9 @@
       "url": "https://github.com/buerokratt/LLM-Module"
     }
   ],
+  "part_of": [
+    "burokratt"
+  ],
   "sources": [
     {
       "title": "RIA, Bürokratt: LLM Module repository",

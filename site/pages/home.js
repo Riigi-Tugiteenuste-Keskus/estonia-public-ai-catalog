@@ -23,7 +23,7 @@ function hero({ entries, taxonomy, map }) {
   const cities = CITIES.map((city) => {
     const terms = toTerms(city);
     const count = local.filter((entry) => matchesTerms(normalize(searchText(entry, taxonomy)), terms)).length;
-    return html`<li class="map-link map-link--${normalize(city)}"><a href="catalog/?topic=local-government&amp;q=${encodeURIComponent(city)}">${city} <span>${count}<span class="visually-hidden"> entries</span></span></a></li>\n`;
+    return html`<li class="map-link map-link--${normalize(city)}"><a href="catalog/?topic=local-government&amp;q=${encodeURIComponent(city)}">${city} <span>${count}<span class="visually-hidden"> ${count === 1 ? 'entry' : 'entries'}</span></span></a></li>\n`;
   });
   return html`<section class="tile tile--light hero">
 <h1>${TITLE}</h1>

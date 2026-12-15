@@ -19,7 +19,18 @@
     "PostgreSQL",
     "Streamable HTTP"
   ],
+  "mcp": {
+    "deployment": "self-hosted",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "open",
+    "price": "free"
+  },
   "endpoints": [],
+  "data_from": [
+    "annual-report-open-data",
+    "business-register-open-data"
+  ],
   "sources": [
     {
       "title": "Margus Liinev: RIK MCP README",

@@ -29,6 +29,8 @@ One entry is one file, `data/entries/<topic>/<id>.json`. Copy a similar entry as
 | `status` | The stage that the sources support. When they only describe an option, use `documented`. When they are old and say nothing about today, use `historical`. |
 | `evidence` | What the sources confirm, with dates. Say so when something could not be confirmed. |
 | `access` | Who can use it, how, and with what limits. |
+| `mcp` | Only for MCP servers: who runs the server, whether it needs an account, whether it can change data, whether its code is public, and the price. |
+| `data_from`, `part_of` | Other entries that the item depends on, by identifier. Name only what the sources say. You may leave these out. |
 | `sources` | Official pages first. Put the publisher before the title. |
 | `url` | The page that helps a reader most: the repository, the project page or a blog post. |
 | `checked` | The day when you compared the entry with its sources. |

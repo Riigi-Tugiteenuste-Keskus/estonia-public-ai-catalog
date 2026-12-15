@@ -23,6 +23,9 @@
       "url": "https://github.com/buerokratt/Global-Classifier"
     }
   ],
+  "part_of": [
+    "burokratt"
+  ],
   "sources": [
     {
       "title": "RIA, Bürokratt: Global Classifier repository",

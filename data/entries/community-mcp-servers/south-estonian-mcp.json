@@ -14,6 +14,13 @@
   "access": "Runs on the user's computer with Python 3.11 or newer, without a key. The default data is only for non-commercial use, and the reuse terms of its texts from 25 websites are unknown. An older release without these texts and this limit is available. The translation tool can send text to the Neurotõlge service of TartuNLP.",
   "license": "MIT (code), separate terms for the data",
   "formats": [],
+  "mcp": {
+    "deployment": "self-hosted",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "open",
+    "price": "free"
+  },
   "endpoints": [],
   "sources": [
     {

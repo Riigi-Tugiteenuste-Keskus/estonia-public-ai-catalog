@@ -6,7 +6,7 @@ import { fromRoot } from '../lib/paths.js';
 import { validateEntries } from '../lib/validate.js';
 import { isOneSentence, todayInEstonia, toEntry, toFile, toId } from '../site/assets/scripts/entry.js';
 import { splitLastWord } from '../site/assets/scripts/register-rows.js';
-import { matchesTerms, normalize, toTerms } from '../site/assets/scripts/search.js';
+import { byRelevance, matchesTerms, normalize, toTerms } from '../site/assets/scripts/search.js';
 import { searchText } from '../site/components.js';
 
 test('search ignores case and diacritics, and needs every word', () => {
@@ -17,11 +17,86 @@ test('search ignores case and diacritics, and needs every word', () => {
   assert.ok(matchesTerms(text, toTerms('')));
 });
 
-test('entries are found by the sites that they are on', async () => {
+test('a short word has to begin a word of the text', () => {
+  const finds = (text, query) => matchesTerms(normalize(text), toTerms(query));
+  assert.ok(finds('Information System Authority (RIA)', 'RIA'));
+  assert.ok(!finds('Teaching material', 'RIA'));
+  assert.ok(finds('Business register', 'gister'));
+});
+
+test('people find entries in Estonian, by institution and by site', async () => {
   const { entries, taxonomy } = await loadCatalog();
-  const register = entries.find(({ id }) => id === 'public-procurement-register-open-data');
-  const text = normalize(searchText(register, taxonomy));
-  for (const site of ['andmed.eesti.ee', 'riigihanked']) assert.ok(matchesTerms(text, toTerms(site)), site);
+  const find = (query) =>
+    entries
+      .filter((entry) => matchesTerms(normalize(searchText(entry, taxonomy)), toTerms(query)))
+      .map(({ id }) => id);
+  for (const [query, ...expected] of [
+    [
+      'riigihange',
+      'public-procurement-register-open-data',
+      'margusliinev-rhr-mcp',
+      'ted-mcp',
+      'riigihanked-eu',
+    ],
+    [
+      'äriregister',
+      'business-register-open-data',
+      'business-register-rest-api',
+      'nimistu-mcp',
+      'arikratt-mcp',
+    ],
+    [
+      'business register',
+      'business-register-open-data',
+      'nimistu-mcp',
+      'estonia-ai-kit-business-register-mcp',
+    ],
+    ['uhistransport', 'public-transport-register-gtfs', 'estonian-transport-mcp'],
+    ['ettevõtlus', 'ai-voucher', 'business-development-grant', 'business-register-open-data'],
+    ['õigusaktid', 'riigi-teataja-xml-open-data', 'lahend-mcp', 'minutark-mcp'],
+    ['Statistikaamet', 'statistics-estonia-api'],
+    ['juturobot', 'burokratt', 'procurement-mind'],
+    ['elektrihind', 'elering-live-api', 'eesti-data-mcp'],
+    ['maksuvõlglased', 'tax-debtors-list'],
+    ['Maa- ja Ruumiamet', 'land-board-wms', 'in-ads-address-search'],
+    ['andmed.eesti.ee', 'data-portal-mcp', 'estonian-data-portal'],
+  ]) {
+    const found = find(query);
+    assert.deepEqual(
+      expected.filter((id) => !found.includes(id)),
+      [],
+      query,
+    );
+    assert.ok(found.length < entries.length / 4, `"${query}" finds ${found.length} entries`);
+  }
+});
+
+test('the best match comes first, and public bodies before others that match as well', () => {
+  const entry = (id, name, { names = name, org = '', isOfficial = false, connections = 0 } = {}) => ({
+    id,
+    name: normalize(name),
+    names: normalize(names),
+    org: normalize(org),
+    isOfficial,
+    connections,
+  });
+  const sample = [
+    entry('mentions-it', 'Company search'),
+    entry('from-the-board', 'Statistics', { org: 'Register Board' }),
+    entry('community', 'Register adapter'),
+    entry('popular', 'Register search', { connections: 2 }),
+    entry('official', 'Company data', { names: 'Company data register', isOfficial: true }),
+    entry('register', 'The register'),
+  ];
+  const order = (query) => [...sample].sort(byRelevance(toTerms(query))).map(({ id }) => id);
+  assert.deepEqual(order('register'), [
+    'register',
+    'official',
+    'popular',
+    'community',
+    'from-the-board',
+    'mentions-it',
+  ]);
 });
 
 test('identifiers come from names', () => {
@@ -67,6 +142,19 @@ test('an answered form becomes a valid entry', () => {
   assert.deepEqual([entry.date, entry.access, entry.license], [null, null, null]);
   assert.deepEqual([entry.formats, entry.endpoints], [['JSON', 'CSV'], []]);
   assert.deepEqual(problemsOf(entry), []);
+});
+
+test('only an MCP server gets the facts of one', () => {
+  const mcp = {
+    deployment: 'remote',
+    authentication: 'none',
+    operations: 'read',
+    source_code: 'open',
+    price: 'free',
+  };
+  assert.equal('mcp' in toEntry({ ...ANSWERS, mcp }, '2026-12-14'), false);
+  const server = toEntry({ ...ANSWERS, kind: 'mcp', mcp }, '2026-12-14');
+  assert.deepEqual([server.mcp, problemsOf(server)], [mcp, []]);
 });
 
 test('texts end with one full stop, and MCP addresses get the expected type', () => {

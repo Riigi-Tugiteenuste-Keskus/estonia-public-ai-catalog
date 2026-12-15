@@ -18,7 +18,18 @@
     "HTML",
     "Streamable HTTP"
   ],
+  "mcp": {
+    "deployment": "self-hosted",
+    "authentication": "none",
+    "operations": "read",
+    "source_code": "public",
+    "price": "free"
+  },
   "endpoints": [],
+  "data_from": [
+    "riigi-teataja-search-api",
+    "riigi-teataja-xml-open-data"
+  ],
   "sources": [
     {
       "title": "OJHela: riigiteataja-mcp README",

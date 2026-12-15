@@ -18,6 +18,9 @@
     "text"
   ],
   "endpoints": [],
+  "part_of": [
+    "estonian-data-portal"
+  ],
   "sources": [
     {
       "title": "RIA: data portal user guide",

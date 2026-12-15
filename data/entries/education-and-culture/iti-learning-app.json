@@ -16,6 +16,9 @@
   "license": null,
   "formats": [],
   "endpoints": [],
+  "part_of": [
+    "ai-leap"
+  ],
   "sources": [
     {
       "title": "AI Leap: ITI learning app",

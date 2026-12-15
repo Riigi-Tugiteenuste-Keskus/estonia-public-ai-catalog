@@ -3,8 +3,12 @@ import { test } from 'node:test';
 import { formatProblem } from '../lib/annotations.js';
 import { loadCatalog, loadReports } from '../lib/catalog.js';
 import { toCatalogJson, toCsv, toLlmsTxt } from '../lib/exports.js';
+import { readJson } from '../lib/files.js';
 import { fillGeneratedBlocks, renderIndexPage, renderSectionPage, table } from '../lib/markdown.js';
+import { fromRoot } from '../lib/paths.js';
+import { toCatalogSchema } from '../lib/published-schema.js';
 import { formatDate, slugify } from '../lib/text.js';
+import { createSchemaValidator } from '../lib/validate.js';
 import { openExternalLinksInNewTab } from '../site/external-links.js';
 import { html } from '../site/html.js';
 import { renderGuide } from '../site/markdown.js';
@@ -42,6 +46,20 @@ test('catalog.json counts its items', () => {
   const total = Object.values(json.metadata.counts.kind).reduce((sum, count) => sum + count, 0);
   assert.equal(total, json.metadata.item_count);
   assert.ok(json.items.every((item) => item.section && item.page.endsWith(`/catalog/${item.id}/`)));
+});
+
+test('catalog.json follows the schema that it names', async () => {
+  const schema = toCatalogSchema(await readJson(fromRoot('schema', 'entry.schema.json')));
+  const problemsOf = createSchemaValidator(schema);
+  const json = JSON.parse(JSON.stringify(toCatalogJson(context)));
+  assert.equal(json.metadata.schema, schema.$id);
+  assert.deepEqual(problemsOf(json), []);
+
+  const [{ page, ...withoutPage }, ...others] = json.items;
+  assert.deepEqual(problemsOf({ ...json, items: [{ ...withoutPage, colour: 'blue' }, ...others] }), [
+    "items.0: must have required property 'page'",
+    'unknown field "colour"',
+  ]);
 });
 
 test('CSV quotes cells and disarms formulas', () => {

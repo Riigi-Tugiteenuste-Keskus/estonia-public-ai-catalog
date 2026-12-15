@@ -9,11 +9,12 @@ import { cp, readFile, rm } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { formatProblem } from '../lib/annotations.js';
 import { loadCatalog, loadRegisters, loadReports } from '../lib/catalog.js';
-import { toCatalogJson, toCsv, toLlmsTxt } from '../lib/exports.js';
-import { readJson, writeText } from '../lib/files.js';
+import { toCatalogJson, toCsv, toItem, toLlmsTxt } from '../lib/exports.js';
+import { readJson, writeJson, writeText } from '../lib/files.js';
 import { fromRoot } from '../lib/paths.js';
+import { toCatalogSchema } from '../lib/published-schema.js';
 import { SITE_URL } from '../lib/repository.js';
-import { validateRepository } from '../lib/validate.js';
+import { createSchemaValidator, validateRepository } from '../lib/validate.js';
 import { renderCatalog } from '../site/pages/catalog.js';
 import { renderContribute } from '../site/pages/contribute.js';
 import { renderEntry } from '../site/pages/entry.js';
@@ -64,6 +65,13 @@ async function assertValid() {
   throw new Error(`The site was not built, because of these problems:\n${list}`);
 }
 
+/** Programs rely on the published schema, so a file that breaks it stops the build. */
+function assertFollows(schema, json) {
+  const problems = createSchemaValidator(schema)(JSON.parse(JSON.stringify(json)));
+  if (problems.length > 0)
+    throw new Error(`catalog.json does not follow its schema:\n${problems.join('\n')}`);
+}
+
 /** @param {string} [folder] Folder for the site. Its previous content is deleted. */
 export async function buildSite(folder = OUTPUT) {
   await assertValid();
@@ -76,6 +84,9 @@ export async function buildSite(folder = OUTPUT) {
     readFile(fromRoot('site', 'images', 'estonia-map.svg'), 'utf8'),
   ]);
   const context = { ...catalog, reports, registers, schema, map };
+  const catalogJson = toCatalogJson({ ...catalog, ...reports });
+  const catalogSchema = toCatalogSchema(schema);
+  assertFollows(catalogSchema, catalogJson);
   const guides = await Promise.all(
     GUIDES.map(async (slug) => readGuide(slug, await readFile(fromRoot('docs', `${slug}.md`), 'utf8'))),
   );
@@ -92,10 +103,10 @@ export async function buildSite(folder = OUTPUT) {
   for (const [path, document] of pages) await writeText(output(`${path}index.html`), document);
   await writeText(output('404.html'), renderNotFound());
   await writeText(output('sitemap.xml'), renderSitemap(pages.keys()));
-  await writeText(
-    output('catalog.json'),
-    `${JSON.stringify(toCatalogJson({ ...catalog, ...reports }), null, 2)}\n`,
-  );
+  for (const entry of catalog.entries)
+    await writeJson(output(`catalog/${entry.id}/entry.json`), toItem(entry));
+  await writeJson(output('catalog.json'), catalogJson);
+  await writeJson(output('schema/catalog.schema.json'), catalogSchema);
   await writeText(output('catalog.csv'), toCsv(catalog));
   await writeText(output('llms.txt'), toLlmsTxt(catalog, guides));
   return pages.size;

@@ -36,6 +36,9 @@
       "url": "https://andmed.eesti.ee/api/dataset-docs/json"
     }
   ],
+  "part_of": [
+    "estonian-data-portal"
+  ],
   "sources": [
     {
       "title": "RIA: Data Dataset API",

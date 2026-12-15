@@ -17,6 +17,13 @@
     "Streamable HTTP",
     "JSON"
   ],
+  "mcp": {
+    "deployment": "remote",
+    "authentication": "optional",
+    "operations": "read-write",
+    "source_code": "not-found",
+    "price": "partly-paid"
+  },
   "endpoints": [
     {
       "type": "MCP",

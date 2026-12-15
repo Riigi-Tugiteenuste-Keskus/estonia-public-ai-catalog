@@ -1,5 +1,5 @@
 import { plural } from '../../lib/text.js';
-import { entryCard, selectFilter } from '../components.js';
+import { entryCard, MCP_TRAITS, selectFilter } from '../components.js';
 import { html } from '../html.js';
 import { layout } from '../layout.js';
 
@@ -39,6 +39,9 @@ ${items.map((entry) => entryCard({ entry, taxonomy, root: ROOT }))}</ul>
 <legend class="visually-hidden">Type</legend>
 <label class="chip"><input type="radio" name="type" value="" checked><span>All types</span></label>
 ${kinds.map(([kind, label]) => html`<label class="chip"><input type="radio" name="type" value="${kind}"><span>${label}</span></label>\n`)}</fieldset>
+<fieldset class="chips" id="mcp-filters" hidden>
+<legend class="field__label">Only MCP servers that</legend>
+${Object.entries(MCP_TRAITS).map(([name, { label }]) => html`<label class="chip"><input type="checkbox" name="${name}" value="1"><span>${label}</span></label>\n`)}</fieldset>
 <div class="filters__row">
 ${selectFilter({ name: 'topic', label: 'Topic', all: 'All topics', options: labelled(taxonomy.sections) })}
 ${selectFilter({ name: 'status', label: 'Stage', all: 'All stages', options: statuses })}
@@ -61,7 +64,7 @@ ${selectFilter({
 </section>
 <div class="listing" id="listing">
 ${groups}
-<section class="group" id="flat-list" aria-label="Sorted entries" hidden><ul class="cards"></ul></section>
+<section class="group" id="flat-list" aria-labelledby="sorted" hidden><h2 class="visually-hidden" id="sorted">Sorted entries</h2><ul class="cards"></ul></section>
 <p class="empty" id="no-results" hidden>Nothing matches these filters. <a href="${ROOT}contribute/">Add the missing entry</a> or clear the filters.</p>
 </div>`,
   });

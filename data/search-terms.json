@@ -1,0 +1,103 @@
+[
+  { "words": ["procurement", "tender"], "also": ["riigihange", "riigihanked", "hanked", "hange", "RHR"] },
+  { "words": ["business register"], "also": ["äriregister", "e-äriregister"] },
+  { "words": ["company", "companies", "business"], "also": ["ettevõte", "ettevõtted", "ettevõtlus", "firma"] },
+  { "words": ["annual report"], "also": ["majandusaasta aruanne", "aastaaruanne"] },
+  { "words": ["invoice", "accounting", "e-arveldaja"], "also": ["arve", "arved", "raamatupidamine"] },
+  { "words": ["trademark"], "also": ["kaubamärgid"] },
+  { "words": ["grant", "funding"], "also": ["toetus", "toetused", "rahastus"] },
+  { "words": ["tax"], "also": ["maks", "maksud", "EMTA", "MTA"] },
+  { "words": ["tax debt"], "also": ["maksuvõlg", "maksuvõlglased"] },
+  { "words": ["budget", "spending", "payment", "accounting data"], "also": ["eelarve", "riigiraha", "maksed"] },
+  { "words": ["customs", "combined nomenclature"], "also": ["toll"] },
+  { "words": ["statistic"], "also": ["statistika"] },
+  { "words": ["population"], "also": ["rahvastik", "rahvaarv"] },
+  { "words": ["election"], "also": ["valimised", "valimistulemused"] },
+  { "words": ["parliament", "Riigikogu"], "also": ["parlament", "eelnõud", "hääletused"] },
+  {
+    "words": ["legislation", "legal act", "State Gazette", "Riigi Teataja", "law"],
+    "also": ["seadus", "seadused", "õigusaktid", "õigus"]
+  },
+  { "words": ["court"], "also": ["kohus", "kohtulahendid", "kohtuotsused"] },
+  { "words": ["document register"], "also": ["dokumendiregister", "dokumendid"] },
+  { "words": ["public transport", "timetable"], "also": ["ühistransport", "sõiduplaanid", "bussid", "rongid"] },
+  { "words": ["road", "traffic", "bus lane"], "also": ["teed", "liiklus"] },
+  { "words": ["spatial", "map", "orthophoto", "elevation"], "also": ["kaart", "kaardid", "ruumiandmed"] },
+  { "words": ["orthophoto"], "also": ["ortofoto", "aerofoto"] },
+  { "words": ["satellite", "Sentinel"], "also": ["satelliidipildid", "kaugseire"] },
+  { "words": ["addresses", "address data", "address search"], "also": ["aadress", "aadressid"] },
+  { "words": ["cadast", "land register"], "also": ["kataster", "kinnistud", "kinnistusraamat"] },
+  {
+    "words": ["national base maps", "topographic database", "address data", "address search", "elevation"],
+    "also": ["Maa-amet"]
+  },
+  {
+    "words": ["spatial planning", "detailed plan", "master plan", "building permit", "construction"],
+    "also": ["planeeringud", "ehitus"]
+  },
+  { "words": ["building permit", "building register"], "also": ["ehitusluba", "ehitisregister"] },
+  { "words": ["weather"], "also": ["ilm", "ilmateade", "ilmaprognoos", "ilmateenistus"] },
+  { "words": ["climate"], "also": ["kliima"] },
+  { "words": ["nature", "environmental", "environment and weather"], "also": ["loodus", "keskkond"] },
+  { "words": ["electricity", "energy", "power line", "solar"], "also": ["elekter", "energia"] },
+  { "words": ["electricity market prices"], "also": ["elektrihind", "börsihind"] },
+  { "words": ["agricultur", "field boundaries", "area-based support"], "also": ["põllumajandus", "PRIA"] },
+  { "words": ["waste"], "also": ["jäätmed", "prügi"] },
+  { "words": ["noise"], "also": ["müra"] },
+  {
+    "words": ["health", "patient", "clinical", "hospital", "doctor", "ambulance", "disease"],
+    "also": ["tervis", "tervishoid", "haigla", "arst"]
+  },
+  { "words": ["unemploy", "finding work"], "also": ["töötus", "töötukassa", "tööturg"] },
+  { "words": ["pension", "social insurance", "benefits"], "also": ["sotsiaalkindlustus", "pension", "hüvitis"] },
+  {
+    "words": ["school", "education", "teacher", "Estonian student"],
+    "also": ["haridus", "kool", "koolid", "õpilased", "õpetajad"]
+  },
+  { "words": ["lecturer", "course content"], "also": ["ülikool", "üliõpilased"] },
+  { "words": ["AI training", "training programme", "training and materials"], "also": ["koolitus", "koolitused"] },
+  { "words": ["workshop", "meetup"], "also": ["üritused", "sündmused", "töötoad"] },
+  { "words": ["library", "libraries", "book"], "also": ["raamatukogu", "raamat", "raamatud"] },
+  { "words": ["newspaper", "press article"], "also": ["ajaleht", "ajalehed"] },
+  { "words": ["museum"], "also": ["muuseum", "museaalid"] },
+  { "words": ["heritage", "monument"], "also": ["mälestised", "muinsuskaitse", "kultuuripärand"] },
+  { "words": ["archive", "archival"], "also": ["arhiiv"] },
+  { "words": ["Estonian language", "Estonian text", "Estonian question", "grammar"], "also": ["eesti keel"] },
+  { "words": ["spell checking", "grammar", "proofing"], "also": ["õigekiri", "grammatika"] },
+  { "words": ["dictionar", "terminology"], "also": ["sõnastik", "sõnaraamat", "terminid"] },
+  { "words": ["Institute of the Estonian Language", "Ekilex"], "also": ["EKI", "Sõnaveeb"] },
+  { "words": ["translat"], "also": ["tõlge", "tõlkimine", "masintõlge"] },
+  { "words": ["speech"], "also": ["kõne"] },
+  {
+    "words": ["speech recognition", "speech-to-text", "transcri", "subtitle"],
+    "also": ["kõnetuvastus", "transkriptsioon", "subtiitrid"]
+  },
+  { "words": ["text-to-speech"], "also": ["kõnesüntees"] },
+  { "words": ["open data", "dataset", "data portal"], "also": ["avaandmed", "andmestikud", "andmed"] },
+  { "words": ["data exchange", "X-tee"], "also": ["andmevahetus", "X-Road"] },
+  { "words": ["state information system"], "also": ["andmekogud", "infosüsteemid"] },
+  { "words": ["mandate"], "also": ["volitus", "volitused"] },
+  { "words": ["consent"], "also": ["nõusolek"] },
+  { "words": ["identity", "identification"], "also": ["ID-kaart", "eID", "isikutuvastus"] },
+  { "words": ["personal data", "privacy"], "also": ["isikuandmed", "andmekaitse"] },
+  { "words": ["strategy", "action plan", "development plan"], "also": ["strateegia", "arengukava", "tegevuskava"] },
+  { "words": ["source code"], "also": ["lähtekood"] },
+  { "words": ["Tallinn", "Tartu", "Pärnu", "city"], "also": ["omavalitsus", "kohalik omavalitsus", "linn"] },
+  { "words": ["chatbot", "virtual assistant", "Bürokratt"], "also": ["juturobot", "vestlusrobot"] },
+  { "words": ["language model"], "also": ["keelemudel", "keelemudelid"] },
+  { "words": ["machine learning", "deep learning", "neural"], "also": ["masinõpe", "närvivõrk"] },
+  {
+    "words": [
+      "AI",
+      "language model",
+      "machine learning",
+      "deep learning",
+      "neural",
+      "assistant",
+      "chatbot",
+      "Bürokratt"
+    ],
+    "except": ["mcp", "skill"],
+    "also": ["tehisintellekt", "tehisaru", "TI", "kratt"]
+  }
+]

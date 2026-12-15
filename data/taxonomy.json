@@ -51,6 +51,89 @@
       "description": "A register is a list of other items, such as datasets or AI projects."
     }
   },
+  "mcp": {
+    "deployment": {
+      "label": "Where it runs",
+      "values": {
+        "remote": {
+          "label": "On the server of the provider",
+          "description": "The provider runs the server, so requests leave your own network."
+        },
+        "self-hosted": {
+          "label": "On your own computer or server",
+          "description": "You install the server and run it yourself."
+        },
+        "both": {
+          "label": "At the provider, or on your own server",
+          "description": "The provider runs a server, and you can also run one yourself."
+        }
+      }
+    },
+    "authentication": {
+      "label": "Account or key",
+      "values": {
+        "none": {
+          "label": "Not needed",
+          "description": "All tools work without an account or a key."
+        },
+        "optional": {
+          "label": "Needed for some tools",
+          "description": "Some tools work for everyone, and the others need an account or a key."
+        },
+        "required": {
+          "label": "Needed",
+          "description": "No tool works without an account or a key."
+        }
+      }
+    },
+    "operations": {
+      "label": "Reading and changing",
+      "values": {
+        "read": {
+          "label": "Only reads data",
+          "description": "The tools read data and do not change it. Sending feedback to the provider does not count as a change."
+        },
+        "read-write": {
+          "label": "Can also change data",
+          "description": "Some tools add, change or delete data in the system behind the server."
+        }
+      }
+    },
+    "source_code": {
+      "label": "Source code",
+      "values": {
+        "open": {
+          "label": "Open source",
+          "description": "The code is public, and a licence allows others to reuse it."
+        },
+        "public": {
+          "label": "Public, without a licence",
+          "description": "The code can be read, but no licence allows others to reuse it."
+        },
+        "not-found": {
+          "label": "Not found",
+          "description": "No public code of the server was found."
+        }
+      }
+    },
+    "price": {
+      "label": "Price",
+      "values": {
+        "free": {
+          "label": "Free",
+          "description": "The server can be used free of charge."
+        },
+        "partly-paid": {
+          "label": "Partly paid",
+          "description": "Some use is free, and the rest needs a paid plan."
+        },
+        "paid": {
+          "label": "Paid",
+          "description": "The server can be used only for a fee."
+        }
+      }
+    }
+  },
   "scopes": {
     "state": {
       "label": "State",

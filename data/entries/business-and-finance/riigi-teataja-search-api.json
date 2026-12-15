@@ -13,7 +13,7 @@
   "description": "Searches legal acts by title and date and returns JSON with version identifiers and a relative XML address.",
   "evidence": "A title search for the Public Information Act returned seven results. The kehtiv parameter required a date in the form YYYY-MM-DD.",
   "access": "The checked request worked without an account. Check validity and entry into force in the official text before quoting.",
-  "license": null,
+  "license": "CC BY-SA 4.0",
   "formats": [
     "JSON",
     "XML"
@@ -28,6 +28,10 @@
     {
       "title": "Riigi Teataja: search for the Public Information Act",
       "url": "https://www.riigiteataja.ee/api/oigusakt_otsing/1/otsi?pealkiri=Avaliku%20teabe%20seadus&kehtiv=2026-12-14"
+    },
+    {
+      "title": "Estonian data portal: Legal acts published in Riigi Teataja",
+      "url": "https://andmed.eesti.ee/datasets/riigi-teatajas-avaldatud-oigusaktid"
     }
   ]
 }
