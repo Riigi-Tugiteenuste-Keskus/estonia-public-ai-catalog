@@ -2,6 +2,11 @@
 
 Changes to the structure of the data, the site and the registers. Changes to single entries are in the commit history.
 
+## 1.3.2 - 2026-12-15
+
+- The link check tells a host that gives no answer apart from a broken link, and its report says which links need a look. After a person has opened such a host in a browser and written it into `data/link-checks.json`, its silence passes for 180 days.
+- An address without `//` after `https:` is rejected also in the files of the reports. The MCP check asks a server once when its address or its answer breaks a rule of the check.
+
 ## 1.3.1 - 2026-12-15
 
 - The Copy button of a technical address copies the address alone. Since 1.1.0 it also copied a hint for screen readers. Screen readers can tell the Copy buttons of a page apart by a label or by their place.

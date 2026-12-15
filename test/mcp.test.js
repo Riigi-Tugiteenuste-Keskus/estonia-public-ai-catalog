@@ -323,6 +323,43 @@ test('a server that does not answer keeps its record, also after its address has
   }
 });
 
+test('an address or an answer that breaks a rule of the check is not asked again', async () => {
+  const [server] = SERVERS;
+  const asked = async (url) => {
+    let attempts = 0;
+    const [result] = await compareServers(
+      [{ ...server, url }],
+      {},
+      {
+        today: '2026-12-15',
+        pauseMs: 0,
+        inspect: (address) => {
+          attempts += 1;
+          return inspectServer(address);
+        },
+      },
+    );
+    return [attempts, result.changes];
+  };
+
+  serve(lists(tool('a')));
+  assert.deepEqual(await asked('http://b.example.org/mcp'), [
+    1,
+    ['does not answer: `The address does not start with https://`'],
+  ]);
+  startOver();
+
+  serve(lists(tool('two words')));
+  const [attempts, [change]] = await asked(server.url);
+  assert.equal(attempts, 1);
+  assert.match(change, /^does not answer: `A tool has a name with other characters/);
+  startOver();
+
+  const busy = serve({ initialize: () => new Response('Busy', { status: 503 }) });
+  assert.deepEqual(await asked(server.url), [3, ['does not answer: `HTTP 503`']]);
+  assert.equal(busy.length, 3);
+});
+
 test('other wording is noted without counting as a change', async () => {
   const recorded = { 'a-server': record(SERVERS[1].url), 'a-second': record(SERVERS[2].url) };
   const results = await compare(recorded, async (url) =>

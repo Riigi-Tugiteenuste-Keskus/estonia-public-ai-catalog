@@ -102,7 +102,8 @@ export const isPublicName = (hostname) => HOST_NAME.test(hostname) && !LOCAL_NAM
 
 /** Says why an address does not belong in a public catalog, or returns null. */
 export function problemOfAddress(address) {
-  if (!/^https?:/i.test(address) || !canParse(address)) return 'is not a complete address';
+  // Without the slashes, a page with the same scheme reads the rest as a path of its own site.
+  if (!/^https?:\/\//i.test(address) || !canParse(address)) return 'is not a complete address';
   const url = new URL(address);
   if (url.username || url.password) return 'must not have a user name or a password';
   if (!isPublicName(url.hostname)) return 'must lead to a public host';

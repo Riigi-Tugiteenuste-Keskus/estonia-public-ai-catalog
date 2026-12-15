@@ -4,6 +4,7 @@ import { entriesToReview } from '../lib/age.js';
 import { loadCatalog, loadReports, loadTaxonomy, MCP_CHECKS, readEntryFiles } from '../lib/catalog.js';
 import { enrich, hasWord, keywordsOf } from '../lib/enrich.js';
 import { readJson } from '../lib/files.js';
+import { collectLinks, LINK_CHECKS, readDocuments } from '../lib/links.js';
 import { fromRoot } from '../lib/paths.js';
 import { sum } from '../lib/text.js';
 import {
@@ -76,6 +77,15 @@ test('reports refer to existing entries, and their links lead to public addresse
     { file: 'data/data-portal-mcp.json', message: 'guides.access: must lead to a public host' },
     { file: 'data/eesti-ai-2026.json', message: 'source: is not a complete address' },
   ]);
+
+  for (const source of ['https:example.org', 'https:/example.org']) {
+    const withoutSlashes = { ...reports, eestiAi: { ...reports.eestiAi, source } };
+    assert.deepEqual(
+      validateReports(ids, withoutSlashes),
+      [{ file: 'data/eesti-ai-2026.json', message: 'source: is not a complete address' }],
+      source,
+    );
+  }
 });
 
 test('an MCP address belongs to an entry of an MCP server', () => {
@@ -258,6 +268,17 @@ test('active entries are due for a review after half a year', () => {
   assert.equal(entriesToReview(checked('2026-06-16'), '2026-12-14').length, 1);
 });
 
+test('a host whose silence passes is still linked, and has the day when a browser opened it', async () => {
+  const { opened_in_browser: opened } = await readJson(fromRoot(LINK_CHECKS));
+  const { entries } = await loadCatalog();
+  const links = collectLinks({ entries, documents: await readDocuments() });
+  const hosts = new Set([...links.keys()].map((url) => new URL(url).host));
+  for (const [host, day] of Object.entries(opened)) {
+    assert.ok(hosts.has(host), `no link leads to ${host}`);
+    assert.match(day, /^\d{4}-\d{2}-\d{2}$/, host);
+  }
+});
+
 test('every stage either changes still, and is reviewed, or is finished', () => {
   const finished = ['completed', 'historical', 'discontinued'];
   const reviewed = Object.keys(taxonomy.statuses).filter(
@@ -428,7 +449,14 @@ test('spaces at the ends are found in lists as well', () => {
 });
 
 test('addresses other than http and https are rejected', () => {
-  for (const url of ['javascript:alert(1)', 'data:text/html,x', '//example.org', 'ftp://example.org/']) {
+  const urls = [
+    'javascript:alert(1)',
+    'data:text/html,x',
+    '//example.org',
+    'ftp://example.org/',
+    'https:example.org',
+  ];
+  for (const url of urls) {
     assert.notDeepEqual(problemsOf({ url }), [], url);
     assert.notDeepEqual(problemsOf({ sources: [{ title: 'Sample', url }] }), [], url);
   }

@@ -13,6 +13,7 @@ Everything in the catalog is plain JSON. One entry is one file, and the files ar
 | [data/eesti-ai-2026.json](../data/eesti-ai-2026.json) | Budget lines and next steps of the Eesti.ai projects |
 | [data/source-comparison.json](../data/source-comparison.json) | Comparison of seven data sources |
 | [data/mcp-checks.json](../data/mcp-checks.json) | What the MCP servers answered when they were last recorded |
+| [data/link-checks.json](../data/link-checks.json) | Hosts that give no answer to the link check, with the day when a browser opened them |
 | [data/search-terms.json](../data/search-terms.json) | Estonian words for the topics, organisations and scopes of the entries, used by the search |
 | [data/registers](../data/registers) | Snapshots of the data portal registers and of AI use case registers |
 | [data/organisations.json](../data/organisations.json) | Estonian and English names of organisations, for the registers and the search |

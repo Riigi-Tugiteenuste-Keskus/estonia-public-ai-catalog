@@ -355,6 +355,8 @@ test('the form names the same problems as the checks', () => {
   );
   assert.equal(problemOfAnswer(address, 'http://example.org/api', { type: 'API' }), '');
   assert.equal(problemOfAnswer(address, 'HTTPS://Example.org/mcp', { type: 'mcp' }), '');
+  assert.equal(problemOfAnswer(address, 'https:example.org'), '');
+  assert.equal(toEntry({ ...ANSWERS, url: 'https:example.org' }, '2026-12-14').url, 'https://example.org/');
 
   const type = { type: 'text', dataset: { field: 'type' } };
   assert.equal(problemOfAnswer(type, 'MCP endpoint'), 'Write "MCP" for the address of an MCP server.');

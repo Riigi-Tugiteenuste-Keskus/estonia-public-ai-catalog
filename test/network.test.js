@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import dns from 'node:dns';
 import { afterEach, beforeEach, mock, test } from 'node:test';
 import { fetchWithRetry } from '../lib/http.js';
-import { checkLink, checkLinks, collectLinks } from '../lib/links.js';
+import { checkLink, checkLinks, collectLinks, excuseSilence } from '../lib/links.js';
 import { fetchAllPages } from '../lib/portal/api.js';
 
 const NO_WAIT = { pauseMs: 0 };
@@ -91,7 +91,7 @@ test('an incomplete list is an error', async () => {
   );
 });
 
-test('links are sorted into working, refused and broken ones', async () => {
+test('links are sorted into working, refused, silent and broken ones', async () => {
   answerWith(200);
   assert.deepEqual(await checkLink('https://example.org/', NO_WAIT), { state: 'ok', detail: 'HTTP 200' });
   startOver();
@@ -119,9 +119,19 @@ test('links are sorted into working, refused and broken ones', async () => {
 
   answerWith(new DOMException('The operation was aborted due to timeout', 'TimeoutError'));
   assert.deepEqual(await checkLink('https://example.org/', NO_WAIT), {
-    state: 'broken',
+    state: 'silent',
     detail: 'TimeoutError',
   });
+  startOver();
+
+  for (const code of ['UND_ERR_CONNECT_TIMEOUT', 'ECONNREFUSED']) {
+    answerWith(Object.assign(new TypeError('fetch failed'), { cause: { code } }));
+    assert.deepEqual(await checkLink('https://example.org/', NO_WAIT), { state: 'silent', detail: code });
+    startOver();
+  }
+
+  answerWith(new TypeError('fetch failed'), 503);
+  assert.deepEqual(await checkLink('https://example.org/', NO_WAIT), { state: 'broken', detail: 'HTTP 503' });
   startOver();
 
   mock.method(dns.promises, 'lookup', async () => {
@@ -141,6 +151,46 @@ test('a host that times out is given up like any silent host', async () => {
     results.map(({ detail }) => detail),
     ['TimeoutError', 'TimeoutError', 'not tried, as the host does not answer'],
   );
+  assert.deepEqual(
+    results.map(({ state }) => state),
+    ['silent', 'silent', 'silent'],
+  );
+});
+
+test('links that are not tried share the result of the host', async () => {
+  const urls = [1, 2, 3].map((number) => `https://a.test/${number}`);
+  for (const result of [
+    { state: 'silent', detail: 'ETIMEDOUT' },
+    { state: 'broken', detail: 'HTTP 503' },
+  ]) {
+    const results = await checkLinks(urls, async () => result);
+    assert.deepEqual(results.at(-1), {
+      url: urls[2],
+      state: result.state,
+      detail: 'not tried, as the host does not answer',
+    });
+  }
+});
+
+test('the silence of a host passes for half a year after a person opened it in a browser', () => {
+  const silent = { state: 'silent', detail: 'UND_ERR_CONNECT_TIMEOUT' };
+  const results = [
+    { url: 'https://quiet.example.org/a', ...silent },
+    { url: 'https://quiet.example.org/b', state: 'broken', detail: 'HTTP 404' },
+    { url: 'https://other.example.org/', ...silent },
+    { url: 'https://example.org/', state: 'ok', detail: 'HTTP 200' },
+  ];
+  const statesOn = (today, opened) =>
+    excuseSilence(results, new Map([['quiet.example.org', opened]]), today).map(({ state }) => state);
+
+  assert.deepEqual(statesOn('2026-12-15', '2026-12-15'), ['refused', 'broken', 'silent', 'ok']);
+  assert.deepEqual(statesOn('2027-06-13', '2026-12-15'), ['refused', 'broken', 'silent', 'ok']);
+  assert.deepEqual(statesOn('2027-06-14', '2026-12-15'), ['silent', 'broken', 'silent', 'ok']);
+  assert.deepEqual(statesOn('2026-12-15', '2026-12-16'), ['silent', 'broken', 'silent', 'ok']);
+  assert.deepEqual(excuseSilence(results, new Map(), '2026-12-15'), results);
+
+  const [excused] = excuseSilence(results, new Map([['quiet.example.org', '2026-12-15']]), '2026-12-15');
+  assert.equal(excused.detail, 'no answer, but a browser opened the host on 2026-12-15');
 });
 
 test('redirects are followed one by one, and only to public addresses', async () => {

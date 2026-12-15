@@ -287,6 +287,12 @@ test('services, holders and stories get English names and public addresses', () 
   );
   assert.equal(holder.url, 'https://andmed.eesti.ee/information-holders/statistikaamet');
 
+  const sameInBoth = toInformationHolder(
+    { id: 'i', name: 'Elering AS', slug: 'elering', description: '' },
+    { organisations: { 'Elering AS': 'Elering AS' } },
+  );
+  assert.deepEqual([sameInBoth.name, 'name_et' in sameInBoth], ['Elering AS', false]);
+
   const story = toUsageStory(
     {
       id: 'u',
