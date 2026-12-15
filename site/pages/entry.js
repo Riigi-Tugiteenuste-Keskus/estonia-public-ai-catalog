@@ -1,6 +1,6 @@
 import { editUrl, issueUrl } from '../../lib/repository.js';
 import { formatDate, plural } from '../../lib/text.js';
-import { entryCard } from '../components.js';
+import { codeBlock, entryCard } from '../components.js';
 import { html } from '../html.js';
 import { layout } from '../layout.js';
 
@@ -114,7 +114,7 @@ ${
 <ul class="addresses">
 ${entry.endpoints.map(
   ({ type, url }) =>
-    html`<li><p class="addresses__type">${type}</p><div class="code" data-copy><pre tabindex="0"><code><a href="${url}">${url}</a></code></pre></div></li>\n`,
+    html`<li><p class="addresses__type">${type}</p>${codeBlock(html`<a href="${url}">${url}</a>`, { copy: url })}</li>\n`,
 )}</ul>
 </section>`
 }

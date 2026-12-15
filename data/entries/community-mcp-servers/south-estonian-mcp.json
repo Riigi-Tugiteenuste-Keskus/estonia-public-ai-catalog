@@ -24,15 +24,15 @@
   "endpoints": [],
   "sources": [
     {
-      "title": "South Estonian MCP README",
+      "title": "Leo-Martin Pala: South Estonian MCP README",
       "url": "https://github.com/south-estonian-nlp/south-estonian-mcp"
     },
     {
-      "title": "South Estonian MCP: terms of the data",
+      "title": "Leo-Martin Pala: South Estonian MCP, terms of the data",
       "url": "https://github.com/south-estonian-nlp/south-estonian-mcp/blob/main/NOTICE.md"
     },
     {
-      "title": "South Estonian MCP: audit of the data",
+      "title": "Leo-Martin Pala: South Estonian MCP, audit of the data",
       "url": "https://github.com/south-estonian-nlp/south-estonian-mcp/blob/main/docs/public-data-audit.md"
     }
   ]

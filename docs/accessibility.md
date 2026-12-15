@@ -1,6 +1,6 @@
 # Accessibility
 
-Everyone should be able to use this site, also with a keyboard, a screen reader, large text or high contrast. It is built to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AAA, apart from the limits named below.
+The site is built for use with a keyboard, a screen reader, large text or high contrast. It is meant to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AAA, apart from the limits named below.
 
 ## What the site does
 
@@ -15,7 +15,7 @@ Everyone should be able to use this site, also with a keyboard, a screen reader,
 
 ## How it was tested
 
-The site was tested on 14 December 2026 with axe and Lighthouse. Scripts also moved through the pages with the keyboard, and measured sizes, spacing and contrast in Chrome, Firefox and WebKit, the engine of Safari. People who use a screen reader every day have not tested it yet.
+The site was tested on 15 December 2026 with axe and Lighthouse. Scripts also moved through the pages with the keyboard, and measured sizes, spacing and contrast in Chrome, Firefox and WebKit, the engine of Safari. People who use a screen reader every day have not tested it yet.
 
 ## Known limits
 

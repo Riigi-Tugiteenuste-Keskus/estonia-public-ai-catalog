@@ -37,7 +37,7 @@ Servers with the scope Community are unofficial. Their authors have no mandate f
 | Server | Published by | Scope | Address | Account or key | Stage |
 | --- | --- | --- | --- | --- | --- |
 | [Estonian data portal MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/data-portal-mcp/) | Information System Authority (RIA) | State | `https://andmed.eesti.ee/api/mcp` | Needed for some tools | In use |
-| [Waldur remote MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/waldur-mcp/) | University of Tartu and OpenNode | Other public body | [See documentation](https://docs.waldur.com/latest/admin-guide/mcp-server/) | Needed | Documented |
+| [Waldur remote MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/waldur-mcp/) | University of Tartu, OpenNode | Other public body | [See documentation](https://docs.waldur.com/latest/admin-guide/mcp-server/) | Needed | Documented |
 | [Interoperability Test Bed MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/eu-interoperability-test-bed-mcp/) | European Commission, DIGIT | European Union | `https://www.itb.ec.europa.eu/mcp` | Not needed | In use |
 | [STAC API MCP server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/jrc-stac-api-mcp/) | European Commission, Joint Research Centre (JRC) | European Union | [See documentation](https://code.europa.eu/jrc-dais/mcp-servers/stac-api-mcp-server) | Not needed | Documented |
 | [@estonia-ai-kit/open-data-mcp-server](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/estonia-ai-kit-statistics-mcp/) | Stefano Amorelli, Estonia AI Kit | Community | [See documentation](https://github.com/stefanoamorelli/estonia-ai-kit/tree/main/mcp/open-data) | Not needed | In development |
@@ -121,11 +121,15 @@ All names and descriptions are on [one page](catalog/README.md).
 
 ### Registers
 
-Snapshots of public registers make the catalog searchable beyond its own entries.
+The site also has searchable snapshots of public registers.
 
-- [Datasets](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/registers/datasets/) - 8494 records of the Estonian data portal with English titles, licences and identifiers for MCP calls.
+<!-- generated:registers -->
+
+- [Datasets](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/registers/datasets/) - 8,494 records of the Estonian data portal with English titles, licences and identifiers for MCP calls.
 - [AI use cases](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/registers/ai-use-cases/) - 260 source records from Kratid.ee, Public Sector Tech Watch and AI Watch.
 - [Data services](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/registers/data-services/), [usage stories](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/registers/usage-stories/) and [information holders](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/registers/information-holders/) of the data portal.
+
+<!-- /generated:registers -->
 
 ## Guides
 
@@ -144,18 +148,18 @@ Snapshots of public registers make the catalog searchable beyond its own entries
 ```sh
 CATALOG=https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog
 
-# Open data APIs that are in use
+# Data sources that are in use
 curl -s $CATALOG/catalog.json | jq -r '.items[] | select(.kind == "data" and .status == "operational") | [.name, .url] | @tsv'
 
 # MCP servers that need no account and only read data
 curl -s $CATALOG/catalog.json | jq -r '.items[] | select(.mcp.authentication == "none" and .mcp.operations == "read") | [.name, .url] | @tsv'
 ```
 
-The same data is available as [CSV](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog.csv) and as [llms.txt](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/llms.txt) for language models. Every entry page has the same data as `entry.json` next to it. The [data model](docs/data-model.md) explains the fields, the connections between entries and the versions.
+Most fields are also available as [CSV](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog.csv), and [llms.txt](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/llms.txt) is an index for language models. Every entry page has the same data as `entry.json` next to it. The [data model](docs/data-model.md) explains the fields, the connections between entries and the versions.
 
 ## Contribute
 
-Corrections are as welcome as new entries, especially from the people who run the services.
+Corrections and new entries are both welcome. If you run a listed service, please correct its entry.
 
 - **Correct an entry.** Open its page on the site and choose "Edit this entry on GitHub" or "Report a change to this entry".
 - **Add an entry.** Fill in the [form](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/contribute/), which prepares the file and opens a pull request or an issue.
@@ -177,14 +181,19 @@ npm run check    # lints the code, validates entries and runs the tests
 
 ## Method and limits
 
+<!-- generated:lastChecked -->
+
+Entries were last checked by 15 December 2026. Public interfaces were tested without signing in.
+
+<!-- /generated:lastChecked -->
+
 - Entries are compiled from public sources, with official ones first. The stage of an entry is the one that its sources support.
-- Entries were last checked by 14 December 2026. Public interfaces were tested without signing in.
 - An entry is not an endorsement, and the catalog is not an official state register.
 - English names of Estonian institutions and services follow their own usage where it exists. Estonian names are kept next to them.
 
 ## Credits
 
-The catalog stands on the work of others. Every entry links to the people and institutions behind it. Particular thanks to:
+Every entry links to the people and institutions behind it. Particular thanks to:
 
 - the [Information System Authority](https://www.ria.ee/en) for the Estonian data portal, its open APIs and [public source code](https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server),
 - the [Government Office](https://riigikantselei.ee/valitsuse-too-planeerimine-ja-korraldamine/eestiai-algatus) and the Ministry of Justice and Digital Affairs for publishing the [Eesti.ai](https://eesti.ai/en) and [Kratid.ee](https://www.kratid.ee/) material,
@@ -201,4 +210,4 @@ Code and catalog texts are under the [MIT licence](LICENSE). Records in [data/re
 
 Maintained by [Alvar Laigna](https://github.com/alvarlaigna) in the GitHub organisation of the [State Shared Service Centre](https://rtk.ee/).
 
-*Note: This is an experimental hobby project intended to showcase Estonia AI initiatives and work to expats, e-Residents, and international peers rather than an official production service.*
+*Note: This is an experimental hobby project intended to showcase Estonian AI initiatives and work to expats, e-Residents, and international peers rather than an official production service.*

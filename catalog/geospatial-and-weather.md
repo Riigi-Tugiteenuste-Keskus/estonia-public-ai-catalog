@@ -2,7 +2,7 @@
 
 # Spatial, weather and mobility data
 
-Maps, addresses, elevation, environment, transport and energy data. 13 entries, checked by 14 December 2026.
+Maps, addresses, elevation, environment, transport and energy data. 13 entries, checked by 15 December 2026.
 
 [All topics](README.md) | [Browse and filter](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?topic=geospatial-and-weather) | [Add an entry](../CONTRIBUTING.md)
 

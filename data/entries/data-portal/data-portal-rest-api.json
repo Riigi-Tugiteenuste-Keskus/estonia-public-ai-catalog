@@ -16,11 +16,11 @@
   "license": null,
   "formats": [
     "JSON",
-    "OpenAPI 3.0.0"
+    "OpenAPI"
   ],
   "endpoints": [
     {
-      "type": "REST API",
+      "type": "API",
       "url": "https://andmed.eesti.ee/api/v3/datasets/search"
     },
     {

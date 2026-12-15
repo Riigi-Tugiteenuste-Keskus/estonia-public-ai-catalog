@@ -14,6 +14,7 @@
   "access": "Public stateless HTTP MCP server with no account, API key or authentication. The user brings an MCP client and a language model. The server provides documentation, not direct rights to change the ITB test environment.",
   "license": null,
   "formats": [
+    "Streamable HTTP",
     "JSON"
   ],
   "mcp": {

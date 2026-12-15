@@ -3,7 +3,7 @@
   "id": "hayden-ai-bus-lane-trial",
   "name": "Hayden AI bus lane and bus stop enforcement trial",
   "name_et": "Hayden AI bussiradade ja bussipeatuste järelevalve katse",
-  "org": "City of Tallinn, Hayden AI",
+  "org": "Tallinn City Government, Hayden AI",
   "kind": "ai",
   "scope": "local",
   "status": "historical",

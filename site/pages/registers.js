@@ -53,7 +53,7 @@ ${filters.map(({ name, label, all, values, counts }) =>
 )}</div>
 </form>
 <div class="result-bar">
-<p id="result-count" role="status">Loading ${formatNumber(index.rows.length)} ${register.noun}</p>
+<p id="result-count" role="status">${formatNumber(index.rows.length)} ${register.noun}</p>
 <button class="button button--pearl" id="clear" type="reset" form="filters" hidden>Clear filters</button>
 </div>
 </section>

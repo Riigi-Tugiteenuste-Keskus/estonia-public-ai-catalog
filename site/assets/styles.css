@@ -1274,7 +1274,8 @@ select {
 }
 
 .record__copy {
-  padding: 5px 11px;
+  padding: 4px 10px;
+  border: 1px solid var(--control-line);
   background: var(--parchment);
   color: var(--ink);
 }
@@ -1529,6 +1530,13 @@ main > .tile--parchment:last-child {
     display: block;
     color: var(--muted);
     font-size: 0.875rem;
+  }
+
+  /* Screen readers name the column of a cell on their own, so the label is hidden from them. */
+  @supports (content: "x" / "y") {
+    .table td + td::before {
+      content: attr(data-column) / "";
+    }
   }
 
   .table .number {

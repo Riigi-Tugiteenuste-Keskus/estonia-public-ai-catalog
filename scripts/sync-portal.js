@@ -9,6 +9,7 @@ import { fromRoot } from '../lib/paths.js';
 import { fetchAllPages, fetchExportXml, fetchPortalJson } from '../lib/portal/api.js';
 import { parseExport } from '../lib/portal/export-parser.js';
 import {
+  emptiedRegisters,
   linkServices,
   matchExport,
   toDataService,
@@ -16,6 +17,7 @@ import {
   toInformationHolder,
   toUsageStory,
 } from '../lib/portal/registers.js';
+import { sum } from '../lib/text.js';
 import { todayInEstonia } from '../site/assets/scripts/entry.js';
 
 const DATASET_SEARCH = '/api/v3/datasets/search';
@@ -64,6 +66,28 @@ async function main() {
     .map((record) => toDataset(record, matches.get(record.dct_identifier), context))
     .sort(byId);
 
+  const records = {
+    datasets: datasets.length,
+    data_services: services.length,
+    information_holders: holders.length,
+    usage_stories: stories.length,
+  };
+  const { records: recordsBefore, portal_counters: countersBefore } = await readJson(
+    register('snapshot.json'),
+  );
+  const before = {
+    ...recordsBefore,
+    hvd_datasets: countersBefore.hvd_datasets,
+    itsnap_datasets: countersBefore.itsnap_datasets,
+  };
+  const now = { ...records, hvd_datasets: hvdIds.size, itsnap_datasets: itsnapIds.size };
+  const emptied = emptiedRegisters(before, now);
+  if (emptied.length > 0) {
+    throw new Error(
+      `The portal returned too few records of: ${emptied.join(', ')}. The registers were left as they were.`,
+    );
+  }
+
   await writeJsonLines(register('datasets.jsonl'), datasets);
   await writeJson(
     register('data-services.json'),
@@ -77,12 +101,7 @@ async function main() {
   await writeJson(register('snapshot.json'), {
     source: 'https://andmed.eesti.ee/',
     taken: todayInEstonia(),
-    records: {
-      datasets: datasets.length,
-      data_services: services.length,
-      information_holders: holders.length,
-      usage_stories: stories.length,
-    },
+    records,
     portal_counters: Object.fromEntries(
       counters
         .filter(({ code }) => !code.endsWith('_CHANGES'))
@@ -90,7 +109,7 @@ async function main() {
     ),
     export: {
       records: exportRecords.length,
-      distributions: exportRecords.reduce((sum, record) => sum + record.distributions.length, 0),
+      distributions: sum(exportRecords.map((record) => record.distributions.length)),
       ...matched,
     },
   });

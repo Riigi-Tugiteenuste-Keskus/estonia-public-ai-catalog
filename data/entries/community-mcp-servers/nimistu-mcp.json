@@ -6,11 +6,11 @@
   "kind": "mcp",
   "scope": "community",
   "status": "pilot",
-  "date": null,
-  "checked": "2026-12-14",
+  "date": "2026-12-15",
+  "checked": "2026-12-15",
   "url": "https://nimistu.ee/mcp",
   "description": "Read-only queries about Estonian companies, links between people and companies, business activities and trademarks.",
-  "evidence": "The provider labels the interface a beta version and documents a Streamable HTTP connection. The server answered an MCP initialize request with HTTP 200 on 14 December 2026.",
+  "evidence": "The provider labels the interface a beta version and documents a Streamable HTTP connection. The server answered an MCP initialize request with HTTP 200 on 14 December 2026. On 15 December 2026 its list of sources named about 80 sources, among them the business register and the annual reports of RIK, tax data of the Tax and Customs Board, the payment data of RTK, the Public Procurement Register and the Riigikogu.",
   "access": "Read-only, without an API key. Requests go to the Nimistu service, not directly to RIK.",
   "license": "MIT (documentation)",
   "formats": [
@@ -46,6 +46,10 @@
     {
       "title": "Nimistu MTÜ: nimistu-mcp README",
       "url": "https://github.com/Nimistu/nimistu-mcp"
+    },
+    {
+      "title": "Nimistu MTÜ: Sources",
+      "url": "https://nimistu.ee/allikad"
     }
   ]
 }

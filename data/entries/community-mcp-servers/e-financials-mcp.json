@@ -11,7 +11,7 @@
   "url": "https://github.com/werkstatt-jasper/e-financials-mcp",
   "description": "Connects an AI client to a company's accounts in RIK's e-arveldaja (e-Financials) to read and post invoices, bank transactions and journals.",
   "evidence": "The README documents 101 tools over the e-Financials API of RIK. The code was last changed on 2 December 2026. The provider also runs a hosted version, where 49 of 100 tools only read data. Its address answered an MCP initialize request on 14 December 2026 with HTTP 401 and asked for sign-in. RIK is not the publisher.",
-  "access": "Runs on the user's computer, or as a hosted service at werkzeug.ee. It needs an API permit that the company creates in e-Financials for a set IP address. The tools can create, change, confirm and delete accounting data. On the hosted service reading is free, and writing is part of a paid plan. RIK charges a fee for e-arveldaja itself after the first year.",
+  "access": "Runs on the user's computer, or as a hosted service at werkzeug.ee. It needs an API permit that the company creates in e-Financials for a set IP address. The tools can create, change, confirm and delete accounting data. On the hosted service reading is free, and writing is part of a paid plan. RIK charges a fee for e-Financials itself after the first year.",
   "license": "MIT (code)",
   "formats": [
     "JSON",

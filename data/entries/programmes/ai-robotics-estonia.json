@@ -2,7 +2,7 @@
   "$schema": "../../../schema/entry.schema.json",
   "id": "ai-robotics-estonia",
   "name": "AI & Robotics Estonia (AIRE)",
-  "org": "Tallinn University of Technology, University of Tartu, Estonian University of Life Sciences, Tallinn University, Tehnopol, Tartu Science Park, IMECC",
+  "org": "Tallinn University of Technology, University of Tartu, Estonian University of Life Sciences, Tallinn University, Tehnopol Science and Business Park, Tartu Science Park, IMECC",
   "kind": "programme",
   "scope": "public",
   "status": "operational",

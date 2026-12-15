@@ -3,12 +3,12 @@
   "id": "tallinn-digital-twin-assistant",
   "name": "Tallinn digital twin AI assistant prototype",
   "name_et": "Tallinna digikaksiku AI-assistendi prototüüp",
-  "org": "Tallinn University, City of Tallinn officials",
+  "org": "Tallinn University, Tallinn City Government officials",
   "kind": "assistant",
   "scope": "local",
   "status": "completed",
   "date": "2025",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "url": "https://hci.tlu.ee/tallinn-city-digital-twin-2025/",
   "description": "Research prototype of a natural language assistant that finds city data and shows answers in a 3D city model.",
   "evidence": "The Tallinn University HCI project \"City of Tallinn (2025)\" produced an interactive user interface prototype, and four officials assessed three work scenarios. The source describes a concept, not a city service in use.",
@@ -16,6 +16,9 @@
   "license": null,
   "formats": [],
   "endpoints": [],
+  "part_of": [
+    "tallinn-digital-twin"
+  ],
   "sources": [
     {
       "title": "Tallinn University: City of Tallinn (2025)",

@@ -2,7 +2,7 @@
 
 # Law and public administration
 
-AI in courts, parliament, tax, customs and statistics. 9 entries, checked by 14 December 2026.
+AI in courts, parliament, tax, customs and statistics. 9 entries, checked by 15 December 2026.
 
 [All topics](README.md) | [Browse and filter](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?topic=law-and-administration) | [Add an entry](../CONTRIBUTING.md)
 

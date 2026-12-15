@@ -1,6 +1,6 @@
 /** Filters and sorts the entries that the page already contains. */
 import { bindFilters } from './filters.js';
-import { beginsWords, byRelevance, matchesTerms, normalize, toTerms } from './search.js';
+import { byRelevance, matcherOf, normalize, toTerms } from './search.js';
 
 const FILTERS = ['type', 'topic', 'status', 'scope'];
 
@@ -13,13 +13,13 @@ const count = document.querySelector('#result-count');
 const empty = document.querySelector('#no-results');
 
 const entries = [...document.querySelectorAll('[data-entry]')].map((card) => {
-  const { entry: id, names, words, scope, connections, traits = '' } = card.dataset;
+  const { entry: id, names, search, scope, connections, traits = '' } = card.dataset;
   const name = card.querySelector('.card__title').textContent;
   return {
     card,
     home: card.parentElement,
     name,
-    text: normalize(`${card.textContent} ${names} ${words}`),
+    text: normalize(search),
     traits: traits.split(' '),
     match: {
       id,
@@ -54,13 +54,12 @@ function arrange(compare) {
 function showMcpFilters() {
   mcpFilters.disabled = form.elements.type.value !== 'mcp';
   mcpFilters.hidden = mcpFilters.disabled;
+  if (mcpFilters.disabled) for (const box of mcpFilters.elements) box.checked = false;
 }
 
 let arrangement = 'q=';
 
-form.addEventListener('input', showMcpFilters);
-bindFilters(form, ({ q, order, ...values }) => {
-  showMcpFilters();
+function show({ q, order, ...values }) {
   const terms = toTerms(q);
   const isSearch = terms.length > 0;
   defaultOrder.textContent = isSearch ? 'Best match first' : 'By topic';
@@ -70,20 +69,23 @@ bindFilters(form, ({ q, order, ...values }) => {
     arrangement = wanted;
   }
 
-  // Parts of words count only when nothing else fits. Otherwise "EHIS" would also find "tehisintellekt".
-  const fits = entries.some(({ text }) => beginsWords(text, terms)) ? beginsWords : matchesTerms;
-  const traits = [...mcpFilters.elements].filter((box) => !mcpFilters.disabled && box.checked);
-  let visible = 0;
-  for (const { card, text, traits: own } of entries) {
-    const matches =
+  const traits = [...mcpFilters.elements].filter((box) => box.checked);
+  const filtered = entries.filter(
+    ({ card, traits: own }) =>
       FILTERS.every((name) => !values[name] || card.dataset[name] === values[name]) &&
-      traits.every(({ name }) => own.includes(name)) &&
-      fits(text, terms);
-    card.hidden = !matches;
-    if (matches) visible += 1;
-  }
+      traits.every(({ name }) => own.includes(name)),
+  );
+  // The search looks only at the entries that the filters leave, also when it chooses how to match.
+  const fits = matcherOf(
+    filtered.map(({ text }) => text),
+    terms,
+  );
+  const found = new Set(filtered.filter(({ text }) => fits(text)));
+  for (const entry of entries) entry.card.hidden = !found.has(entry);
   for (const group of groups) group.hidden = !group.querySelector('[data-entry]:not([hidden])');
   count.textContent =
-    visible === entries.length ? `${visible} entries` : `${visible} of ${entries.length} entries`;
-  empty.hidden = visible > 0;
-});
+    found.size === entries.length ? `${found.size} entries` : `${found.size} of ${entries.length} entries`;
+  empty.hidden = found.size > 0;
+}
+
+bindFilters(form, show, showMcpFilters);

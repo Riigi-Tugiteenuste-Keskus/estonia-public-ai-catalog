@@ -2,7 +2,7 @@
 
 # Agent skills
 
-Instructions with which AI agents use Estonian public data and services. 4 entries, checked by 14 December 2026.
+Instructions with which AI agents use Estonian public data and services. 4 entries, checked by 15 December 2026.
 
 [All topics](README.md) | [Browse and filter](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?topic=agent-skills) | [Add an entry](../CONTRIBUTING.md)
 

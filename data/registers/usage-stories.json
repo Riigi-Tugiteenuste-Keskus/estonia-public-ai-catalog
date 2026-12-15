@@ -120,7 +120,6 @@
     "description": "The web application is inspired by increasing the travel restriction between the Baltic States and by entering the starting point and the number of days off, a list of places worth a visit is generated!",
     "description_et": "Veebirakendus on inspireeritud Baltimaade vahelisest reisipiirangu tõstmisest ning sisestades alguspunkti ja vabade päevade arvu, genereeritakse nimekiri külastust väärivatest kohtadest!",
     "publisher": "ACTIONTHRIVE OÜ",
-    "publisher_et": "ACTIONTHRIVE OÜ",
     "created": "2020-12-10",
     "updated": "2023-01-11",
     "url": "https://andmed.eesti.ee/usage-stories/baltimaade-reisikaart"
@@ -380,7 +379,6 @@
     "description": "The application visualises the mobility of the Estonian population as of the end of February in order to illustrate the changes in the Estonian population caused by restrictions on movement created to prevent the spread of the corona.",
     "description_et": "Rakendus visualiseerib Eesti elanikkonna liiikuvust veebruari lõpust alates, et ilmestada koroona leviku tõkestamiseks loodud liikumispiirangutest tingitud muutusi Eesti elanikkonna hulgas.",
     "publisher": "Elisa Eesti AS",
-    "publisher_et": "Elisa Eesti AS",
     "created": "2020-12-10",
     "updated": "2023-01-11",
     "url": "https://andmed.eesti.ee/usage-stories/eesti-liikuvusstatistika"
@@ -1118,7 +1116,6 @@
     "description": "Fast chargers for electric cars are installed all over Estonia to ensure that all users of electric cars have sufficient freedom of movement.",
     "description_et": "Elektriautode kiirlaadijad on paigaldatud üle Eesti, et tagada kõigile elektriautode kasutajatele piisav liikumisvabadus.",
     "publisher": "Enefit OÜ",
-    "publisher_et": "Enefit OÜ",
     "created": "2020-12-10",
     "updated": "2023-01-11",
     "url": "https://andmed.eesti.ee/usage-stories/elektriautode-kiirlaadimistaristu"

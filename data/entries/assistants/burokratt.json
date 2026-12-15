@@ -2,7 +2,7 @@
   "$schema": "../../../schema/entry.schema.json",
   "id": "burokratt",
   "name": "Bürokratt",
-  "org": "Information System Authority (RIA) and participating institutions",
+  "org": "Information System Authority (RIA), participating institutions",
   "kind": "assistant",
   "scope": "state",
   "status": "operational",
@@ -13,9 +13,7 @@
   "evidence": "RIA's service page, updated on 25 May 2026, names 20 institutions or websites that use Bürokratt, including eesti.ee, id.ee, the Tax and Customs Board and Rae municipality. The same page lists joining the bots into one network as work for 2026, not as completed. Applications and bookings are described as a future vision.",
   "access": "People use the chat window on a participating website. The software is free for institutions, which pay for hosting and language model use and maintain the answer sources with onboarding support from RIA. The public buerokratt.ee site is a test environment. A risk assessment of 30 September 2026 requires the location, roles and retention periods of data processing to be assessed and significant answers to be checked. It does not cover deployments on an institution's own infrastructure.",
   "license": null,
-  "formats": [
-    "XLSX"
-  ],
+  "formats": [],
   "endpoints": [
     {
       "type": "Source code",

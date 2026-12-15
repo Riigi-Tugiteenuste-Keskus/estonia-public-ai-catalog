@@ -72,7 +72,7 @@ const FOOTER = [
 const isExternal = (href) => /^https?:/.test(href);
 
 /** Relative path from a page such as "catalog/burokratt/" back to the site root. */
-export const rootOf = (pagePath) => '../'.repeat(pagePath.split('/').length - 1) || './';
+const rootOf = (pagePath) => '../'.repeat(pagePath.split('/').length - 1) || './';
 
 /**
  * Wraps the content of a page in the shared document.
@@ -84,6 +84,8 @@ export const rootOf = (pagePath) => '../'.repeat(pagePath.split('/').length - 1)
  * @param {string} [page.heading] Title in the bar under the menu, when it differs from the title of the page.
  * @param {[string, string][]} [page.trail] Links to the pages above this one as [href, label].
  * @param {string[]} [page.scripts] Extra scripts from assets/scripts.
+ * @param {boolean} [page.showsAddress] The scripts change the layout by the address of the page, so the
+ *   browser is asked to draw the page only after them. Otherwise the content would jump.
  * @param {object} [page.structuredData] schema.org object.
  * @param {string} [page.root] Replaces the relative root, for pages served from any address.
  * @param {unknown} page.content
@@ -128,7 +130,7 @@ export function layout(page) {
 <meta property="og:image" content="${SITE_URL}assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="module" src="${root}assets/scripts/site.js"></script>
-${(page.scripts ?? []).map((script) => html`<script type="module" src="${root}assets/scripts/${script}"></script>\n`)}${structuredData}
+${(page.scripts ?? []).map((script) => html`<script type="module"${page.showsAddress && raw(' blocking="render"')} src="${root}assets/scripts/${script}"></script>\n`)}${structuredData}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>

@@ -1,6 +1,7 @@
 import { formatDate, formatNumber } from '../lib/text.js';
-import { ALTERNATIVE, FACETS, LANGUAGE, LINK, TEXT, TITLE } from './assets/scripts/register-rows.js';
-import { html, raw } from './html.js';
+import { ALTERNATIVE, facetValuesOf, LANGUAGE, LINK, TEXT, TITLE } from './assets/scripts/register-rows.js';
+import { matcherOf, normalize, toTerms } from './assets/scripts/search.js';
+import { html } from './html.js';
 
 /** Hosts of the addresses of an entry, as people also search by the name of a site. */
 const hostsOf = ({ url, endpoints }) =>
@@ -24,12 +25,19 @@ const traitsOf = (entry) =>
 /** Names that mean the same as the one on the card, for the search on the catalog page. */
 const otherNames = (entry) => [entry.name_et, ...entry.name_keywords].filter(Boolean).join(' ');
 
-/** Words that the search on the catalog page looks at, besides the visible text and the other names. */
-const searchWords = (entry, taxonomy) =>
+/** Everything that the search of the catalog looks at: what a card shows, and other words for the same. */
+export const searchText = (entry, taxonomy) =>
   [
+    entry.name,
+    entry.org,
+    entry.description,
+    otherNames(entry),
     entry.id,
     ...entry.keywords,
     ...entry.source_names,
+    taxonomy.kinds[entry.kind].label,
+    taxonomy.statuses[entry.status].label,
+    entry.date && formatDate(entry.date),
     taxonomy.sections[entry.section].label,
     taxonomy.scopes[entry.scope].label,
     ...entry.formats,
@@ -38,17 +46,27 @@ const searchWords = (entry, taxonomy) =>
     .filter(Boolean)
     .join(' ');
 
-export const searchText = (entry, taxonomy) =>
-  [entry.name, entry.org, entry.description, otherNames(entry), searchWords(entry, taxonomy)].join(' ');
+/** The entries that the catalog page shows for a query, out of the ones that its filters leave. */
+export function findEntries(entries, taxonomy, query) {
+  const texts = entries.map((entry) => normalize(searchText(entry, taxonomy)));
+  const fits = matcherOf(texts, toTerms(query));
+  return entries.filter((_, position) => fits(texts[position]));
+}
 
-/** @param {{ entry: import('../lib/catalog.js').Entry, taxonomy: object, root: string, level?: number }} props */
-export function entryCard({ entry, taxonomy, root, level = 3 }) {
-  return html`<li class="card" data-entry="${entry.id}" data-type="${entry.kind}" data-topic="${entry.section}" data-status="${entry.status}" data-scope="${entry.scope}" data-date="${entry.date ?? ''}"${entry.mcp && html` data-traits="${traitsOf(entry).join(' ')}"`} data-connections="${entry.used_by.length + entry.parts.length}" data-names="${otherNames(entry)}" data-words="${searchWords(entry, taxonomy)}">
+const filterAttributes = (entry, taxonomy) =>
+  html` data-entry="${entry.id}" data-type="${entry.kind}" data-topic="${entry.section}" data-status="${entry.status}" data-scope="${entry.scope}" data-date="${entry.date ?? ''}"${entry.mcp && html` data-traits="${traitsOf(entry).join(' ')}"`} data-connections="${entry.used_by.length + entry.parts.length}" data-names="${otherNames(entry)}" data-search="${searchText(entry, taxonomy)}"`;
+
+/**
+ * @param {{ entry: import('../lib/catalog.js').Entry, taxonomy: object, root: string, filterable?: boolean }} props
+ *   A filterable card carries what the script of the catalog page filters, sorts and searches by.
+ */
+export function entryCard({ entry, taxonomy, root, filterable = false }) {
+  return html`<li class="card"${filterable && filterAttributes(entry, taxonomy)}>
 <p class="card__kind">${taxonomy.kinds[entry.kind].label}</p>
-${raw(`<h${level} class="card__title">`)}<a href="${root}catalog/${entry.id}/">${entry.name}</a>${raw(`</h${level}>`)}
+<h3 class="card__title"><a href="${root}catalog/${entry.id}/">${entry.name}</a></h3>
 <p class="card__org">${entry.org}</p>
 <p class="card__text">${entry.description}</p>
-<p class="card__meta"><span>${taxonomy.statuses[entry.status].label}</span>${entry.date && html`<span>${formatDate(entry.date)}</span>`}</p>
+<p class="card__meta"><span>${taxonomy.statuses[entry.status].label}</span>${entry.date && html` <span>${formatDate(entry.date)}</span>`}</p>
 </li>
 `;
 }
@@ -78,9 +96,7 @@ ${rows.map(({ label, value, href, meaning }) => {
 
 /** A row of a register index. Same markup as drawRow in assets/scripts/register.js. */
 export function recordItem(row, index) {
-  const values = index.facets.flatMap((facet, position) =>
-    row[FACETS + position].map((value) => facet.values[value]),
-  );
+  const values = facetValuesOf(row, index.facets);
   const language = row[LANGUAGE] && html` lang="${row[LANGUAGE]}"`;
   return html`<li class="record"><p class="record__title"${language}>${
     row[LINK] ? html`<a href="${index.baseUrl}${row[LINK]}">${row[TITLE]}</a>` : row[TITLE]
@@ -90,9 +106,15 @@ export function recordItem(row, index) {
 `;
 }
 
-/** Code with a copy button, which site.js adds. */
-export const codeBlock = (code, label) =>
-  html`<div class="code" data-copy>${label && html`<p class="code__label">${label}</p>`}<pre tabindex="0"><code>${code}</code></pre></div>`;
+/**
+ * Code with a copy button, which site.js adds. The button copies the text of the code. Code with markup
+ * in it, such as a link with a hint for screen readers, names the text to copy in "copy".
+ *
+ * @param {unknown} code
+ * @param {{ label?: string, copy?: string, id?: string }} [options]
+ */
+export const codeBlock = (code, { label, copy, id } = {}) =>
+  html`<div class="code" data-copy${copy && html`="${copy}"`}>${label && html`<p class="code__label">${label}</p>`}<pre tabindex="0"><code${id && html` id="${id}"`}>${code}</code></pre></div>`;
 
 /** Drop-down filter. @param {[string, string][]} options Values and labels. */
 export const selectFilter = ({ name, label, all, options }) =>

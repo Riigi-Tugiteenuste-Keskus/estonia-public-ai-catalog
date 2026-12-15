@@ -6,10 +6,10 @@ A snapshot of the public registers of the [Estonian data portal](https://andmed.
 
 | Item | Count | How to read it |
 | --- | ---: | --- |
-| Datasets | 8494 | Metadata records from the v3 search, the same number as in the [statistics of the portal](https://andmed.eesti.ee/api/statistics/counts). They include the third sector and restricted data. |
+| Datasets | 8494 | Metadata records from the v3 search, the same number as in the [statistics of the portal](https://andmed.eesti.ee/api/statistics/counts). They include the third sector and restricted data. The record "Timepatch" ("Ajapaik.ee avaandmed") has no publisher name. |
 | Records with the access code `PUBLIC` | 8435 | `PUBLIC` sets no licence and does not guarantee a working download. |
 | Restricted and undefined access | 19 and 40 | `RESTRICTED` and a missing value. |
-| Information holders | 122 | Profiles, 107 of them with at least one dataset. The record "Ajapaik.ee avaandmed" has no publisher name. |
+| Information holders | 122 | Profiles, 107 of them with at least one dataset. |
 | Data services | 55 | 45 records have at least one service address and 48 have a licence. |
 | Usage stories | 141 | Examples of data use, not necessarily related to AI. |
 | High-value datasets | 18 | The HVD filter of the portal. |

@@ -3,7 +3,7 @@
   "id": "iti-learning-app",
   "name": "ITI learning app",
   "name_et": "ITI",
-  "org": "AI Leap Foundation, OpenAI, Estonian educational psychologists and researchers, Institute of the Estonian Language",
+  "org": "AI Leap Foundation, OpenAI, Estonian educational psychologists and researchers, Institute of the Estonian Language (EKI)",
   "kind": "assistant",
   "scope": "state",
   "status": "operational",

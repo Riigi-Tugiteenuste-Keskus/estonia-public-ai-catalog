@@ -30,7 +30,7 @@
       "url": "https://ted-mcp.eu/mcp"
     },
     {
-      "type": "REST API",
+      "type": "API",
       "url": "https://ted-mcp.eu/api/v1/search"
     },
     {

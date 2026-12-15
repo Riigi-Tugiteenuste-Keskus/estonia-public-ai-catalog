@@ -39,6 +39,13 @@ test('text has a contrast of at least 7 to 1 on every surface', () => {
   }
 });
 
+test('a pale button has a border, so that it stands apart from the text around it', () => {
+  for (const selector of ['.button--pearl', '.record__copy']) {
+    const rules = [...styles.matchAll(new RegExp(`^\\${selector} \\{([^}]*)\\}`, 'gm'))];
+    assert.match(rules.at(-1)[1], /border: 1px solid var\(--control-line\);/, selector);
+  }
+});
+
 test('the focus and the borders of controls have a contrast of at least 3 to 1', () => {
   for (const [line, surfaces] of [
     ['blue-focus', LIGHT],

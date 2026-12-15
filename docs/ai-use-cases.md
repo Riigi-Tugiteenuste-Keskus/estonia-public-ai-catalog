@@ -18,4 +18,4 @@ The introduction of Kratid.ee mentions about 200 applications, its public collec
 - Tech Watch and AI Watch records keep the English text of the source, published by the European Commission, Joint Research Centre under CC BY 4.0. Typographic characters were normalised.
 - Names of areas were brought to one list, so that the three registers can be filtered together.
 - The Kratid.ee record of Neurotõlge repeats the description of Neurokõne. A note marks this.
-- The record "AI Robot Judge" is a historical claim of the register. It does not confirm that a robot judge has been used in Estonia. A note marks this too.
+- The two records "AI Robort Judge for small claims in Estonia", spelled as in their registers, are a historical claim. They do not confirm that a robot judge has been used in Estonia. A note marks this too.

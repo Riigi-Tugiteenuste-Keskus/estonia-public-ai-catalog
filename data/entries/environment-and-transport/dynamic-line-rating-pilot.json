@@ -3,7 +3,7 @@
   "id": "dynamic-line-rating-pilot",
   "name": "Dynamic line rating pilot (DLR)",
   "name_et": "Elektriliinide dünaamilise läbilaskevõime piloot (DLR)",
-  "org": "Elering, Gridraven",
+  "org": "Elering AS, Gridraven",
   "kind": "ai",
   "scope": "public",
   "status": "historical",

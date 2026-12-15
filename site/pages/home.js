@@ -1,17 +1,17 @@
+import { mcpAddress } from '../../lib/mcp.js';
 import { issueUrl, REPOSITORY_URL, SITE_URL, TITLE } from '../../lib/repository.js';
 import { countBy, formatDate, formatNumber, plural } from '../../lib/text.js';
-import { matchesTerms, normalize, toTerms } from '../assets/scripts/search.js';
-import { barList, codeBlock, searchText } from '../components.js';
+import { normalize } from '../assets/scripts/search.js';
+import { barList, codeBlock, findEntries } from '../components.js';
 import { html, raw } from '../html.js';
 import { layout } from '../layout.js';
 
 const DESCRIPTION = 'MCP servers, AI agents, open data and AI projects of the Estonian public sector.';
 
-const CONNECT = {
-  'Claude Code':
-    'claude mcp add --transport http --scope user andmete-portaal https://andmed.eesti.ee/api/mcp',
-  Codex: 'codex mcp add andmete-portaal --url https://andmed.eesti.ee/api/mcp',
-};
+const connectCommands = (address) => ({
+  'Claude Code': `claude mcp add --transport http --scope user andmete-portaal ${address}`,
+  Codex: `codex mcp add andmete-portaal --url ${address}`,
+});
 
 /** Cities with entries of their own. The style sheet places the links on the map. */
 const CITIES = ['Tallinn', 'Tartu', 'Pärnu'];
@@ -21,8 +21,7 @@ const share = (value, total) => `${Math.round((100 * value) / total)}%`;
 function hero({ entries, taxonomy, map }) {
   const local = entries.filter((entry) => entry.section === 'local-government');
   const cities = CITIES.map((city) => {
-    const terms = toTerms(city);
-    const count = local.filter((entry) => matchesTerms(normalize(searchText(entry, taxonomy)), terms)).length;
+    const count = findEntries(local, taxonomy, city).length;
     return html`<li class="map-link map-link--${normalize(city)}"><a href="catalog/?topic=local-government&amp;q=${encodeURIComponent(city)}">${city} <span>${count}<span class="visually-hidden"> ${count === 1 ? 'entry' : 'entries'}</span></span></a></li>\n`;
   });
   return html`<section class="tile tile--light hero">
@@ -43,14 +42,15 @@ ${cities}</ul>
 }
 
 function connect({ entries, reports }) {
-  const { tools } = reports.portalMcp;
+  const { tools, entry } = reports.portalMcp;
+  const address = mcpAddress(entries.find(({ id }) => id === entry));
   const open = tools.filter((tool) => tool.access === 'public').length;
   const servers = entries.filter((entry) => entry.kind === 'mcp').length;
   return html`<section class="tile tile--dark" aria-labelledby="connect">
 <h2 id="connect">Ask the Estonian data portal from your AI client</h2>
 <p class="lead">The portal runs an official MCP server. Of its ${tools.length} tools, ${open} are public and need no account or key.</p>
 <div class="stack">
-${Object.entries(CONNECT).map(([client, command]) => codeBlock(command, client))}
+${Object.entries(connectCommands(address)).map(([client, command]) => codeBlock(command, { label: client }))}
 </div>
 <p class="actions"><a class="button" href="guides/data-portal-mcp/">Read the MCP guide</a> <a class="button button--ghost" href="catalog/?type=mcp">All ${servers} MCP servers</a></p>
 </section>`;

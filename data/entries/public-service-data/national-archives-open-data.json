@@ -13,7 +13,7 @@
   "description": "Hierarchical metadata of archival fonds and records as apeEAD XML and ZIP files.",
   "evidence": "The official open data page names five ZIP files and XML files by fonds and allows CC0 use of metadata. A checked XML sample and the film archive ZIP link returned 404 over both HTTP and HTTPS. The page has no publication or update date.",
   "access": "The documentation is public, but the checked file links were not available. The CC0 terms for metadata and CC BY-SA terms for digital images apply to published material. Archival records with access limits are handled separately.",
-  "license": "CC0 (metadata), CC BY-SA (digital images)",
+  "license": "CC0 1.0 (metadata), CC BY-SA (digital images)",
   "formats": [
     "apeEAD XML",
     "ZIP"

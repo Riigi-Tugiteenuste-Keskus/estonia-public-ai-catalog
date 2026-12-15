@@ -15,6 +15,7 @@
   "access": "Public MCP service with no account or API key, with rate limits. Responses include a link to the official text and the validity period of the version, including published future versions. Names, personal circumstances and documents should not be sent. The service returns legal references, not legal advice.",
   "license": null,
   "formats": [
+    "Streamable HTTP",
     "JSON"
   ],
   "mcp": {
@@ -30,7 +31,7 @@
       "url": "https://mcp.minutark.ee/"
     },
     {
-      "type": "JSON",
+      "type": "Status file",
       "url": "https://mcp.minutark.ee/status"
     }
   ],
@@ -47,7 +48,7 @@
       "url": "https://minutark.ee/en/status.html"
     },
     {
-      "title": "minutark MCP: machine-readable corpus status",
+      "title": "Teststuff OÜ: minutark MCP, machine-readable corpus status",
       "url": "https://mcp.minutark.ee/status"
     }
   ]

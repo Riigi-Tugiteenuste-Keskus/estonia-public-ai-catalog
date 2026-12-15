@@ -1,5 +1,6 @@
 import { BRANCH, issueUrl, REPOSITORY_URL } from '../../lib/repository.js';
 import { MCP } from '../assets/scripts/entry.js';
+import { codeBlock } from '../components.js';
 import { html, raw } from '../html.js';
 import { layout } from '../layout.js';
 
@@ -40,8 +41,8 @@ const choice = (
 const limitsOf = ({ minLength, maxLength, pattern, format }) => ({
   ...(minLength && { minlength: minLength }),
   ...(maxLength && { maxlength: maxLength }),
-  // A pattern attribute has to match the whole text, while the one for addresses only covers the start.
-  ...(pattern && { pattern: format === 'uri' ? 'https?://.+' : pattern }),
+  // Addresses are checked by the script of the form, which also accepts "HTTPS" and names the problem.
+  ...(pattern && format !== 'uri' && { pattern }),
 });
 
 /** Two controls that belong together, such as the title and the address of a source. */
@@ -56,7 +57,7 @@ const pair = (fields) => html`<div class="field-row" data-row>${fields.map(
 `;
 
 /** Suggestions for the type of a technical address. Other types can be typed in. */
-const ADDRESS_TYPES = [MCP, 'REST API', 'API', 'OpenAPI', 'Source code', 'Web app', 'File', 'WMS', 'WFS'];
+const ADDRESS_TYPES = [MCP, 'API', 'OpenAPI', 'Source code', 'Web app', 'File', 'WMS', 'WFS'];
 
 export function renderContribute({ taxonomy, schema }) {
   const limits = Object.fromEntries(
@@ -89,7 +90,7 @@ ${choice('kind', 'Type', taxonomy.kinds)}
 ${choice('status', 'Stage', taxonomy.statuses)}
 ${choice('scope', 'Scope', taxonomy.scopes)}
 </div>
-${field({ name: 'id', label: 'Identifier', type: 'text', hint: 'Lowercase English words joined by hyphens. Leave it empty to use the name.', ...limits.id })}
+${field({ name: 'id', label: 'Identifier', type: 'text', hint: 'Lowercase letters, digits and hyphens. Leave it empty to use the name.', ...limits.id })}
 </fieldset>
 <fieldset id="mcp-facts" disabled hidden>
 <legend>MCP server</legend>
@@ -118,7 +119,7 @@ ${pair([
 <fieldset>
 <legend>Use</legend>
 ${field({ name: 'access', label: 'Access and limits', hint: 'Who can use it, how, and with what limits. Leave it empty when the sources do not say.', lines: 4, ...limits.access })}
-${field({ name: 'license', label: 'Licence', type: 'text', hint: 'As named by the source.' })}
+${field({ name: 'license', label: 'Licence', type: 'text', hint: 'As named by the source.', ...limits.license })}
 ${field({ name: 'formats', label: 'Formats', type: 'text', hint: 'Separated by commas, for example JSON, CSV.' })}
 <div class="rows" data-rows="endpoints">
 <p class="rows__title">Technical addresses</p>
@@ -136,7 +137,7 @@ ${pair([
 </form>
 <section class="entry-form__preview" aria-labelledby="preview-title">
 <h2 id="preview-title">Entry file</h2>
-<div class="code" data-copy><pre tabindex="0"><code id="entry-preview"></code></pre></div>
+${codeBlock('', { id: 'entry-preview' })}
 </section>
 </div>
 <noscript><p class="empty">The form needs JavaScript. You can also <a href="${issueUrl('add-entry')}">open an issue</a>.</p></noscript>

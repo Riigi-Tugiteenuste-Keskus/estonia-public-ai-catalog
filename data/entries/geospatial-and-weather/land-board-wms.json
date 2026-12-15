@@ -16,8 +16,7 @@
   "license": null,
   "formats": [
     "WMS",
-    "XML",
-    "raster images"
+    "XML"
   ],
   "endpoints": [
     {

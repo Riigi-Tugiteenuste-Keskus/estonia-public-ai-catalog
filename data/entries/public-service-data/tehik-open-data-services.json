@@ -23,7 +23,7 @@
   ],
   "endpoints": [
     {
-      "type": "REST API",
+      "type": "API",
       "url": "https://rest-avaandmed.tehik.ee/flu/"
     },
     {

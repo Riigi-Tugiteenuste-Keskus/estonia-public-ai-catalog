@@ -9,7 +9,8 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { loadCatalog } from '../lib/catalog.js';
 import { checkLinks, collectLinks } from '../lib/links.js';
-import { mcpAddress, table } from '../lib/markdown.js';
+import { table } from '../lib/markdown.js';
+import { mcpAddress } from '../lib/mcp.js';
 import { fromRoot } from '../lib/paths.js';
 import { publishReport } from '../lib/report.js';
 import { REPOSITORY_URL, SITE_URL } from '../lib/repository.js';
@@ -17,7 +18,9 @@ import { REPOSITORY_URL, SITE_URL } from '../lib/repository.js';
 /** The site and the repository are tested separately, and may not be public yet. */
 const OWN_ADDRESSES = [SITE_URL, REPOSITORY_URL];
 
-const guides = (await readdir(fromRoot('docs'))).map((file) => `docs/${file}`);
+const guides = (await readdir(fromRoot('docs')))
+  .filter((file) => file.endsWith('.md'))
+  .map((file) => `docs/${file}`);
 const root = (await readdir(fromRoot())).filter((file) => file.endsWith('.md'));
 const documents = await Promise.all(
   [...root, ...guides].map(async (file) => ({ file, text: await readFile(fromRoot(file), 'utf8') })),
@@ -25,7 +28,7 @@ const documents = await Promise.all(
 
 const { entries } = await loadCatalog();
 const links = collectLinks({ entries, documents });
-const servers = new Set(entries.filter(({ kind }) => kind === 'mcp').map(mcpAddress));
+const servers = new Set(entries.map(mcpAddress));
 const urls = [...links.keys()].filter(
   (url) => !servers.has(url) && !OWN_ADDRESSES.some((own) => url.startsWith(own)),
 );

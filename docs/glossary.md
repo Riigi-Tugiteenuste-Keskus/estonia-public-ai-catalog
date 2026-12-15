@@ -19,7 +19,9 @@ This page explains the words and short forms of the catalog in plain words. The 
 | Digital twin | A digital copy of a city or a building, used for planning and tests. |
 | Distribution | One file or link that gives the data of a dataset. A dataset can have several. |
 | Endpoint | The web address at which a program reaches a service. |
+| e-Resident | A person who has a digital identity of Estonia without living there. |
 | Fine-tuning | Extra training that fits a finished AI model to one task or language. |
+| Gateway | A service that takes requests and passes them on to other services. |
 | High-value dataset | Public data that EU rules ask states to share free of charge. |
 | Information holder | A body that has public information and shares it. |
 | Kratt | A helper from Estonian folk tales. The public sector uses the word for AI. |
@@ -47,6 +49,12 @@ This page explains the words and short forms of the catalog in plain words. The 
 | --- | --- | --- |
 | AI | Artificial intelligence | Programs that do tasks such as writing, or seeing what is in a picture. |
 | API | Application programming interface | Rules by which one program asks another for data or a task. |
+| Azure AD | Azure Active Directory | The sign-in service of Microsoft for organisations. |
+| BF16 | Brain floating point, 16 bits | A way to store the numbers of an AI model in less space. |
+| Cloudflare Worker | Name of a service | A small program that runs on the servers of the company Cloudflare. |
+| CT | Computed tomography | X-ray pictures of the body in layers. |
+| Docker | Name of a program | A program that runs software in a closed container, so that it works the same on every computer. |
+| GET, POST | Names of HTTP methods | The two most common kinds of web request. GET asks for data, and POST sends some. |
 | GraphQL | Graph Query Language | A query language for APIs, in which the program names the exact data that it wants. |
 | HPC | High-performance computing | Work on very powerful computers. |
 | HTTP, HTTPS | Hypertext Transfer Protocol | Rules by which web pages and data are sent. HTTPS is the protected form. |
@@ -55,31 +63,44 @@ This page explains the words and short forms of the catalog in plain words. The 
 | JSON-RPC | JSON Remote Procedure Call | Messages in which one program asks another to do something. MCP uses them. |
 | JWT | JSON Web Token | A signed access token. |
 | LLM | Large language model | An AI model that has learned from a great amount of text and can write text. |
+| LUMI | Name of a supercomputer | A European supercomputer in Finland that Estonia shares. |
 | MCP | Model Context Protocol | Shared rules that let an AI client use tools and data of other systems. |
 | MVP | Minimum viable product | The first version of a product that people can use. |
 | NLP | Natural language processing | Handling of human language by programs. |
+| npx, uvx | Names of commands | Commands that fetch a program and run it at once, for JavaScript and for Python. |
 | OAuth | Open Authorization | A way to let a program act for you without giving it your password. |
+| OpenAPI | OpenAPI Specification | A file that describes what an API offers, for programs and for people. |
+| Parquet | Name of a file type | A file format for large tables. |
 | PKCE | Proof Key for Code Exchange | Extra protection when signing in with OAuth. |
 | RAG | Retrieval-augmented generation | A way to let a language model answer from chosen documents. |
 | REST | Representational State Transfer | A common kind of API that works through web addresses. |
+| Safetensors | Name of a file type | A file format for the numbers of an AI model. |
 | S3 | Simple Storage Service | A common way to store files in the cloud. |
+| SFTP | SSH File Transfer Protocol | A protected way to move files between computers. |
+| SME | Small or medium-sized enterprise | A company with fewer than 250 employees. |
 | SOAP | Simple Object Access Protocol | An older kind of API that sends messages in XML. |
 | SSE | Server-Sent Events | A way for a server to send an answer in parts. |
+| stdio | Standard input and output | The way in which an AI client talks to an MCP server on the same computer. |
+| Streamable HTTP | Name of a connection in MCP | The way in which an AI client talks to an MCP server over the web. |
 | URL, URI | Uniform Resource Locator, Identifier | A web address, or another name of one thing. |
 | UUID | Universally unique identifier | A long code that names one record. |
+| WCAG | Web Content Accessibility Guidelines | International rules that make websites usable for everyone. |
 
 ## Data and maps
 
 | Short form | Stands for | What it means |
 | --- | --- | --- |
+| ArcGIS | Name of a program | Map software of the company Esri. Its REST API gives map data to programs. |
 | CAMT.053 | Cash management message 053 | A bank statement that programs can read. |
 | CSV, TSV | Comma-separated or tab-separated values | A simple table as text. |
 | DATEX II | Data exchange, second version | A European format for road traffic data. |
 | DCAT-AP | Data Catalogue Vocabulary, application profile | The European way to describe datasets in catalogs. |
 | DGN, DWG | Names of file types | Files of drawing programs. |
 | EDM | Europeana Data Model | A format for describing works in libraries and museums. |
+| EPUB | Electronic publication | A file format for e-books. |
 | GDB | Geodatabase | A map data format of the company Esri. |
 | GeoJSON | Geographic JSON | JSON for points, lines and areas on a map. |
+| GeoTIFF | Geographic Tagged Image File Format | A picture file that knows its place on a map. |
 | GIS | Geographic information system | A program for maps and data about places. |
 | GML | Geography Markup Language | XML for map data. |
 | GPKG | GeoPackage | An open file format for map data. |
@@ -87,6 +108,8 @@ This page explains the words and short forms of the catalog in plain words. The 
 | HTML | HyperText Markup Language | The language of web pages. |
 | INSPIRE | Infrastructure for Spatial Information in Europe | EU rules for sharing map data in the same form. |
 | JSON, JSONL | JavaScript Object Notation | Data as simple text that programs read easily. JSONL has one record on each line. |
+| JSON-stat, JSONP | JSON for statistics, JSON with padding | JSON for tables of statistics, and an older way for a web page to get JSON from another site. |
+| L-EST97 | Lambert-Est 1997 | The coordinate system of Estonian maps. |
 | LiDAR | Light detection and ranging | Measuring with laser light, for example from an aircraft. |
 | MARC21, MARCXML | Machine-readable cataloguing | Formats for library records. |
 | METS, ALTO | Metadata Encoding and Transmission Standard, Analyzed Layout and Text Object | Formats for scanned books and newspapers. |
@@ -102,8 +125,10 @@ This page explains the words and short forms of the catalog in plain words. The 
 | SHP | Shapefile | A common file format for map data. |
 | SQLite, PostgreSQL | Names of database programs | Programs that keep data in tables. SQLite keeps all of it in one file. |
 | STAC | SpatioTemporal Asset Catalog | A way to list satellite images by place and time. |
+| TAB | Name of a file type | A map data format of the program MapInfo. |
 | WFS | Web Feature Service | A service that gives map data as objects, such as roads or borders. |
 | WMS, WMTS | Web Map Service, Web Map Tile Service | Services that give pictures of maps, whole or in small tiles. |
+| XYZ | Name of a file type | A text file with the place and the height of points. |
 | XML | Extensible Markup Language | Data as text with named parts. |
 | YAML | YAML Ain't Markup Language | Text that holds the settings of a program. |
 | Z39.50 | Name of a standard | An older way for programs to search library catalogs. |
@@ -139,8 +164,10 @@ This page explains the words and short forms of the catalog in plain words. The 
 | RMIT | IT Centre of the Ministry of Finance |
 | RTK | State Shared Service Centre |
 | TAI | National Institute for Health Development |
+| TalTech | Tallinn University of Technology |
 | TEHIK | Health and Welfare Information Systems Centre |
 | AS, OÜ, MTÜ, SA | Endings of names: public limited company, private limited company, non-profit association, foundation |
+| SIA, AB, BVBA | Endings of the names of companies from Latvia, Sweden and Belgium |
 
 ## Estonian systems and data collections
 

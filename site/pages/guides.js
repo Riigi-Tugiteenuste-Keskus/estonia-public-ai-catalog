@@ -18,7 +18,7 @@ export const GUIDES = [
 
 export const readGuide = (slug, markdown) => ({
   slug,
-  ...renderGuide(markdown, { source: `docs/${slug}.md`, root: '../../' }),
+  ...renderGuide(markdown, { source: `docs/${slug}.md`, root: '../../', guides: GUIDES }),
 });
 
 const SUMMARY_LENGTH = 220;

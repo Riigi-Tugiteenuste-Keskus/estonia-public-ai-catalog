@@ -1,4 +1,5 @@
-/** What the build and the browser share to draw the rows of a register. */
+/** What the build and the browser share to draw and search the rows of a register. */
+import { normalize } from './search.js';
 
 /** Number of records drawn at a time. */
 export const BATCH = 50;
@@ -27,3 +28,13 @@ export const TEXT = 4;
 /** Language of the title when it is not English, otherwise empty. */
 export const LANGUAGE = 5;
 export const FACETS = 6;
+
+/** The values of every facet of a row, as texts. */
+export const facetValuesOf = (row, facets) =>
+  facets.flatMap((facet, position) => row[FACETS + position].map((value) => facet.values[value]));
+
+/** What the search compares with a query: the text of a row and its identifier, both normalized. */
+export const toRecord = (row, facets) => ({
+  text: normalize([row[TITLE], row[ALTERNATIVE], row[TEXT], ...facetValuesOf(row, facets)].join(' ')),
+  id: normalize(row[IDENTIFIER]),
+});

@@ -3,7 +3,7 @@
   "id": "estonian-subject-thesaurus",
   "name": "Estonian Subject Thesaurus (EMS)",
   "name_et": "Eesti märksõnastik EMS",
-  "org": "ELNET Consortium and participating libraries",
+  "org": "ELNET Consortium, participating libraries",
   "kind": "data",
   "scope": "public",
   "status": "operational",
@@ -20,7 +20,7 @@
   ],
   "endpoints": [
     {
-      "type": "Sample API request",
+      "type": "Sample request",
       "url": "https://ems.elnet.ee/teenus.php?vorming=X&sona=kaubam%C3%A4rgid"
     }
   ],

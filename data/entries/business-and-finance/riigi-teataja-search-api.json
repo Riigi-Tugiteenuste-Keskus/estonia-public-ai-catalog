@@ -3,7 +3,7 @@
   "id": "riigi-teataja-search-api",
   "name": "Riigi Teataja legislation search",
   "name_et": "Riigi Teataja õigusaktide otsing",
-  "org": "Riigi Teataja (State Gazette)",
+  "org": "Ministry of Justice and Digital Affairs, Centre of Registers and Information Systems (RIK)",
   "kind": "data",
   "scope": "state",
   "status": "operational",
@@ -20,7 +20,7 @@
   ],
   "endpoints": [
     {
-      "type": "Sample search",
+      "type": "Sample request",
       "url": "https://www.riigiteataja.ee/api/oigusakt_otsing/1/otsi?pealkiri=Avaliku%20teabe%20seadus&kehtiv=2026-12-14"
     }
   ],

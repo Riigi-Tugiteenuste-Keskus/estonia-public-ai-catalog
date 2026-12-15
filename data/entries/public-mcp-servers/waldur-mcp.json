@@ -2,7 +2,7 @@
   "$schema": "../../../schema/entry.schema.json",
   "id": "waldur-mcp",
   "name": "Waldur remote MCP server",
-  "org": "University of Tartu and OpenNode",
+  "org": "University of Tartu, OpenNode",
   "kind": "mcp",
   "scope": "public",
   "status": "documented",

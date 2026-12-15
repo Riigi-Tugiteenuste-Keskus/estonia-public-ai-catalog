@@ -5,7 +5,7 @@
   "name_et": "e-riigi koodivaramu",
   "org": "Information System Authority (RIA), Ministry of Economic Affairs and Communications",
   "kind": "infra",
-  "scope": "public",
+  "scope": "state",
   "status": "operational",
   "date": "2019-04-26",
   "checked": "2026-12-14",
@@ -17,7 +17,7 @@
   "formats": [],
   "endpoints": [
     {
-      "type": "Code repository",
+      "type": "Source code",
       "url": "https://koodivaramu.eesti.ee/"
     }
   ],

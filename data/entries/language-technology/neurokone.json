@@ -3,7 +3,7 @@
   "id": "neurokone",
   "name": "Neurokõne speech synthesis",
   "name_et": "Neurokõne",
-  "org": "University of Tartu, Institute of the Estonian Language",
+  "org": "University of Tartu, Institute of the Estonian Language (EKI)",
   "kind": "ai",
   "scope": "public",
   "status": "operational",

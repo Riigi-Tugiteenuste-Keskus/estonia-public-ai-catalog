@@ -3,7 +3,7 @@
   "id": "muis-linked-data",
   "name": "Museum information system (MuIS) linked data",
   "name_et": "MuIS püsiviited ja avaandmete liides",
-  "org": "Ministry of Culture and museums that use MuIS",
+  "org": "Ministry of Culture, museums that use MuIS",
   "kind": "data",
   "scope": "state",
   "status": "operational",
@@ -13,7 +13,7 @@
   "description": "Descriptions of public museum objects and their links to events, people, organisations and vocabulary terms in RDF/XML.",
   "evidence": "The official documentation describes the RDF interface for public objects. A request for object 1522095 returned RDF/XML. The response allows metadata use under CC0 and notes possible limits on images. The guide has no publication date.",
   "access": "Returns only data published in the portal. The header Accept: application/rdf+xml returns RDF. The interface has no search of its own, but portal search results can be exported as RDF. Image rights must be checked separately.",
-  "license": "CC0 (metadata)",
+  "license": "CC0 1.0 (metadata)",
   "formats": [
     "RDF/XML"
   ],

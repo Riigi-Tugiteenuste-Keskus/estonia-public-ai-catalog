@@ -14,6 +14,7 @@
   "access": "Public HTTPS MCP server without authentication, with local stdio installation or self-hosting as alternatives. A fully local installation processes text without sending it to a third party, while the remote service receives the text. It uses EstNLTK, Vabamorf, WordNet, EKI spelling rules and Riigi Teataja texts, and is not an official EKI service.",
   "license": "Apache 2.0 (code), separate terms for the data",
   "formats": [
+    "Streamable HTTP",
     "JSON"
   ],
   "mcp": {

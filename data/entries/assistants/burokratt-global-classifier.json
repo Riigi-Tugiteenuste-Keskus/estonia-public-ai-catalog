@@ -2,7 +2,7 @@
   "$schema": "../../../schema/entry.schema.json",
   "id": "burokratt-global-classifier",
   "name": "Bürokratt Global Classifier",
-  "org": "Information System Authority (RIA) and Bürokratt development partners",
+  "org": "Information System Authority (RIA), Bürokratt development partners",
   "kind": "ai",
   "scope": "state",
   "status": "development",

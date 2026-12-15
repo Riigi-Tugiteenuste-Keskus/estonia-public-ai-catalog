@@ -3,7 +3,7 @@
   "id": "tallinn-digital-twin",
   "name": "Tallinn digital twin",
   "name_et": "Tallinna digikaksik",
-  "org": "City of Tallinn",
+  "org": "Tallinn City Government",
   "kind": "infra",
   "scope": "local",
   "status": "development",

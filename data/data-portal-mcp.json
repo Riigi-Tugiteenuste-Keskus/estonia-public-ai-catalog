@@ -6,7 +6,7 @@
   "server": {
     "name": "andmete-portaal",
     "version": "1.0.0",
-    "protocol_version": "2025-03-26",
+    "protocol_version": "2025-06-18",
     "transport": "Streamable HTTP, responses as text/event-stream"
   },
   "guides": {
@@ -583,7 +583,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 255,
-            "pattern": "^[\\x20-\\x2e\\x30-\\x5b\\x5d-￿]+$"
+            "pattern": "^[\\x20-\\x2e\\x30-\\x5b\\x5d-\uffff]+$"
           },
           "mimetype": {
             "type": "string",
@@ -650,7 +650,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 255,
-            "pattern": "^[\\x20-\\x2e\\x30-\\x5b\\x5d-￿]+$"
+            "pattern": "^[\\x20-\\x2e\\x30-\\x5b\\x5d-\uffff]+$"
           },
           "mimetype": {
             "type": "string",

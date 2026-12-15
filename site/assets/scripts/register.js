@@ -4,6 +4,7 @@ import {
   ALTERNATIVE,
   BATCH,
   FACETS,
+  facetValuesOf,
   IDENTIFIER,
   LANGUAGE,
   LINK,
@@ -11,8 +12,9 @@ import {
   splitLastWord,
   TEXT,
   TITLE,
+  toRecord,
 } from './register-rows.js';
-import { matchesTerms, normalize, toTerms } from './search.js';
+import { matchesRecord, toTerms } from './search.js';
 import { copyText } from './site.js';
 
 const list = document.querySelector('#records');
@@ -24,8 +26,8 @@ const number = new Intl.NumberFormat('en-GB');
 
 let index = null;
 
-/** Searchable text of every row, in the order of the rows. */
-let texts = [];
+/** Text and identifier of every row for the search, in the order of the rows. */
+let records = [];
 
 let results = [];
 let drawn = 0;
@@ -39,10 +41,6 @@ function element(tag, className, text) {
   if (text) node.textContent = text;
   return node;
 }
-
-/** The values of every facet of a row, as texts. */
-const facetValues = (row) =>
-  index.facets.flatMap((facet, position) => row[FACETS + position].map((value) => facet.values[value]));
 
 function addCopyButton(item, row) {
   if (!index.copyId) return;
@@ -80,7 +78,7 @@ function drawRow(row) {
   }
   if (row[TEXT]) item.append(element('p', 'record__text', row[TEXT]));
 
-  const values = facetValues(row);
+  const values = facetValuesOf(row, index.facets);
   if (values.length > 0 || index.copyId) {
     const meta = element('ul', 'record__meta');
     meta.append(...values.map((value) => element('li', '', value)));
@@ -126,7 +124,7 @@ function search({ q, ...values }) {
 
   results = index.rows.filter(
     (row, position) =>
-      active.every(([facet, value]) => row[facet].includes(value)) && matchesTerms(texts[position], terms),
+      active.every(([facet, value]) => row[facet].includes(value)) && matchesRecord(records[position], terms),
   );
   list.replaceChildren();
   drawn = 0;
@@ -150,6 +148,7 @@ more.addEventListener('click', () => {
 });
 
 async function start() {
+  count.textContent = `Loading ${count.textContent}`;
   // The page arrives with the first batch, which is not what a filtered address asks for.
   if (location.search) list.replaceChildren();
   else await pagePainted();
@@ -161,9 +160,7 @@ async function start() {
     console.error(error);
     return;
   }
-  texts = index.rows.map((row) =>
-    normalize([row[TITLE], row[ALTERNATIVE], row[IDENTIFIER], row[TEXT], ...facetValues(row)].join(' ')),
-  );
+  records = index.rows.map((row) => toRecord(row, index.facets));
   const isFiltered = Object.values(filters).some(Boolean);
   if (isFiltered || list.childElementCount === 0) search(filters);
   else keepFirstBatch();

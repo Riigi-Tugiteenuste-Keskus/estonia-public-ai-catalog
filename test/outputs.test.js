@@ -3,11 +3,19 @@ import { test } from 'node:test';
 import { formatProblem } from '../lib/annotations.js';
 import { loadCatalog, loadReports } from '../lib/catalog.js';
 import { toCatalogJson, toCsv, toLlmsTxt } from '../lib/exports.js';
-import { readJson } from '../lib/files.js';
-import { fillGeneratedBlocks, renderIndexPage, renderSectionPage, table } from '../lib/markdown.js';
+import { readJson, toJson } from '../lib/files.js';
+import {
+  fillGeneratedBlocks,
+  generatedPartOf,
+  link,
+  plain,
+  renderIndexPage,
+  renderSectionPage,
+  table,
+} from '../lib/markdown.js';
 import { fromRoot } from '../lib/paths.js';
 import { toCatalogSchema } from '../lib/published-schema.js';
-import { formatDate, slugify } from '../lib/text.js';
+import { formatDate, slugify, sum } from '../lib/text.js';
 import { createSchemaValidator } from '../lib/validate.js';
 import { openExternalLinksInNewTab } from '../site/external-links.js';
 import { html } from '../site/html.js';
@@ -26,11 +34,39 @@ test('generated blocks are replaced, and the text around them is kept', () => {
   assert.equal(fillGeneratedBlocks(filled, context), filled);
 });
 
-test('an unknown block is an error', () => {
+test('an unknown block and a block without its last line are errors', () => {
   assert.throws(
     () => fillGeneratedBlocks('<!-- generated:nothing -->\n<!-- /generated:nothing -->', context),
     /nothing/,
   );
+  assert.throws(
+    () =>
+      fillGeneratedBlocks('Before\n<!-- generated:mcpTools -->\nold\n<!-- /generated:mcpTool -->', context),
+    /"<!-- generated:mcpTools -->" has no matching line/,
+  );
+  assert.equal(fillGeneratedBlocks('A page without blocks', context), 'A page without blocks');
+});
+
+test('the generated part of a file is all of a list, and the blocks of another document', () => {
+  const page = 'Prose\n<!-- generated:mcpTools -->\nrows\n<!-- /generated:mcpTools -->\nMore prose\n';
+  const edited = page.replace('Prose', 'Other prose');
+  assert.equal(generatedPartOf('README.md', page), generatedPartOf('README.md', edited));
+  assert.notEqual(
+    generatedPartOf('README.md', page),
+    generatedPartOf('README.md', page.replace('rows', 'x')),
+  );
+  assert.equal(generatedPartOf('docs/glossary.md', 'Only prose'), '');
+  assert.notEqual(
+    generatedPartOf('catalog/data-portal.md', page),
+    generatedPartOf('catalog/data-portal.md', edited),
+  );
+});
+
+test('written JSON has no code points that are no characters', () => {
+  const value = { pattern: `^[a-${String.fromCodePoint(0xffff)}]+$`, text: 'õ and \\ stay' };
+  const json = toJson(value, 2);
+  assert.ok(json.includes('"^[a-\\uffff]+$"'));
+  assert.deepEqual(JSON.parse(json), value);
 });
 
 test('table cells cannot break the table', () => {
@@ -40,11 +76,46 @@ test('table cells cannot break the table', () => {
   );
 });
 
+test('a text of an entry cannot start a link, a tag or formatting in the lists', () => {
+  assert.equal(
+    link('Zzb\\](https://evil.example/x) [y', 'https://example.org/a(b)'),
+    '[Zzb\\\\\\](https://evil.example/x) \\[y](https://example.org/a%28b%29)',
+  );
+  assert.equal(
+    plain('See [here](https://evil.example), <a href=x>y</a>, *bold* and `code`'),
+    'See \\[here\\](https://evil.example), \\<a href=x>y\\</a>, \\*bold\\* and \\`code\\`',
+  );
+  assert.equal(plain('report_id of KOV_2025'), 'report_id of KOV_2025');
+
+  const hostile = {
+    ...catalog.entries[0],
+    name: 'Zzb\\](https://evil.example/x) [y',
+    org: '[Board](https://evil.example/)',
+    description: 'Reads <img src=x> and [more](https://evil.example/).',
+  };
+  const changed = { ...context, entries: [hostile] };
+  const pages = [
+    renderSectionPage(hostile.section, changed),
+    renderIndexPage(changed),
+    toLlmsTxt(changed, []),
+  ];
+  for (const page of pages) {
+    const { body } = renderGuide(`# Title\n\n${page}`, { source: 'catalog/test.md', root: '../' });
+    const links = [...body.matchAll(/<a href="([^"]*)">(.*?)<\/a>/g)].filter(([, href]) =>
+      href.includes('evil'),
+    );
+    assert.ok(
+      links.every(([, href, text]) => text === href),
+      'a link shows another text than its address',
+    );
+    assert.doesNotMatch(body, /<img/);
+  }
+});
+
 test('catalog.json counts its items', () => {
   const json = toCatalogJson(context);
   assert.equal(json.items.length, catalog.entries.length);
-  const total = Object.values(json.metadata.counts.kind).reduce((sum, count) => sum + count, 0);
-  assert.equal(total, json.metadata.item_count);
+  assert.equal(sum(Object.values(json.metadata.counts.kind)), json.metadata.item_count);
   assert.ok(json.items.every((item) => item.section && item.page.endsWith(`/catalog/${item.id}/`)));
 });
 
@@ -60,6 +131,25 @@ test('catalog.json follows the schema that it names', async () => {
     "items.0: must have required property 'page'",
     'unknown field "colour"',
   ]);
+
+  const server = json.items.find((item) => item.kind === 'mcp');
+  const { mcp, ...withoutFacts } = server;
+  assert.deepEqual(problemsOf({ ...json, items: [withoutFacts] }), [
+    'mcp: is missing, and every MCP server needs it',
+  ]);
+  assert.deepEqual(problemsOf({ ...json, items: [{ ...server, kind: 'data' }] }), [
+    'items.0.mcp: belongs only to MCP servers',
+  ]);
+
+  const { language, counts, ...metadata } = json.metadata;
+  assert.deepEqual(problemsOf({ ...json, metadata: { ...metadata, counts: { kind: { mcp: 'many' } } } }), [
+    "metadata: must have required property 'language'",
+    'metadata.counts.kind.mcp: must be integer',
+  ]);
+  assert.deepEqual(
+    Object.keys(json.metadata).filter((field) => !(field in schema.properties.metadata.properties)),
+    [],
+  );
 });
 
 test('CSV quotes cells and disarms formulas', () => {
@@ -72,6 +162,32 @@ test('CSV quotes cells and disarms formulas', () => {
 test('CSV disarms formulas after a semicolon, where some spreadsheets start a new cell', () => {
   const entry = { ...catalog.entries[0], evidence: 'Open; =1+1;@x;\t-2; a-b; +372' };
   assert.ok(toCsv({ entries: [entry] }).includes("Open; '=1+1;'@x;\t'-2; a-b; '+372"));
+
+  const quoted = { ...catalog.entries[0], evidence: 'Open;"=1+1;" @x' };
+  assert.ok(toCsv({ entries: [quoted] }).includes(`"Open;""'=1+1;"" '@x"`));
+});
+
+test('CSV keeps its columns in place, with new ones at the end', () => {
+  const [header] = toCsv(catalog).slice(1).split('\r\n');
+  assert.ok(header.startsWith('id,name,name_et,org,kind,scope,status,section,date,checked,description,'));
+  assert.ok(header.includes(',url,endpoints,sources,page,mcp_deployment,'));
+  assert.ok(header.endsWith(',data_from,part_of'));
+});
+
+test('catalog.json names the community servers of a source by the data that they use', () => {
+  const { sources } = toCatalogJson(context).source_comparison;
+  const byId = new Map(catalog.entries.map((entry) => [entry.id, entry]));
+  assert.ok(sources.some((source) => source.community_mcp.length > 0));
+  for (const source of sources) {
+    for (const id of source.community_mcp) {
+      const server = byId.get(id);
+      assert.deepEqual([server.kind, server.scope], ['mcp', 'community'], id);
+      assert.ok(
+        server.data_from.some((used) => source.entries.includes(used)),
+        id,
+      );
+    }
+  }
 });
 
 test('templates escape values and keep nested markup', () => {
@@ -119,6 +235,48 @@ test('problems cannot start workflow commands of their own', () => {
     '::error file=data/entries/a%2Cb.json::unknown field "x%0A::set-env name=A::1"',
   );
   assert.equal(formatProblem({ file: 'a.json', message: 'wrong' }, false), 'a.json: wrong');
+  assert.equal(
+    formatProblem({ file: 'a.md', message: 'is out of date', level: 'warning' }, true),
+    '::warning file=a.md::is out of date',
+  );
+});
+
+test('a guide links to pages of the site, and to GitHub for documents without one', () => {
+  const markdown = [
+    '# Title',
+    '',
+    'See [the model](data-model.md#mcp-servers), [the code](development.md) and [an entry](../data/entries/data-portal/data-portal-mcp.json).',
+    '',
+    '## The `mcp` field',
+    '',
+    '## Limits',
+    '',
+    '### Limits',
+    '',
+    '| `kind` | Meaning of [it](data-model.md) |',
+    '| --- | --- |',
+    '| a | b |',
+  ].join('\n');
+  const options = { source: 'docs/test.md', root: '../../', guides: ['data-model'] };
+  const { body, sections } = renderGuide(markdown, options);
+  assert.match(body, /<a href="\.\.\/\.\.\/guides\/data-model\/#mcp-servers">the model<\/a>/);
+  assert.match(
+    body,
+    /<a href="https:\/\/github\.com\/[^"]+\/blob\/main\/docs\/development\.md">the code<\/a>/,
+  );
+  assert.match(body, /<a href="\.\.\/\.\.\/catalog\/data-portal-mcp\/">an entry<\/a>/);
+  assert.deepEqual(sections, [
+    { id: 'the-mcp-field', title: 'The mcp field' },
+    { id: 'limits', title: 'Limits' },
+  ]);
+  assert.match(body, /<h3 id="limits-1">Limits<\/h3>/);
+  const repeated = renderGuide('# Title\n\n## Notes\n\n## Notes\n\n## Notes 1\n', options);
+  assert.deepEqual(
+    repeated.sections.map(({ id }) => id),
+    ['notes', 'notes-1', 'notes-1-1'],
+  );
+  assert.match(body, /aria-label="Table, Limits: kind, Meaning of it"/);
+  assert.match(body, /data-column="Meaning of it"/);
 });
 
 test('guides show raw HTML as text and link only to web pages', () => {

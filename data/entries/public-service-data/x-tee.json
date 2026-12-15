@@ -3,7 +3,7 @@
   "id": "x-tee",
   "name": "X-tee data exchange layer",
   "name_et": "Andmevahetuskiht X-tee",
-  "org": "Information System Authority (RIA) and X-tee members",
+  "org": "Information System Authority (RIA), X-tee members",
   "kind": "infra",
   "scope": "state",
   "status": "operational",

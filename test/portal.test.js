@@ -4,6 +4,7 @@ import { loadRegisters } from '../lib/catalog.js';
 import { parseExport } from '../lib/portal/export-parser.js';
 import {
   cleanText,
+  emptiedRegisters,
   linkServices,
   matchExport,
   toDataService,
@@ -108,6 +109,46 @@ test('contact details do not reach the register', () => {
     'Saatke ([email removed]) or [email removed]',
   );
   assert.equal(cleanText('Meet at example.org [at 10.30]'), 'Meet at example.org [at 10.30]');
+  assert.equal(
+    cleanText('Kirjuta mari[at]example[dot]ee, mari @ example.ee või mari(ät)example(punkt)ee.'),
+    'Kirjuta [email removed], [email removed] või [email removed].',
+  );
+  assert.equal(cleanText('3 tk @ 2.50 eurot, vt tabel @ lisa 4.'), '3 tk @ 2.50 eurot, vt tabel @ lisa 4.');
+  assert.equal(
+    cleanText('Kontakt: Mari Maasikas, isikukood 38001085718, registrikood 70000562.'),
+    'Kontakt: Mari Maasikas, isikukood [personal code removed], registrikood 70000562.',
+  );
+  assert.equal(
+    cleanText('Number 38001085719 and id f71b9bb4-51908200674e.'),
+    'Number 38001085719 and id f71b9bb4-51908200674e.',
+  );
+  assert.equal(
+    cleanText('PNOEE-38001085718, EE38001085718 ja IK 38001085718-ga seotud.'),
+    'PNOEE-[personal code removed], EE[personal code removed] ja IK [personal code removed]-ga seotud.',
+  );
+  assert.equal(
+    cleanText('Viitenumber 138001085718 ja 380010857181.'),
+    'Viitenumber 138001085718 ja 380010857181.',
+  );
+
+  const started = performance.now();
+  cleanText('a'.repeat(200_000));
+  assert.ok(performance.now() - started < 1000, 'a long text without an address takes too long');
+
+  const noisy = toDataset(
+    {
+      ...SEARCH_RECORD,
+      dcat_keyword: [{ name: 'mari.maasikas@example.ee' }, { name: 'buss' }],
+      dcat_landingPage: 'mailto:mari.maasikas@example.ee',
+    },
+    { keywords: ['ask mari.maasikas@example.ee'], distributions: [] },
+    { organisations: {}, hvdIds: new Set(), itsnapIds: new Set(), serviceIds: new Map() },
+  );
+  assert.deepEqual(
+    [noisy.keywords, noisy.keywords_et],
+    [['ask [email removed]'], ['[email removed]', 'buss']],
+  );
+  assert.equal(noisy.landing_page, undefined);
   const dataset = toDataset(SEARCH_RECORD, undefined, {
     organisations: {},
     hvdIds: new Set(),
@@ -124,11 +165,19 @@ test('committed registers have no email addresses and match the snapshot', async
     const text = JSON.stringify(register);
     assert.doesNotMatch(text, /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+\.\p{L}{2,}/u, name);
     assert.doesNotMatch(text, /\p{L}\s*[[({]\s*(?:at|ät|@)\s*[\])}]\s*\p{L}/iu, name);
+    assert.doesNotMatch(text, /\p{L}\s@\s[\p{L}\p{N}-]+\.\p{L}{2,}/u, name);
+    assert.doesNotMatch(text, /mailto:/i, name);
   }
   assert.equal(records.datasets.length, snapshot.records.datasets);
   assert.equal(records.dataServices.length, snapshot.records.data_services);
   assert.equal(records.informationHolders.length, snapshot.records.information_holders);
   assert.equal(records.usageStories.length, snapshot.records.usage_stories);
+  for (const [name, register] of Object.entries(records)) {
+    const repeated = register.filter(
+      (record) => record.publisher_et && record.publisher_et === record.publisher,
+    );
+    assert.deepEqual(repeated, [], `${name} repeats a publisher as its Estonian name`);
+  }
 });
 
 test('search indexes keep every record and point to existing values', async () => {
@@ -253,4 +302,36 @@ test('services, holders and stories get English names and public addresses', () 
     { organisations },
   );
   assert.deepEqual([story.title, story.publisher, story.themes], ['Story', 'New Board', ['Environment']]);
+  assert.equal(story.publisher_et, 'Uus Asutus');
+
+  const sameName = toUsageStory(
+    {
+      id: 'v',
+      name: 'Lugu',
+      description: 'Kirjeldus',
+      slug: 'lugu',
+      organizationName: 'Elisa Eesti AS',
+      organizationNameEn: 'Elisa Eesti AS',
+      themes: [],
+    },
+    { organisations },
+  );
+  assert.deepEqual([sameName.publisher, 'publisher_et' in sameName], ['Elisa Eesti AS', false]);
+});
+
+test('a refresh that would empty a register is recognised', () => {
+  const before = { datasets: 8494, data_services: 55, usage_stories: 141 };
+  assert.deepEqual(emptiedRegisters(before, { datasets: 8600, data_services: 40, usage_stories: 141 }), []);
+  assert.deepEqual(emptiedRegisters(before, { datasets: 0, data_services: 55, usage_stories: 70 }), [
+    'datasets',
+    'usage_stories',
+  ]);
+  assert.deepEqual(emptiedRegisters(before, { datasets: 8494 }), ['data_services', 'usage_stories']);
+});
+
+test('a service without a publisher has a place in the index', () => {
+  const service = { id: 's', title: 'Service', datasets: [], endpoints: ['https://example.org/api'] };
+  const { facets, rows } = buildIndex(REGISTERS.dataServices, [service]);
+  assert.deepEqual(facets[0].values, ['Publisher not named']);
+  assert.equal(rows.length, 1);
 });

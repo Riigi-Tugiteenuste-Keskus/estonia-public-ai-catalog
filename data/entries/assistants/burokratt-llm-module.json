@@ -3,7 +3,7 @@
   "id": "burokratt-llm-module",
   "name": "Bürokratt LLM Module",
   "name_et": "Bürokrati keelemoodul (LLM Module)",
-  "org": "Information System Authority (RIA) and Bürokratt development partners",
+  "org": "Information System Authority (RIA), Bürokratt development partners",
   "kind": "agent",
   "scope": "state",
   "status": "documented",

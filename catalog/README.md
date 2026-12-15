@@ -2,7 +2,7 @@
 
 # All entries
 
-190 entries in 18 topics, checked by 14 December 2026. Open a topic for organisations, status and details, or [browse and filter the catalog](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/).
+190 entries in 18 topics, checked by 15 December 2026. Open a topic for organisations, status and details, or [browse and filter the catalog](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/).
 
 ## [Estonian data portal](data-portal.md)
 

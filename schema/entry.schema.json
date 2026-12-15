@@ -11,7 +11,7 @@
     },
     "id": {
       "type": "string",
-      "description": "Permanent identifier in lowercase English words joined by hyphens. Equals the file name.",
+      "description": "Permanent identifier in lowercase letters, digits and hyphens, made from the name. Equals the file name.",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
       "maxLength": 60
     },
@@ -88,7 +88,8 @@
     },
     "license": {
       "type": ["string", "null"],
-      "description": "Licence named by the source. null when none was found, which does not mean that there are no limits."
+      "description": "Licence named by the source. null when none was found, which does not mean that there are no limits.",
+      "minLength": 2
     },
     "formats": {
       "type": "array",
@@ -127,7 +128,8 @@
     "endpoints": {
       "type": "array",
       "description": "Technical addresses: MCP servers, APIs, files, source code.",
-      "items": { "$ref": "#/$defs/endpoint" }
+      "items": { "$ref": "#/$defs/endpoint" },
+      "uniqueItems": true
     },
     "data_from": {
       "description": "Identifiers of the official entries of the registers whose data the item uses.",
@@ -141,7 +143,8 @@
       "type": "array",
       "description": "Pages that support the entry. Official sources come first.",
       "items": { "$ref": "#/$defs/source" },
-      "minItems": 1
+      "minItems": 1,
+      "uniqueItems": true
     }
   },
   "required": [
@@ -163,6 +166,9 @@
     "sources"
   ],
   "additionalProperties": false,
+  "if": { "properties": { "kind": { "const": "mcp" } }, "required": ["kind"] },
+  "then": { "required": ["mcp"] },
+  "else": { "properties": { "mcp": false } },
   "$defs": {
     "identifiers": {
       "type": "array",

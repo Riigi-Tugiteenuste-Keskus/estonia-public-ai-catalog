@@ -15,8 +15,7 @@
   "access": "Requires institution representative rights and a REST bearer token, or an MCP OAuth token with matching scopes. The REST path is /api/organizations/my-organizations/{id}/mirroring-jobs, and the MCP call submit_organization_mirroring_job accepts up to 100 operations. Writing is not open to anonymous users.",
   "license": null,
   "formats": [
-    "JSON",
-    "MirroringJobDto"
+    "JSON"
   ],
   "endpoints": [
     {

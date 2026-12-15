@@ -2,13 +2,10 @@
 
 const MAX_ID_LENGTH = 60;
 
-const LETTERS = { õ: 'o', ä: 'a', ö: 'o', ü: 'u', š: 's', ž: 'z' };
-
 /** "Bürokratt on id.ee" becomes "burokratt-on-id-ee". */
 export function toId(name) {
   const words = name
     .toLowerCase()
-    .replace(/[õäöüšž]/g, (letter) => LETTERS[letter])
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
     .split(/[^a-z0-9]+/)
@@ -22,11 +19,36 @@ export function toId(name) {
   return id || words.join('').slice(0, MAX_ID_LENGTH);
 }
 
-const clean = (text) => (text ?? '').replace(/\s+/g, ' ').trim();
+/** Line breaks, and characters that nobody sees: a zero-width space, or a mark that turns the text around. */
+export const HIDDEN_CHARACTER = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u;
+
+const clean = (text) => (text ?? '').replace(/\s+/g, ' ').split(HIDDEN_CHARACTER).join('').trim();
 const orNull = (text) => clean(text) || null;
 
+/** Characters that the URL parser of a browser leaves as they are, although the schema refuses them. */
+const UNENCODED = /[[\]^|\\`{}]|%(?![0-9a-f]{2})/gi;
+const encode = (text) => text.replace(UNENCODED, (character) => encodeURIComponent(character));
+
+/** The start of an address up to the end of the host, the path with the query, and the fragment. */
+const ADDRESS_PARTS = /^([^/?#]*\/\/[^/?#]*)([^#]*)(#?)(.*)$/;
+
+/** The browsers of 2023 and before have no URL.canParse. */
+function canParse(address) {
+  try {
+    return Boolean(new URL(address));
+  } catch {
+    return false;
+  }
+}
+
 /** Addresses in the encoded form that the schema expects. Anything else is left for the checks to report. */
-const toAddress = (text) => (URL.canParse(clean(text)) ? new URL(clean(text)).href : clean(text));
+function toAddress(text) {
+  const address = clean(text);
+  if (!canParse(address)) return address;
+  const { href } = new URL(address);
+  const [, start, path, mark, fragment] = href.match(ADDRESS_PARTS) ?? [];
+  return start ? `${start}${encode(path)}${mark}${encode(fragment).replaceAll('#', '%23')}` : href;
+}
 
 const withFullStop = (text) => text && `${text.replace(/[\s.!?]+$/, '')}.`;
 
@@ -40,21 +62,51 @@ export function isRealDate(date) {
   return real.getUTCMonth() === month - 1 && real.getUTCDate() === day;
 }
 
-/** Name of a host on the internet, as opposed to a number, "localhost" or a name in a local network. */
-const PUBLIC_HOST = /[a-z0-9]\.(?!local$|internal$|localhost$)[a-z][a-z0-9-]*$/;
+/** Name of a host, as opposed to a number or a single word such as "localhost". */
+const HOST_NAME = /[a-z0-9]\.[a-z][a-z0-9-]*$/;
 
-/** Parameters that open a door, such as "api_key", "access_token" and "X-Amz-Signature", but not "sort_key". */
+/**
+ * Endings of names that lead to this computer or into a local network. The last five are services that
+ * give a name to any number, also to a private one.
+ */
+const LOCAL_NAME =
+  /(?:^|\.)(?:local|localhost|localdomain|internal|intranet|private|corp|home|lan|test|invalid|example|onion|arpa|nip\.io|sslip\.io|xip\.io|localtest\.me|lvh\.me)$/;
+
+/**
+ * Parameters that open a door, such as "api_key", "access_token", "X-Amz-Signature" and "jsessionid",
+ * but not "sort_key" or "keyword".
+ */
 const SECRET_PARAMETER =
-  /(?:(?:api|access|secret|private|subscription)[-_]?key(?:id)?|token|passw(?:or)?d|secret|signature|credential)$|^(?:key|pwd|sig|auth)$/i;
+  /(?:(?:api|app|auth|access|client|secret|private|subscription)[-_]?key(?:id)?|token|passw(?:or)?d|secret|signature|credential|sess(?:ion)?[-_]?id)$|^(?:key|pass|pwd|sig|sid|jwt|auth)$/i;
+
+function decoded(text) {
+  try {
+    return decodeURIComponent(text);
+  } catch {
+    return text;
+  }
+}
+
+/** Every "name=value" of an address. Some sites write them into the path, or put ";" between them. */
+const parametersOf = ({ pathname, search, hash }) =>
+  [pathname, search, hash]
+    .flatMap((part) => part.split(/[/;&?#]/))
+    .filter((piece) => piece.includes('='))
+    .map((piece) => {
+      const [name, ...value] = piece.split('=');
+      return [decoded(name).replace(/\[.*$/, ''), value.join('=')];
+    });
+
+/** True for the name of a host on the internet, as opposed to a number, a single word or a local name. */
+export const isPublicName = (hostname) => HOST_NAME.test(hostname) && !LOCAL_NAME.test(hostname);
 
 /** Says why an address does not belong in a public catalog, or returns null. */
 export function problemOfAddress(address) {
-  if (!/^https?:/i.test(address) || !URL.canParse(address)) return 'is not a complete address';
-  const { hostname, username, password, searchParams, hash } = new URL(address);
-  if (username || password) return 'must not have a user name or a password';
-  if (!PUBLIC_HOST.test(hostname)) return 'must lead to a public host';
-  const parameters = [...searchParams, ...new URLSearchParams(hash.slice(1))];
-  const hasSecret = parameters.some(([name, value]) => value && SECRET_PARAMETER.test(name));
+  if (!/^https?:/i.test(address) || !canParse(address)) return 'is not a complete address';
+  const url = new URL(address);
+  if (url.username || url.password) return 'must not have a user name or a password';
+  if (!isPublicName(url.hostname)) return 'must lead to a public host';
+  const hasSecret = parametersOf(url).some(([name, value]) => value && SECRET_PARAMETER.test(name));
   return hasSecret ? 'must not have a key or a signature' : null;
 }
 
@@ -63,8 +115,79 @@ export const MCP = 'MCP';
 
 const toType = (type) => (/^mcp( server)?$/i.test(type) ? MCP : type);
 
+/** Says why the type of a technical address is not accepted, or returns null. */
+export const problemOfType = (type) =>
+  type !== MCP && /\bmcp\b/i.test(type) ? `write "${MCP}" for the address of an MCP server` : null;
+
+/** True for the address of an MCP server that is not encrypted. A client sends there what a model reads. */
+export const lacksEncryption = ({ type, url }) => type === MCP && !url.startsWith('https://');
+
+/**
+ * A full stop after these is no end of a sentence: single letters as in "e.g.", "U.S." or the initial of a
+ * name, and a few short forms.
+ */
+const ABBREVIATION = /(?:\.\p{L}|(?:^|[^\p{L}\p{N}])(?:\p{Lu}|Dr|Mr|Mrs|Ms|St|vs|approx|incl))$/u;
+
 /** True when no full stop, question mark or exclamation mark is followed by a new sentence. */
-export const isOneSentence = (text) => !/[.!?]\s+\p{Lu}/u.test(text);
+export const isOneSentence = (text) =>
+  [...text.matchAll(/[.!?](?=\s+\p{Lu})/gu)].every(
+    ({ 0: mark, index }) => mark === '.' && ABBREVIATION.test(text.slice(0, index)),
+  );
+
+/**
+ * Says what is wrong with an answer of the form as it goes into the file, or returns an empty text.
+ *
+ * @param {{ required?: boolean, minLength?: number, maxLength?: number, name?: string, type?: string,
+ *   dataset?: { field?: string } }} control The control of the answer, or its limits and names.
+ * @param {string} text
+ * @param {{ type?: string }} [row] The other answer of a technical address.
+ */
+export function problemOfAnswer({ required, minLength, maxLength, name, type, dataset }, text, row = {}) {
+  if (!text) return required ? 'Fill in this field.' : '';
+  if (text.length < minLength) return `Use at least ${minLength} characters.`;
+  if (maxLength > 0 && text.length > maxLength) {
+    return `Use up to ${maxLength} characters, counting the full stop.`;
+  }
+  if (name === 'date' && !isRealDate(text)) return 'Use a date that exists.';
+  if (dataset?.field === 'type' && problemOfType(toType(text))) {
+    return `Write "${MCP}" for the address of an MCP server.`;
+  }
+  if (type !== 'url') return '';
+  const address = toAddress(text);
+  if (lacksEncryption({ type: toType(row.type ?? ''), url: address })) {
+    return 'The address of an MCP server starts with https://.';
+  }
+  const problem = problemOfAddress(address);
+  return problem ? `This address ${problem}.` : '';
+}
+
+/** The rows of a repeated group as they go into the file, with the empty and the half-filled ones. */
+const toRows = (list, field) =>
+  (list ?? []).map((row) => ({
+    [field]: field === 'type' ? toType(clean(row[field])) : clean(row[field]),
+    url: toAddress(row.url),
+  }));
+
+/**
+ * Says what is wrong with each row of a group among the rows before it, or gives an empty text: a row
+ * that repeats another one, and a second address of an MCP server.
+ *
+ * @param {Record<string, string>[]} list Rows as the form holds them.
+ * @param {'type' | 'title'} field The field of a row besides its address.
+ * @returns {string[]}
+ */
+export function problemsOfRows(list, field) {
+  const rows = toRows(list, field);
+  return rows.map((row, position) => {
+    if (!row[field] || !row.url) return '';
+    const earlier = rows.slice(0, position);
+    if (earlier.some((other) => other[field] === row[field] && other.url === row.url)) {
+      return 'This row repeats another one.';
+    }
+    const isSecondServer = row.type === MCP && earlier.some((other) => other.type === MCP);
+    return isSecondServer ? 'An entry has one address of an MCP server at most.' : '';
+  });
+}
 
 /**
  * @param {Record<string, any>} answers Text fields, lists of rows for endpoints and sources, and the facts
@@ -74,10 +197,7 @@ export const isOneSentence = (text) => !/[.!?]\s+\p{Lu}/u.test(text);
 export function toEntry(answers, today) {
   const name = clean(answers.name);
   const estonian = clean(answers.name_et);
-  const rows = (list, field) =>
-    (list ?? [])
-      .map((row) => ({ [field]: clean(row[field]), url: toAddress(row.url) }))
-      .filter((row) => row[field] && row.url);
+  const rows = (list, field) => toRows(list, field).filter((row) => row[field] && row.url);
 
   return {
     $schema: '../../../schema/entry.schema.json',
@@ -97,7 +217,7 @@ export function toEntry(answers, today) {
     license: orNull(answers.license),
     formats: [...new Set(clean(answers.formats).split(',').map(clean).filter(Boolean))],
     ...(answers.kind === 'mcp' ? { mcp: answers.mcp } : {}),
-    endpoints: rows(answers.endpoints, 'type').map(({ type, url }) => ({ type: toType(type), url })),
+    endpoints: rows(answers.endpoints, 'type'),
     sources: rows(answers.sources, 'title'),
   };
 }

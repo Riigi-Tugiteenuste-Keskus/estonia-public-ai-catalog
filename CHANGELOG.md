@@ -2,12 +2,28 @@
 
 Changes to the structure of the data, the site and the registers. Changes to single entries are in the commit history.
 
-## 1.3.0 - 2026-12-14
+## 1.3.1 - 2026-12-15
 
-- MCP servers have five facts that can be compared: who runs the server, whether it needs an account, whether it can change data, whether its code is public, and the price. The catalog page filters by them.
+- The Copy button of a technical address copies the address alone. Since 1.1.0 it also copied a hint for screen readers. Screen readers can tell the Copy buttons of a page apart by a label or by their place.
+- A year, a month, a stage or a type in the search finds the entries that show it on their card. A term such as ".ee" is found inside words. A search within filters chooses its way of matching among the filtered entries, so `type=mcp` with "kratt" finds Ärikratt MCP.
+- The Back button restores the filters of the catalog in every browser. A question about MCP servers in an address counts only together with that type.
+- The search of a register finds an identifier as a whole or by its first eight characters, and no longer by short pieces.
+- Estonian search words fit whole words, organisations and scopes. "EMTA" and "omavalitsus" no longer reach entries that only mention a tax or a city.
+- Entry texts may hold no line breaks, hidden characters or words in two alphabets. Addresses with local names or with keys in the path are rejected, also inside sentences, and the address of an MCP server has to start with `https`.
+- The schema of an entry itself says that only MCP servers have the facts of one, and refuses an empty licence and repeated sources. The schema of `catalog.json` describes every field of `metadata`.
+- The link check and the MCP check send requests only to public addresses. The link check follows redirects one by one, and the MCP check follows none. The MCP check keeps the record of a server that does not answer, records tools only by names in the form that the protocol recommends, and notes when their descriptions change.
+- A pull request fails when it changes a generated list or block by hand, and only gets a warning for lists that it left alone. On the main branch every list has to be up to date.
+- 81 entries have one way of writing organisations, scopes, formats, licences and types of addresses. The Eesti.ai entries are dated 10 December 2026.
+- The registers lost three repeated publisher names. A refresh removes more forms of contact details, and stops when the portal answers with an empty list.
+- The list of terms explains about 30 more words and short forms.
+
+## 1.3.0 - 2026-12-15
+
+- MCP servers have five facts that can be compared: who runs the server, whether it needs an account, whether it can change data, whether its code is public, and the price. The catalog page filters by the first four, and by servers of public bodies.
 - Entries can name the registers whose data they use and the systems that they belong to. The pages show these connections in both directions.
-- The search understands Estonian words and names of institutions, and puts the best match first. Short words such as "RIA" have to begin a word.
-- The catalog records what 14 MCP servers answer, such as the names of their tools, and a workflow compares it every week.
+- The search also finds entries by Estonian words and by the Estonian names of institutions, and sorts the results by how well they match. Short words such as "RIA" have to begin a word.
+- The catalog records what 14 MCP servers answer to a client without an account: 12 list their tools and 2 ask for a sign-in. A workflow compares it every week, and their addresses left the monthly link check.
+- Items in `catalog.json` have the new fields `mcp`, `data_from`, `part_of`, `used_by`, `parts`, `keywords` and `mcp_check`. `source_comparison.sources[].community_mcp` is now made from `data_from`, so some of its lists changed.
 - `catalog.json` follows a schema of its own, which the build checks. It also names the version and the commit. Its `metadata.schema` now leads to this new schema.
 - Every entry page has its data as `entry.json`, and `catalog.csv` has more columns at the end.
 - Impossible dates and addresses with keys or signatures are rejected, also in the contribution form.

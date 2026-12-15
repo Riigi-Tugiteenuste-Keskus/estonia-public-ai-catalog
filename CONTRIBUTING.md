@@ -8,7 +8,7 @@ Thank you for helping to keep the catalog correct. You do not need to write code
 2. **Open an issue.** There are [forms](https://github.com/Riigi-Tugiteenuste-Keskus/estonia-public-ai-catalog/issues/new/choose) for new entries, corrections and broken links.
 3. **Send a pull request.** Change one file in [data/entries](data/entries). GitHub makes a copy of the repository for you when you edit a file in the browser.
 
-If you work on a listed service, your corrections are especially welcome. Please mention the connection.
+If you work on a listed service, please correct its entry and mention the connection.
 
 ## What belongs here
 
@@ -24,18 +24,19 @@ One entry is one file, `data/entries/<topic>/<id>.json`. Copy a similar entry as
 
 | Field | Rule |
 | --- | --- |
-| `id` | Lowercase English words joined by hyphens, equal to the file name. It is permanent, because other pages link to it. |
+| `id` | Lowercase letters, digits and hyphens, made from the name and equal to the file name. It is permanent, because other pages link to it. |
 | `description` | One sentence of up to 180 characters that says what the item does. |
 | `status` | The stage that the sources support. When they only describe an option, use `documented`. When they are old and say nothing about today, use `historical`. |
 | `evidence` | What the sources confirm, with dates. Say so when something could not be confirmed. |
-| `access` | Who can use it, how, and with what limits. |
+| `access` | Who can use it, how, and with what limits. A shared mailbox of an institution may be named, and the address of a person may not. |
 | `mcp` | Only for MCP servers: who runs the server, whether it needs an account, whether it can change data, whether its code is public, and the price. |
 | `data_from`, `part_of` | Other entries that the item depends on, by identifier. Name only what the sources say. You may leave these out. |
+| `endpoints` | Technical addresses with a type. Write `MCP` for the address of an MCP server, which starts with `https`. |
 | `sources` | Official pages first. Put the publisher before the title. |
 | `url` | The page that helps a reader most: the repository, the project page or a blog post. |
 | `checked` | The day when you compared the entry with its sources. |
 
-Write in English and state facts without ratings. Add the Estonian name in `name_et`. The [data model](docs/data-model.md) describes all fields, and [data/taxonomy.json](data/taxonomy.json) defines the types, stages, scopes and topics.
+Write in English and state facts without ratings. Add the Estonian name in `name_et`. Addresses lead to public pages and hold no keys, and texts have no line breaks. The [data model](docs/data-model.md) describes all fields, and [data/taxonomy.json](data/taxonomy.json) defines the types, stages, scopes, topics and the facts of MCP servers.
 
 ## What happens next
 

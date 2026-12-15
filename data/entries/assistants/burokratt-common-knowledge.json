@@ -2,7 +2,7 @@
   "$schema": "../../../schema/entry.schema.json",
   "id": "burokratt-common-knowledge",
   "name": "Bürokratt Common Knowledge Base",
-  "org": "Information System Authority (RIA) and Bürokratt development partners",
+  "org": "Information System Authority (RIA), Bürokratt development partners",
   "kind": "infra",
   "scope": "state",
   "status": "documented",

@@ -3,7 +3,7 @@
   "id": "consent-service",
   "name": "Consent service",
   "name_et": "Andmenõusolekuteenus",
-  "org": "Information System Authority (RIA), connected databases and service providers",
+  "org": "Information System Authority (RIA), connected databases, service providers",
   "kind": "infra",
   "scope": "state",
   "status": "operational",

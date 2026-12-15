@@ -19,7 +19,7 @@
   ],
   "endpoints": [
     {
-      "type": "REST API (documented)",
+      "type": "API",
       "url": "https://register.muinas.ee/rest/v1"
     }
   ],

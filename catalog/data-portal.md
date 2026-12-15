@@ -2,7 +2,7 @@
 
 # Estonian data portal
 
-The portal at andmed.eesti.ee, its MCP server and APIs. 6 entries, checked by 14 December 2026.
+The portal at andmed.eesti.ee, its MCP server and APIs. 6 entries, checked by 15 December 2026.
 
 [All topics](README.md) | [Browse and filter](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?topic=data-portal) | [Add an entry](../CONTRIBUTING.md)
 

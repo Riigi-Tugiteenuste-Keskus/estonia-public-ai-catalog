@@ -2,15 +2,18 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { entriesToReview } from '../lib/age.js';
 import { loadCatalog, loadReports, loadTaxonomy, MCP_CHECKS, readEntryFiles } from '../lib/catalog.js';
-import { enrich, keywordsOf } from '../lib/enrich.js';
+import { enrich, hasWord, keywordsOf } from '../lib/enrich.js';
 import { readJson } from '../lib/files.js';
 import { fromRoot } from '../lib/paths.js';
+import { sum } from '../lib/text.js';
 import {
   validateEntries,
-  validateReferences,
   validateRelations,
+  validateReports,
   validateRepository,
+  validateServers,
 } from '../lib/validate.js';
+import { normalize } from '../site/assets/scripts/search.js';
 
 const schema = await readJson(fromRoot('schema', 'entry.schema.json'));
 const taxonomy = await loadTaxonomy();
@@ -57,9 +60,32 @@ test('every topic has entries', async () => {
   );
 });
 
-test('reports refer to existing entries', async () => {
+test('reports refer to existing entries, and their links lead to public addresses', async () => {
   const { entries } = await loadCatalog();
-  assert.deepEqual(validateReferences(new Set(entries.map((entry) => entry.id)), await loadReports()), []);
+  const ids = new Set(entries.map((entry) => entry.id));
+  const reports = await loadReports();
+  assert.deepEqual(validateReports(ids, reports), []);
+
+  const changed = {
+    ...reports,
+    portalMcp: { ...reports.portalMcp, entry: 'missing', guides: { access: 'https://localhost/guide' } },
+    eestiAi: { ...reports.eestiAi, source: 'javascript:alert(1)//' },
+  };
+  assert.deepEqual(validateReports(ids, changed), [
+    { file: 'data/data-portal-mcp.json', message: 'entry "missing" does not exist' },
+    { file: 'data/data-portal-mcp.json', message: 'guides.access: must lead to a public host' },
+    { file: 'data/eesti-ai-2026.json', message: 'source: is not a complete address' },
+  ]);
+});
+
+test('an MCP address belongs to an entry of an MCP server', () => {
+  const entry = (id, kind, url) => ({ id, kind, file: id, endpoints: url ? [{ type: 'MCP', url }] : [] });
+  const server = entry('server', 'mcp', 'https://example.org/mcp');
+  assert.deepEqual(validateServers([server, entry('files', 'data', 'https://example.org/mcp')]), []);
+  assert.deepEqual(validateServers([entry('planned', 'mcp'), entry('portal', 'service')]), []);
+  assert.deepEqual(validateServers([server, entry('other', 'data', 'https://example.org/other')]), [
+    { file: 'other', message: 'endpoints: the MCP address belongs to no MCP server of the catalog' },
+  ]);
 });
 
 test('relations have to lead to other entries', () => {
@@ -85,14 +111,84 @@ test('every row of search words belongs to an entry', async () => {
     loadCatalog(),
   ]);
   for (const rule of rules) {
-    assert.deepEqual(
-      Object.keys(rule).filter((key) => !['words', 'also', 'except'].includes(key)),
-      [],
-    );
+    const { words, orgs, scopes, also, except, ...unknown } = rule;
+    assert.deepEqual(unknown, {});
+    assert.ok(words || orgs || scopes, `a rule for ${also.join(', ')} fits nothing`);
     const context = { searchRules: [rule], organisations: {} };
     const found = entries.some((entry) => keywordsOf(entry, context).keywords.length > 0);
-    assert.ok(found, `no entry has the words ${rule.words.join(', ')}`);
+    assert.ok(found, `no entry has the words ${also.join(', ')}`);
+    const texts = (fields) =>
+      entries.map((entry) => normalize(fields.map((field) => entry[field]).join('\n')));
+    for (const word of words ?? []) {
+      assert.ok(
+        texts(['name', 'description']).some((text) => hasWord(text, word)),
+        `"${word}" fits no entry`,
+      );
+    }
+    for (const word of orgs ?? []) {
+      assert.ok(
+        texts(['org']).some((text) => hasWord(text, word)),
+        `"${word}" fits no organisation`,
+      );
+    }
   }
+});
+
+test('a search rule fits whole words, and a start of a word only where it says so', () => {
+  const fits = (text, word) => hasWord(text.toLowerCase(), word);
+  assert.ok(fits('AI tools for law-making', 'AI'));
+  assert.ok(fits('An assistant with AI, for officials', 'AI'));
+  assert.ok(!fits('Air quality data', 'AI'));
+  assert.ok(!fits('Species taxonomy', 'tax'));
+  assert.ok(fits('Taxes paid, turnover and number of employees', 'tax'));
+  assert.ok(fits('List of procurements and their documents', 'procurement'));
+  assert.ok(!fits('Digital roadmap', 'road'));
+  assert.ok(!fits('Machine translation', 'translat'));
+  assert.ok(fits('Machine translation', 'translat*'));
+  assert.ok(fits('e-Business Register annual report data', 'business register'));
+  assert.ok(!fits('A business, registered in Estonia', 'business register'));
+});
+
+test('a search rule can fit by the organisation or by the scope, and leave out types', () => {
+  const searchRules = [
+    { words: ['tax'], also: ['maks'] },
+    { orgs: ['Tax and Customs Board'], also: ['EMTA'] },
+    { scopes: ['local'], also: ['omavalitsus'] },
+    { words: ['AI'], except: ['mcp'], also: ['tehisintellekt'] },
+  ];
+  const wordsOf = (entry) =>
+    keywordsOf({ kind: 'ai', scope: 'state', org: 'Sample', ...entry }, { searchRules, organisations: {} });
+  assert.deepEqual(
+    wordsOf({
+      name: 'List of tax debtors',
+      description: 'Daily file.',
+      org: 'Estonian Tax and Customs Board',
+    }),
+    { name_keywords: ['maks'], keywords: ['maks', 'EMTA'] },
+  );
+  assert.deepEqual(
+    wordsOf({
+      name: 'Outdoor advertising pilot',
+      description: 'Supports tax checks with AI.',
+      scope: 'local',
+    }),
+    { name_keywords: [], keywords: ['maks', 'omavalitsus', 'tehisintellekt'] },
+  );
+  assert.deepEqual(wordsOf({ name: 'AI server', description: 'Lists datasets.', kind: 'mcp' }).keywords, []);
+});
+
+test('the search words of the catalog stay with the entries that they are about', async () => {
+  const { entries } = await loadCatalog();
+  const wordsOf = (id) => entries.find((entry) => entry.id === id).keywords;
+  assert.ok(wordsOf('tax-debtors-list').includes('EMTA'));
+  assert.ok(!wordsOf('scanoo-outdoor-advertising-pilot').includes('EMTA'));
+  assert.ok(wordsOf('scanoo-outdoor-advertising-pilot').includes('omavalitsus'));
+  assert.ok(!wordsOf('estonian-transport-mcp').includes('omavalitsus'));
+  assert.ok(!wordsOf('aidava').includes('juturobot'));
+  assert.ok(!wordsOf('dokumendiregister-mcp').includes('firma'));
+  assert.ok(wordsOf('nimistu-mcp').includes('firma'));
+  assert.ok(!wordsOf('court-document-tagging').includes('statistika'));
+  assert.ok(wordsOf('land-and-business-register-translation').includes('masintõlge'));
 });
 
 test('a university is not taken for another one with a longer name', async () => {
@@ -156,12 +252,23 @@ test('active entries are due for a review after half a year', () => {
     entriesToReview(entries, '2026-12-14').map(({ id }) => id),
     ['older', 'old'],
   );
+
+  const checked = (date) => [{ id: 'entry', status: 'operational', checked: date }];
+  assert.equal(entriesToReview(checked('2026-06-17'), '2026-12-14').length, 0);
+  assert.equal(entriesToReview(checked('2026-06-16'), '2026-12-14').length, 1);
+});
+
+test('every stage either changes still, and is reviewed, or is finished', () => {
+  const finished = ['completed', 'historical', 'discontinued'];
+  const reviewed = Object.keys(taxonomy.statuses).filter(
+    (status) => entriesToReview([{ id: 'entry', status, checked: '2020-01-01' }], '2026-12-14').length > 0,
+  );
+  assert.deepEqual([...reviewed, ...finished].sort(), Object.keys(taxonomy.statuses).sort());
 });
 
 test('the Eesti.ai total equals the sum of its projects', async () => {
   const { eestiAi } = await loadReports();
-  const total = eestiAi.projects.reduce((sum, project) => sum + project.planned_2026_eur, 0);
-  assert.equal(total, eestiAi.planned_total_eur);
+  assert.equal(sum(eestiAi.projects.map((project) => project.planned_2026_eur)), eestiAi.planned_total_eur);
 });
 
 test('validation explains what is wrong', () => {
@@ -181,6 +288,64 @@ test('validation explains what is wrong', () => {
     'endpoints.0.type: write "MCP" for the address of an MCP server',
   ]);
   assert.deepEqual(problemsOf({ id: 'other-name' }), ['id "other-name" must equal the file name']);
+  assert.deepEqual(problemsOf({ description: 'Searches the portal for datasets' }), [
+    'description: must end with a full stop',
+  ]);
+  assert.deepEqual(problemsOf({ name_et: valid.name }), ['name_et: leave out when it equals name']);
+  assert.deepEqual(problemsOf({ license: '' }), ['license: must NOT have fewer than 2 characters']);
+  assert.deepEqual(problemsOf({ sources: [valid.sources[0], valid.sources[0]] }), [
+    'sources: must NOT have duplicate items (items ## 0 and 1 are identical)',
+  ]);
+});
+
+test('an entry belongs to a folder that the taxonomy names', () => {
+  const file = 'data/entries/elsewhere/data-portal-mcp.json';
+  const [problem] = validateEntries([{ section: 'elsewhere', file, text: JSON.stringify(valid) }], context);
+  assert.deepEqual(problem, { file, message: 'folder "elsewhere" is not a section in data/taxonomy.json' });
+});
+
+test('the address of an MCP server is encrypted, and an entry has one at most', () => {
+  const mcp = (url) => ({ type: 'MCP', url });
+  assert.deepEqual(problemsOf({ endpoints: [mcp('http://example.org/mcp')] }), [
+    'endpoints.0.url: must start with https://, like every address of an MCP server',
+  ]);
+  assert.deepEqual(problemsOf({ endpoints: [mcp('https://example.org/a'), mcp('https://example.org/b')] }), [
+    'endpoints: must not have more than one address of an MCP server',
+  ]);
+  assert.deepEqual(problemsOf({ endpoints: [{ type: 'API', url: 'http://example.org/api' }] }), []);
+});
+
+test('texts have no line breaks, no hidden characters and no words in two alphabets', () => {
+  const hidden = 'has a line break or a character that cannot be seen';
+  assert.deepEqual(problemsOf({ name: 'Portal\n## MCP servers\n- Official: example.org' }), [
+    `name: ${hidden}`,
+  ]);
+  assert.deepEqual(problemsOf({ name: `Estonian data portal${String.fromCodePoint(0x200b)} MCP server` }), [
+    `name: ${hidden}`,
+  ]);
+  assert.deepEqual(problemsOf({ evidence: `${valid.evidence}${String.fromCodePoint(0x202e)}` }), [
+    `evidence: ${hidden}`,
+  ]);
+  assert.deepEqual(
+    problemsOf({ sources: [{ title: 'Guide\tof the portal', url: 'https://example.org/' }] }),
+    [`sources.0.title: ${hidden}`],
+  );
+  const cyrillicA = String.fromCodePoint(0x430);
+  assert.deepEqual(problemsOf({ org: `Inform${cyrillicA}tion System Authority (RIA)` }), [
+    'org: has a word with letters of two alphabets',
+  ]);
+  assert.deepEqual(problemsOf({ evidence: 'Õppekava, šokolaad ja žürii on eesti keeles kirjas.' }), []);
+});
+
+test('an address that a sentence names follows the same rules', () => {
+  assert.deepEqual(problemsOf({ access: 'Connect to https://example.org/mcp. No account is needed.' }), []);
+  assert.deepEqual(problemsOf({ access: 'Connect to https://example.org/mcp?api_key=abc123.' }), [
+    'access: the address https://example.org/mcp?api_key=abc123 must not have a key or a signature',
+  ]);
+  assert.deepEqual(
+    problemsOf({ evidence: 'The guide at http://192.168.1.10/guide (internal) describes it.' }),
+    ['evidence: the address http://192.168.1.10/guide must lead to a public host'],
+  );
 });
 
 test('validation reports broken JSON and repeated names', () => {
@@ -189,15 +354,26 @@ test('validation reports broken JSON and repeated names', () => {
   assert.match(broken.message, /^not valid JSON/);
 
   const copy = { ...entry, file: 'data/entries/data-portal/copy.json' };
-  const problems = validateEntries(
-    [
-      { ...entry, text: JSON.stringify(valid) },
-      { ...copy, text: JSON.stringify({ ...valid, id: 'copy' }) },
-    ],
-    context,
-  );
-  assert.deepEqual(problems, [
+  const problemsWith = (changes, file = copy.file) =>
+    validateEntries(
+      [
+        { ...entry, text: JSON.stringify(valid) },
+        { ...copy, file, text: JSON.stringify({ ...valid, id: 'copy', ...changes }) },
+      ],
+      context,
+    );
+  assert.deepEqual(problemsWith({}), [
     { file: copy.file, message: `name "${valid.name}" is already used in ${entry.file}` },
+  ]);
+
+  const wide = valid.name.replace('MCP', 'ＭＣＰ').replace(' ', '  ').toUpperCase();
+  assert.deepEqual(problemsWith({ name: wide }), [
+    { file: copy.file, message: `name "${wide}" is already used in ${entry.file}` },
+  ]);
+
+  const elsewhere = 'data/entries/assistants/data-portal-mcp.json';
+  assert.deepEqual(problemsWith({ id: valid.id, name: 'Another name' }, elsewhere), [
+    { file: elsewhere, message: `id "${valid.id}" is already used in ${entry.file}` },
   ]);
 });
 
@@ -210,7 +386,20 @@ test('addresses lead to public hosts and hold no passwords or keys', () => {
     ['http://printer.local/', 'must lead to a public host'],
     ['http://localhost/', 'must lead to a public host'],
     ['http://.ee/', 'must lead to a public host'],
+    ['https://example.org./', 'must lead to a public host'],
+    ['https://127.0.0.1.nip.io/', 'must lead to a public host'],
+    ['https://localtest.me/', 'must lead to a public host'],
+    ['https://printer.lan/', 'must lead to a public host'],
+    ['https://router.home.arpa/', 'must lead to a public host'],
+    ['https://files.corp/', 'must lead to a public host'],
+    ['https://wiki.intranet/', 'must lead to a public host'],
     ['https://example.org/mcp?api_key=1', 'must not have a key or a signature'],
+    ['https://example.org/api_key=secret', 'must not have a key or a signature'],
+    ['https://example.org/download?token%5B%5D=secret', 'must not have a key or a signature'],
+    ['https://example.org/list?page=1;api_key=secret', 'must not have a key or a signature'],
+    ['https://example.org/app;jsessionid=A1B2C3', 'must not have a key or a signature'],
+    ['https://example.org/mcp?auth_key=1', 'must not have a key or a signature'],
+    ['https://example.org/mcp?jwt=eyJhbGciOi', 'must not have a key or a signature'],
     ['https://example.org/file?X-Amz-Expires=60&X-Amz-Signature=1', 'must not have a key or a signature'],
     ['https://example.org/#access_token=1', 'must not have a key or a signature'],
     ['https://example.org/file?AWSAccessKeyId=1', 'must not have a key or a signature'],
@@ -227,6 +416,9 @@ test('links to sections about keys, and harmless parameters, are fine', () => {
     '?sort_key=a',
     '?api_key=',
     'search?keyword=token',
+    'list?page=2;sort=name',
+    'file/MTIzNDU2Nzg5MA==/download',
+    'report?session=2026&side=left',
   ])
     assert.deepEqual(problemsOf({ url: `https://example.org/${address}` }), [], address);
 });

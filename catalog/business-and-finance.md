@@ -2,7 +2,7 @@
 
 # Business, law and public finance data
 
-Company, tax, statistics, legislation, election and procurement data. 17 entries, checked by 14 December 2026.
+Company, tax, statistics, legislation, election and procurement data. 17 entries, checked by 15 December 2026.
 
 [All topics](README.md) | [Browse and filter](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?topic=business-and-finance) | [Add an entry](../CONTRIBUTING.md)
 
@@ -15,7 +15,7 @@ Company, tax, statistics, legislation, election and procurement data. 17 entries
 - [List of tax debtors](https://www.emta.ee/eraklient/amet-uudised-ja-kontakt/uudised-pressiinfo-statistika/statistika-ja-avaandmed) - Daily file of legal entities with tax debt, including disputed and scheduled amounts and due dates. Estonian Tax and Customs Board. In use. [Details](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/tax-debtors-list/)
 - [Public Procurement Register open data](https://andmed.eesti.ee/datasets/riigihangete-register) - Data on procurements, contracts, disputes and procurement plans, with monthly XML exports of contract notices and contract award notices. State Shared Service Centre (RTK). In use. [Details](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/public-procurement-register-open-data/)
 - [Public sector payment data](https://saldo.rtk.ee/saldo-app/avaandmed) - Yearly ZIP files of payment data from the SALDO application for analysing public sector spending. State Shared Service Centre (RTK). In use. [Details](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/public-sector-payment-data/)
-- [Riigi Teataja legislation search](https://www.riigiteataja.ee/) - Searches legal acts by title and date and returns JSON with version identifiers and a relative XML address. Riigi Teataja (State Gazette). In use. [Details](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/riigi-teataja-search-api/)
+- [Riigi Teataja legislation search](https://www.riigiteataja.ee/) - Searches legal acts by title and date and returns JSON with version identifiers and a relative XML address. Ministry of Justice and Digital Affairs, Centre of Registers and Information Systems (RIK). In use. [Details](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/riigi-teataja-search-api/)
 - [Riigi Teataja XML open data](https://www.riigiteataja.ee/avaandmed/ERT/) - Yearly ZIP archives of Estonian legislation in XML from the State Gazette, including separate English files and checksums. Ministry of Justice and Digital Affairs, Centre of Registers and Information Systems (RIK). In use. [Details](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/riigi-teataja-xml-open-data/)
 - [riigihanked.eu](https://riigihanked.eu/) - Commercial service for finding Estonian procurements, reading decisions on procurement disputes and drafting documents with an AI assistant. Pearls and Roses OÜ. In use. [Details](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/riigihanked-eu/)
 - [Riigikogu open data API](https://www.riigikogu.ee/avaandmed/) - JSON API for public information on the work of the parliament, including votes at sittings and how each member voted. Chancellery of the Riigikogu. In use. [Details](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/riigikogu-open-data-api/)

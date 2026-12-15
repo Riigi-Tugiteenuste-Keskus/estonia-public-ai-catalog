@@ -3,8 +3,10 @@ import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
+import { loadCatalog } from '../lib/catalog.js';
 import { SITE_URL } from '../lib/repository.js';
-import { buildSite } from '../scripts/build-site.js';
+import { buildSite } from '../site/build.js';
+import { MCP_TRAITS, searchText } from '../site/components.js';
 
 const base = new URL(SITE_URL);
 let folder;
@@ -31,6 +33,9 @@ const attributes = (page, name) =>
   [...page.matchAll(new RegExp(`\\s${name}="([^"]*)"`, 'g'))].map(([, value]) =>
     value.replaceAll('&amp;', '&'),
   );
+
+const CHARACTERS = { '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&amp;': '&' };
+const toText = (text) => text.replace(/&(?:lt|gt|quot|#39|amp);/g, (reference) => CHARACTERS[reference]);
 
 test('internal links lead to existing pages and anchors', () => {
   const broken = [];
@@ -95,7 +100,15 @@ test('pages load nothing from other hosts and have no inline code', () => {
       [],
       address,
     );
-    assert.doesNotMatch(page, /\sstyle="|\son\w+="|<style|<script>/, address);
+    assert.doesNotMatch(page, /\sstyle="|\son\w+="|<style/i, address);
+    for (const [, attributes] of page.matchAll(/<script\b([^>]*)>/gi)) {
+      assert.match(attributes, / src="|type="application\/ld\+json"/, `${address} has an inline script`);
+    }
+    const [, policy] = page.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/) ?? [];
+    assert.ok(
+      policy?.includes('default-src &#39;none&#39;') && policy.includes('script-src &#39;self&#39;'),
+      address,
+    );
     assert.match(page, /<meta name="referrer" content="no-referrer">/, address);
   }
 });
@@ -111,10 +124,24 @@ test('the site has its pages and downloads, and no other files', async () => {
   const entries = addresses.filter((address) => /^catalog\/./.test(address));
   assert.deepEqual([...files].filter(isEntry).sort(), entries.map((page) => `${page}entry.json`).sort());
 
-  const others = [...files].filter(
-    (file) => !file.endsWith('.html') && !file.startsWith('assets/') && !isEntry(file),
-  );
+  const others = [...files].filter((file) => !file.endsWith('.html') && !isEntry(file));
   assert.deepEqual(others.sort(), [
+    'assets/chevron.svg',
+    'assets/external.svg',
+    'assets/favicon.svg',
+    'assets/fonts/OFL.txt',
+    'assets/fonts/inter-latin-ext.woff2',
+    'assets/fonts/inter-latin.woff2',
+    'assets/scripts/catalog.js',
+    'assets/scripts/entry-form.js',
+    'assets/scripts/entry.js',
+    'assets/scripts/filters.js',
+    'assets/scripts/register-rows.js',
+    'assets/scripts/register.js',
+    'assets/scripts/search.js',
+    'assets/scripts/site.js',
+    'assets/social-preview.png',
+    'assets/styles.css',
     'catalog.csv',
     'catalog.json',
     'llms.txt',
@@ -170,6 +197,122 @@ test('every entry is linked from the page of another one', () => {
     entries.filter((address) => !linked.has(address)),
     [],
   );
+});
+
+test('a copy button copies the code alone, without the hint of a link', () => {
+  let blocks = 0;
+  for (const [address, page] of pages) {
+    const found = page.matchAll(
+      /<div class="code" data-copy(?:="([^"]*)")?>[\s\S]*?<code[^>]*>([\s\S]*?)<\/code>/g,
+    );
+    for (const [, copy, code] of found) {
+      blocks += 1;
+      assert.doesNotMatch(copy ?? code, /<|opens in a new tab/, address);
+    }
+  }
+  assert.ok(blocks > 100);
+  const page = pages.get('catalog/data-portal-mcp/');
+  assert.match(page, /<div class="code" data-copy="https:\/\/andmed\.eesti\.ee\/api\/mcp">/);
+});
+
+test('the cards of the catalog carry what its script filters, sorts and searches by', async () => {
+  const { entries, taxonomy } = await loadCatalog();
+  const cards = new Map(
+    [...pages.get('catalog/').matchAll(/<li class="card"( data-entry="[^>]*)>/g)].map(([, tag]) => [
+      attributes(tag, 'data-entry')[0],
+      tag,
+    ]),
+  );
+  assert.equal(cards.size, entries.length);
+  for (const entry of entries) {
+    const card = cards.get(entry.id);
+    const value = (name) => toText(card.match(new RegExp(` data-${name}="([^"]*)"`))?.[1] ?? '');
+    assert.equal(value('search'), searchText(entry, taxonomy), entry.id);
+    assert.deepEqual(
+      [value('type'), value('topic'), value('status'), value('scope'), value('date')],
+      [entry.kind, entry.section, entry.status, entry.scope, entry.date ?? ''],
+      entry.id,
+    );
+    assert.equal(Number(value('connections')), entry.used_by.length + entry.parts.length, entry.id);
+    assert.equal(card.includes(' data-traits="'), entry.kind === 'mcp', entry.id);
+  }
+});
+
+test('the catalog page asks every question about MCP servers, and the answers follow the facts', () => {
+  const catalog = pages.get('catalog/');
+  const [, questions] = catalog.match(
+    /<fieldset class="chips" id="mcp-filters" disabled hidden>([\s\S]*?)<\/fieldset>/,
+  );
+  assert.deepEqual(attributes(questions, 'name'), Object.keys(MCP_TRAITS));
+  assert.match(catalog, /<script type="module" blocking="render" src="[^"]*catalog\.js">/);
+
+  const facts = {
+    deployment: 'remote',
+    authentication: 'required',
+    operations: 'read-write',
+    source_code: 'public',
+    price: 'paid',
+  };
+  const traitsOf = (entry) => Object.keys(MCP_TRAITS).filter((name) => MCP_TRAITS[name].fits(entry));
+  assert.deepEqual(traitsOf({ scope: 'community', mcp: facts }), []);
+  assert.deepEqual(
+    traitsOf({
+      scope: 'state',
+      mcp: {
+        ...facts,
+        deployment: 'both',
+        authentication: 'optional',
+        operations: 'read',
+        source_code: 'open',
+      },
+    }),
+    Object.keys(MCP_TRAITS),
+  );
+});
+
+test('pages have the elements and the form fields that their scripts look for', async () => {
+  const sources = new Map();
+  const read = async (name) => {
+    if (!sources.has(name))
+      sources.set(name, await readFile(path.join(folder, 'assets', 'scripts', name), 'utf8'));
+    return sources.get(name);
+  };
+  const withImports = async (name, seen = new Set()) => {
+    if (seen.has(name)) return '';
+    seen.add(name);
+    const source = await read(name);
+    const imported = [...source.matchAll(/from '\.\/([\w-]+\.js)'/g)].map(([, file]) => file);
+    return source + (await Promise.all(imported.map((file) => withImports(file, seen)))).join('');
+  };
+  let checked = 0;
+  for (const [address, page] of pages) {
+    const ids = new Set(attributes(page, 'id'));
+    const names = new Set(attributes(page, 'name'));
+    for (const script of attributes(page, 'src').filter((src) => src.includes('assets/scripts/'))) {
+      const source = await withImports(script.split('/').at(-1));
+      for (const [, id] of source.matchAll(/document\.querySelector\('#([\w-]+)'\)/g)) {
+        checked += 1;
+        assert.ok(ids.has(id), `${address || 'home'} has no element "${id}" for ${script}`);
+      }
+      for (const [, name] of source.matchAll(/form\.elements\.(\w+)/g)) {
+        assert.ok(names.has(name), `${address} has no field "${name}" for ${script}`);
+      }
+    }
+  }
+  assert.ok(checked > 20);
+});
+
+test('the form has the limits of the schema', () => {
+  const form = pages.get('contribute/');
+  for (const [field, limit] of [
+    ['description', 'maxlength="180"'],
+    ['name', 'minlength="2"'],
+    ['license', 'minlength="2"'],
+    ['evidence', 'minlength='],
+  ]) {
+    const [control] = form.match(new RegExp(`<(?:input|textarea) class="input" id="${field}"[^>]*>`));
+    assert.ok(control.includes(limit), `${field}: ${control}`);
+  }
 });
 
 test('every entry is also described in plain words', () => {

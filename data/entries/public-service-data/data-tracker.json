@@ -3,7 +3,7 @@
   "id": "data-tracker",
   "name": "Data Tracker",
   "name_et": "Andmejälgija",
-  "org": "Information System Authority (RIA) and owners of connected databases",
+  "org": "Information System Authority (RIA), owners of connected databases",
   "kind": "infra",
   "scope": "state",
   "status": "operational",

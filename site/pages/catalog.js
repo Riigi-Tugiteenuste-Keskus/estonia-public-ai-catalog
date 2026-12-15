@@ -20,7 +20,7 @@ export function renderCatalog({ entries, taxonomy }) {
 <p>${description}</p>
 </header>
 <ul class="cards">
-${items.map((entry) => entryCard({ entry, taxonomy, root: ROOT }))}</ul>
+${items.map((entry) => entryCard({ entry, taxonomy, root: ROOT, filterable: true }))}</ul>
 </section>
 `;
   });
@@ -30,6 +30,7 @@ ${items.map((entry) => entryCard({ entry, taxonomy, root: ROOT }))}</ul>
     title: 'Catalog',
     description: `${plural(entries.length, 'entry', 'entries')} on Estonian public-sector AI and data, with type, stage, sources and access terms.`,
     scripts: ['catalog.js'],
+    showsAddress: true,
     content: html`<section class="tile tile--parchment tile--compact">
 <h1>Catalog</h1>
 <form class="filters" id="filters" role="search" aria-label="Filter the catalog">
@@ -39,7 +40,7 @@ ${items.map((entry) => entryCard({ entry, taxonomy, root: ROOT }))}</ul>
 <legend class="visually-hidden">Type</legend>
 <label class="chip"><input type="radio" name="type" value="" checked><span>All types</span></label>
 ${kinds.map(([kind, label]) => html`<label class="chip"><input type="radio" name="type" value="${kind}"><span>${label}</span></label>\n`)}</fieldset>
-<fieldset class="chips" id="mcp-filters" hidden>
+<fieldset class="chips" id="mcp-filters" disabled hidden>
 <legend class="field__label">Only MCP servers that</legend>
 ${Object.entries(MCP_TRAITS).map(([name, { label }]) => html`<label class="chip"><input type="checkbox" name="${name}" value="1"><span>${label}</span></label>\n`)}</fieldset>
 <div class="filters__row">

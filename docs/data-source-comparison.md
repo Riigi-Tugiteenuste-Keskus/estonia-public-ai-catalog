@@ -1,6 +1,6 @@
 # Seven data sources compared
 
-How an agent can reach seven Estonian data sources, checked on 14 December 2026. Of the seven, the data portal was the only one with a confirmed public MCP server of its own.
+This page compares how an agent can reach seven Estonian data sources. They were checked on 14 December 2026. Of the seven, the data portal was the only one with a confirmed public MCP server of its own.
 
 "Not confirmed" means that no primary source was found for a public MCP server run by the institution itself. It does not rule out internal development. The advice column is a technical recommendation.
 
@@ -24,7 +24,7 @@ How an agent can reach seven Estonian data sources, checked on 14 December 2026.
 
 **Public Procurement Register.** The register has versioned public monthly exports, such as the [contract notices of November 2026](https://riigihanked.riik.ee/rhr/api/public/v1/opendata/notice/2026/month/11/xml) and the [contract award notices of November 2026](https://riigihanked.riik.ee/rhr/api/public/v1/opendata/notice_award/2026/month/11/xml). Both returned an XML file. They are periodic extracts, so they do not replace real-time full-text search. Säde, part of the [Procurement Mind (Hankearu)](../data/entries/eesti-ai/procurement-mind.json) project, is a user support chatbot.
 
-**Riigi Teataja.** The parameter `kehtiv=true` returned a date format error. With `kehtiv=2026-12-14`, a [title search for the Public Information Act](https://www.riigiteataja.ee/api/oigusakt_otsing/1/otsi?pealkiri=Avaliku%20teabe%20seadus&kehtiv=2026-12-14) returned seven results, and the first row was marked `mitteJoustunud: true`, not yet in force. A legal answer cannot rest on the first row of a list.
+**Riigi Teataja.** The parameter `kehtiv=true` returned a date format error. With `kehtiv=2026-12-14`, a [title search for the Public Information Act](https://www.riigiteataja.ee/api/oigusakt_otsing/1/otsi?pealkiri=Avaliku%20teabe%20seadus&kehtiv=2026-12-14) returned seven results, and the first row was marked `mitteJoustunud: true`, not yet in force. Do not base a legal answer on the first row, and check which version is in force.
 
 ## MCP servers by other publishers
 

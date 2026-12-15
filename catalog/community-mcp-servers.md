@@ -2,7 +2,7 @@
 
 # Community MCP servers
 
-Unofficial MCP servers over Estonian and EU public data and language tools. 26 entries, checked by 14 December 2026.
+Unofficial MCP servers over Estonian and EU public data and language tools. 26 entries, checked by 15 December 2026.
 
 [All topics](README.md) | [Browse and filter](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?topic=community-mcp-servers) | [Add an entry](../CONTRIBUTING.md)
 

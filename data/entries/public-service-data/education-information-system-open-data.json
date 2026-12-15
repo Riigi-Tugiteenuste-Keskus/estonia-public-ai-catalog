@@ -21,7 +21,7 @@
   ],
   "endpoints": [
     {
-      "type": "Sample API request",
+      "type": "Sample request",
       "url": "http://enda.ehis.ee/avaandmed/rest/oppekavad/74000624/217/OK_LIIK_KORG/0/JSON"
     }
   ],

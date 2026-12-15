@@ -15,8 +15,7 @@
   "access": "Public MCP use needs no authentication, and public tools do not open restricted files even with an organisation token. The preview limit is 1000 rows over MCP and 10,000 over REST v3, depending on file processing. Temporary signed URLs are not stored in this catalog.",
   "license": null,
   "formats": [
-    "JSON",
-    "files"
+    "JSON"
   ],
   "endpoints": [
     {

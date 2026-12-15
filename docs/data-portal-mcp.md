@@ -2,7 +2,7 @@
 
 The Information System Authority (RIA) has supported the Model Context Protocol (MCP) in the Estonian data portal since 15 October 2026, according to its [help page on MCP](https://abi.ria.ee/teabevarav/model-context-protocol-mcp-tugi). It presented MCP publicly in a [blog post of 2 December](https://www.ria.ee/blogi/andmete-teabevarav-avas-ukse-tehisintellektile-mcp-lihtsustab-andmete-leidmist). An AI client uses MCP to call a fixed set of tools. Each information holder still decides who can see a dataset and on what terms.
 
-The production server at `https://andmed.eesti.ee/api/mcp` was checked on 14 December 2026 without signing in. It answered `initialize` with HTTP 200 as `text/event-stream` and reported the name `andmete-portaal`, version `1.0.0` and protocol version `2025-03-26`. It listed 15 tools, the same ones as the [access guide in the main branch](https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/main/guides/mcp-access.md). The [access guide in the development branch](https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/develop/guides/mcp-access.md) also documents `find_information_holders_semantic` and `find_usage_stories_semantic`, which the production server did not list.
+The production server at `https://andmed.eesti.ee/api/mcp` was checked on 14 December 2026 without signing in. It answered `initialize` with HTTP 200 as `text/event-stream` and reported the name `andmete-portaal` and version `1.0.0`. It answers with the protocol version that the client asks for: on 15 December 2026 it did so for four versions, from `2024-11-05` to `2025-11-25`. It listed 15 tools, the same ones as the [access guide in the main branch](https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/main/guides/mcp-access.md). The [access guide in the development branch](https://koodivaramu.eesti.ee/andmete-teabevarav/andmete-portaal-server/-/raw/develop/guides/mcp-access.md) also documents `find_information_holders_semantic` and `find_usage_stories_semantic`, which the production server did not list.
 
 ## Connect
 
@@ -70,7 +70,7 @@ A search for railway data gave different results through semantic search and thr
 | `get_dataset_data_preview` | `isError: false`, but `status: partial`, `mode: link_fallback` and `PARSED_DATA_NOT_AVAILABLE`. | A missing preview does not mean an empty file. |
 | `get_distribution_download_link` | File `Railways.json` with a link valid for 3600 seconds. | Store the record and distribution identifiers. Request the temporary link again when needed. |
 
-A sample request in an open MCP session. This is a JSON-RPC message, not a REST address.
+This is a sample request in an open MCP session. It is a JSON-RPC message, not a REST address.
 
 ```json
 {

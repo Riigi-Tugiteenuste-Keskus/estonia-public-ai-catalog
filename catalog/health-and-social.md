@@ -2,7 +2,7 @@
 
 # Health, employment and social services
 
-Decision support, medical imaging and health data projects. 8 entries, checked by 14 December 2026.
+Decision support, medical imaging and health data projects. 8 entries, checked by 15 December 2026.
 
 [All topics](README.md) | [Browse and filter](https://riigi-tugiteenuste-keskus.github.io/estonia-public-ai-catalog/catalog/?topic=health-and-social) | [Add an entry](../CONTRIBUTING.md)
 

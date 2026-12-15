@@ -15,9 +15,8 @@
   "access": "Connect to https://andmed.eesti.ee/api/mcp over Streamable HTTP with JSON-RPC. Public use needs no account or API key. Organisation tools require existing rights and OAuth tokens, and MCP opens no new or restricted data. Two extra tools documented in the development branch were not in the production list.",
   "license": "MIT (code)",
   "formats": [
-    "JSON-RPC 2.0",
-    "JSON",
-    "SSE"
+    "Streamable HTTP",
+    "JSON"
   ],
   "mcp": {
     "deployment": "remote",

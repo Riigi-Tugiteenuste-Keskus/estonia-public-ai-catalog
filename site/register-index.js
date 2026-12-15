@@ -48,10 +48,11 @@ const PORTAL_DATASETS = 'https://andmed.eesti.ee/datasets/';
 
 const licenceName = (code) => (code === 'other' ? 'Other licence' : code.replaceAll('_', ' '));
 
-const shorten = (text, length) =>
-  text && text.length > length
-    ? `${text.slice(0, text.lastIndexOf(' ', length)).replace(/[,.;:]$/, '')} ...`
-    : (text ?? '');
+function shorten(text, length) {
+  if (!text || text.length <= length) return text ?? '';
+  const space = text.lastIndexOf(' ', length);
+  return `${text.slice(0, space > 0 ? space : length).replace(/[,.;:]$/, '')} ...`;
+}
 
 /** A dataset without a separate English title has an Estonian one, apart from a few written in English. */
 const languageOf = ({ title, title_et }) => (title_et || /\b(of|the|for)\b/.test(title) ? 'en' : 'et');
@@ -137,7 +138,12 @@ export const REGISTERS = {
     summary: 'Services described in the Estonian data portal. A record does not promise anonymous access.',
     guide: 'dataset-register',
     facets: [
-      { name: 'publisher', label: 'Publisher', all: 'All publishers', values: (r) => [r.publisher] },
+      {
+        name: 'publisher',
+        label: 'Publisher',
+        all: 'All publishers',
+        values: (r) => [r.publisher ?? 'Publisher not named'],
+      },
       {
         name: 'licence',
         label: 'Licence',

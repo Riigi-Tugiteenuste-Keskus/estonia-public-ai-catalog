@@ -5,7 +5,7 @@
   "name_et": "Elering Live'i avalik andmeliides",
   "org": "Elering AS",
   "kind": "data",
-  "scope": "state",
+  "scope": "public",
   "status": "operational",
   "date": null,
   "checked": "2026-12-14",

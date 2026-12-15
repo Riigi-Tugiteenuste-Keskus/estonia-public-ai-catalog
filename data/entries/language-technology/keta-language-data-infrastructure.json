@@ -3,7 +3,7 @@
   "id": "keta-language-data-infrastructure",
   "name": "Research infrastructure for language data (KeTa)",
   "name_et": "Keeleandmete Teadustaristu (KeTa)",
-  "org": "Institute of the Estonian Language, University of Tartu, Tallinn University of Technology, Estonian Literary Museum",
+  "org": "Institute of the Estonian Language (EKI), University of Tartu, Tallinn University of Technology, Estonian Literary Museum",
   "kind": "infra",
   "scope": "public",
   "status": "development",

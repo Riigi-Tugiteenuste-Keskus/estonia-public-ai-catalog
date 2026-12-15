@@ -1,8 +1,8 @@
 /** Contribution form: builds the entry file and hands it over to GitHub. */
 import {
   isOneSentence,
-  isRealDate,
-  problemOfAddress,
+  problemOfAnswer,
+  problemsOfRows,
   todayInEstonia,
   toEntry,
   toFile,
@@ -26,6 +26,9 @@ function addRow(group) {
   row.querySelector('input').focus();
 }
 
+/** The repeated groups of the form, each with the field that a row has besides its address. */
+const ROW_GROUPS = { endpoints: 'type', sources: 'title' };
+
 const readRows = (name) =>
   [...form.querySelectorAll(`[data-rows="${name}"] [data-row]`)].map((row) =>
     Object.fromEntries([...row.querySelectorAll('input')].map((input) => [input.dataset.field, input.value])),
@@ -48,23 +51,13 @@ const readEntry = () =>
     todayInEstonia(),
   );
 
-/** What is wrong with a text as it goes into the file, where spaces at the ends do not count. */
-function problemOf(control, text) {
-  if (!text) return control.required ? 'Fill in this field.' : '';
-  if (text.length < control.minLength) return `Use at least ${control.minLength} characters.`;
-  if (control.maxLength > 0 && text.length > control.maxLength) {
-    return `Use up to ${control.maxLength} characters, counting the full stop.`;
-  }
-  if (control.name === 'date' && !isRealDate(text)) return 'Use a date that exists.';
-  const problem = control.type === 'url' && problemOfAddress(text);
-  return problem ? `This address ${problem}.` : '';
-}
-
 /** Adds messages for answers that the browser would accept, but the catalog does not. */
 function checkAnswers(entry) {
   for (const control of form.querySelectorAll('input[name], textarea[name]')) {
     const value = entry[control.name];
-    control.setCustomValidity(problemOf(control, typeof value === 'string' ? value : control.value.trim()));
+    control.setCustomValidity(
+      problemOfAnswer(control, typeof value === 'string' ? value : control.value.trim()),
+    );
   }
   const { description, id, name } = form.elements;
   if (name.value.trim() && !entry.id) id.setCustomValidity('Write an identifier, as the name gives none.');
@@ -73,15 +66,24 @@ function checkAnswers(entry) {
 
   for (const row of form.querySelectorAll('[data-row]')) {
     const inputs = [...row.querySelectorAll('input')];
+    const answers = Object.fromEntries(inputs.map((input) => [input.dataset.field, input.value.trim()]));
     const isPartial =
       inputs.some((input) => input.value.trim()) && inputs.some((input) => !input.value.trim());
     for (const input of inputs) {
       const text = input.value.trim();
       const isMissing = isPartial && !text;
       input.setCustomValidity(
-        isMissing ? 'Fill in both fields, or leave both empty.' : problemOf(input, text),
+        isMissing ? 'Fill in both fields, or leave both empty.' : problemOfAnswer(input, text, answers),
       );
     }
+  }
+  for (const [group, field] of Object.entries(ROW_GROUPS)) {
+    const rows = [...form.querySelectorAll(`[data-rows="${group}"] [data-row]`)];
+    problemsOfRows(readRows(group), field).forEach((problem, position) => {
+      const [first, ...others] = rows[position].querySelectorAll('input');
+      if (problem && [first, ...others].every((input) => input.validity.valid))
+        first.setCustomValidity(problem);
+    });
   }
 }
 

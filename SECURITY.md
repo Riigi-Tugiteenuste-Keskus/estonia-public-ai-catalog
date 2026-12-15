@@ -6,6 +6,8 @@ Report a security problem in the site or the scripts, or personal data that shou
 
 The site is static. It sets no cookies, loads nothing from other hosts and stores no data about visitors. GitHub hosts it and processes requests under its own [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
+The scripts that check links and MCP servers send requests only to public addresses. They resolve every name first. The link check follows redirects one by one, and the MCP check follows none. A site that gives another answer to the request than to the check before it can still get past this, so do not run them in a network with services that trust every request from inside.
+
 Only the latest version on the main branch is maintained.
 
 ## Problems in listed services

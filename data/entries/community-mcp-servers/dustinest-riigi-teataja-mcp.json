@@ -6,14 +6,16 @@
   "kind": "mcp",
   "scope": "community",
   "status": "documented",
-  "date": null,
-  "checked": "2026-12-14",
+  "date": "2026-08-12",
+  "checked": "2026-12-15",
   "url": "https://github.com/dustinest/riigiteataja_ee_ai_mcp",
   "description": "Read-only MCP server for full-text search of Estonian legislation and retrieval of a single legal act.",
-  "evidence": "The developer describes a remote server intended only for reading.",
+  "evidence": "The README describes a read-only server that a user deploys as a Cloudflare Worker or runs with Docker, and that clients reach over Streamable HTTP. The code was last changed on 12 August 2026.",
   "access": "The code repository describes the interface. Riigi Teataja is not the publisher of this adapter.",
   "license": "MIT (code)",
-  "formats": [],
+  "formats": [
+    "Streamable HTTP"
+  ],
   "mcp": {
     "deployment": "self-hosted",
     "authentication": "none",
