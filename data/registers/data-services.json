@@ -9,7 +9,7 @@
       {
         "id": "e545f591-6fb2-45bf-86cd-bae5132b65f4",
         "title": "AKS kohanimeregistri nimeobjektid (WMS)",
-        "url": "https://andmed.eesti.ee/datasets/aks-kohanimeregistri-nimeobjektid-(wms)"
+        "url": "https://andmed.eesti.ee/datasets/aks-kohanimeregistri-nimeobjektid-%28wms%29"
       }
     ]
   },
@@ -23,7 +23,7 @@
       {
         "id": "36ae0095-2a3f-4d49-add0-22a63ab97c70",
         "title": "Aadressandmete ja kohanimede süsteemi - AKS (WMS)",
-        "url": "https://andmed.eesti.ee/datasets/aadressandmete-ja-kohanimede-susteemi-aks-(wms)"
+        "url": "https://andmed.eesti.ee/datasets/aadressandmete-ja-kohanimede-susteemi-aks-%28wms%29"
       }
     ]
   },
@@ -65,7 +65,7 @@
       {
         "id": "e2335f6f-1768-4626-a612-03311d162ad0",
         "title": "Aadressandmete ja kohanimede süsteemi - AKS (WFS)",
-        "url": "https://andmed.eesti.ee/datasets/aadressandmete-ja-kohanimede-susteemi-aks-(wfs)"
+        "url": "https://andmed.eesti.ee/datasets/aadressandmete-ja-kohanimede-susteemi-aks-%28wfs%29"
       }
     ]
   },
@@ -107,7 +107,7 @@
       {
         "id": "81bb36a0-f7d9-4ec4-ba8e-e2498838a8ca",
         "title": "AKS kohanimeregistri nimeobjektid (WFS)",
-        "url": "https://andmed.eesti.ee/datasets/aks-kohanimeregistri-nimeobjektid-(wfs)"
+        "url": "https://andmed.eesti.ee/datasets/aks-kohanimeregistri-nimeobjektid-%28wfs%29"
       }
     ]
   },
@@ -135,7 +135,7 @@
       {
         "id": "d19396f1-3c40-4e4b-99c8-bba2c1dccc00",
         "title": "Reljeefi samajooned ja -punktid (WFS / OGC API)",
-        "url": "https://andmed.eesti.ee/datasets/reljeefi-samajooned-ja-punktid-(wfs-ogc-api)"
+        "url": "https://andmed.eesti.ee/datasets/reljeefi-samajooned-ja-punktid-%28wfs-ogc-api%29"
       }
     ]
   },
@@ -323,7 +323,7 @@
         "id": "5a5146b0-d936-4db4-8659-4e9a7a26386d",
         "title": "Load and flow estimates (EstModel)",
         "title_et": "Koormuste ja vooluhulkade hinnangud (EstModel)",
-        "url": "https://andmed.eesti.ee/datasets/koormuste-ja-vooluhulkade-hinnangud-(estmodel)"
+        "url": "https://andmed.eesti.ee/datasets/koormuste-ja-vooluhulkade-hinnangud-%28estmodel%29"
       }
     ]
   },
@@ -525,7 +525,7 @@
         "id": "453663d3-c3ce-4c52-ba02-6c051cb4b710",
         "title": "KK01: Current health expenditure by health care function and financing scheme (thousands euros)",
         "title_et": "KK01: Tervishoiukulud teenuse ja rahastamismudeli järgi (tuhat eurot)",
-        "url": "https://andmed.eesti.ee/datasets/kk01:-tervishoiukulud-teenuse-ja-rahastamismudeli-jargi-(tuhat-eurot)"
+        "url": "https://andmed.eesti.ee/datasets/kk01:-tervishoiukulud-teenuse-ja-rahastamismudeli-jargi-%28tuhat-eurot%29"
       }
     ]
   },
@@ -549,7 +549,7 @@
         "id": "8b76154d-6598-4f91-9e88-965884537398",
         "title": "KK02: Current health expenditure by health care provider and financing scheme (thousands euros)",
         "title_et": "KK02: Tervishoiukulud teenuse pakkuja ja rahastamismudeli järgi (tuhat eurot)",
-        "url": "https://andmed.eesti.ee/datasets/kk02:-tervishoiukulud-teenuse-pakkuja-ja-rahastamismudeli-jargi-(tuhat-eurot)"
+        "url": "https://andmed.eesti.ee/datasets/kk02:-tervishoiukulud-teenuse-pakkuja-ja-rahastamismudeli-jargi-%28tuhat-eurot%29"
       }
     ]
   },
@@ -573,7 +573,7 @@
         "id": "ebd7887c-067a-4db0-89f3-3739f3070d8a",
         "title": "KK03: Current health expenditure by health care function and provider (thousands euros)",
         "title_et": "KK03: Tervishoiukulud teenuse ja teenuse pakkuja järgi (tuhat eurot)",
-        "url": "https://andmed.eesti.ee/datasets/kk03:-tervishoiukulud-teenuse-ja-teenuse-pakkuja-jargi-(tuhat-eurot)"
+        "url": "https://andmed.eesti.ee/datasets/kk03:-tervishoiukulud-teenuse-ja-teenuse-pakkuja-jargi-%28tuhat-eurot%29"
       }
     ]
   },
@@ -928,7 +928,7 @@
         "id": "a7cad320-cf89-4235-a22b-61e4380a0eae",
         "title": "Electronic road signs (VMS)",
         "title_et": "Elektroonilised liiklusmärgid (VMS)",
-        "url": "https://andmed.eesti.ee/datasets/elektroonilised-liiklusmargid-(vms)"
+        "url": "https://andmed.eesti.ee/datasets/elektroonilised-liiklusmargid-%28vms%29"
       }
     ]
   },
@@ -1003,7 +1003,7 @@
         "id": "1da91583-26c1-43df-8ded-357274610ed5",
         "title": "Locations of electronic traffic signs (VMSs)",
         "title_et": "Elektrooniliste liiklusmärkide (VMS) asukohad",
-        "url": "https://andmed.eesti.ee/datasets/elektrooniliste-liiklusmarkide-(vms)-asukohad"
+        "url": "https://andmed.eesti.ee/datasets/elektrooniliste-liiklusmarkide-%28vms%29-asukohad"
       }
     ]
   },

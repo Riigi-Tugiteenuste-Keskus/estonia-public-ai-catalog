@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadRegisters } from '../lib/catalog.js';
+import { PORTAL_URL } from '../lib/portal/api.js';
 import { parseExport } from '../lib/portal/export-parser.js';
 import {
   cleanText,
@@ -10,6 +11,8 @@ import {
   toDataService,
   toDataset,
   toInformationHolder,
+  toPathSegment,
+  toPortalLink,
   toUsageStory,
 } from '../lib/portal/registers.js';
 import { FACETS, LANGUAGE, LINK, TITLE } from '../site/assets/scripts/register-rows.js';
@@ -96,6 +99,54 @@ test('records join by page, title and publisher when identifiers differ', () => 
   );
   assert.equal(dataset.hvd, undefined);
   assert.equal(dataset.itsnap, true);
+  assert.equal(dataset.url, 'https://andmed.eesti.ee/datasets/peatused');
+});
+
+test('links to portal pages write brackets as the portal does, and the export is still joined', () => {
+  assert.equal(toPathSegment('abordid-(2000-2019)'), 'abordid-%282000-2019%29');
+  assert.equal(toPathSegment("tht003:-arsti-andmed.-a'b*c_d"), "tht003:-arsti-andmed.-a'b*c_d");
+  assert.equal(toPathSegment('"erni" + 50%'), '%22erni%22%20%2B%2050%25');
+
+  const bracketed = { ...SEARCH_RECORD, ria_slug: 'peatused-(2024)' };
+  const exported = parseExport(
+    EXPORT.replace('/datasets/peatused"', '/datasets/peatused-(2024)"').replace(
+      'https://example.org/a?x=1&amp;y=2',
+      'https://andmed.eesti.ee/datasets/peatused-(2024)',
+    ),
+  );
+  assert.equal(matchExport([bracketed], exported).counts.by_page_title_publisher, 1);
+  const dataset = toDataset(bracketed, exported[0], {
+    organisations: {},
+    hvdIds: new Set(),
+    itsnapIds: new Set(),
+    serviceIds: new Map(),
+  });
+  assert.equal(dataset.url, 'https://andmed.eesti.ee/datasets/peatused-%282024%29');
+  assert.equal(dataset.distributions[0].url, dataset.url);
+
+  for (const url of [
+    'https://andmed.eesti.ee/datasets/a-%22b%22',
+    'https://andmed.eesti.ee/datasets/a/(b)',
+    'https://andmed.eesti.ee/datasets/50%-x',
+    'https://example.org/(a)',
+    undefined,
+  ]) {
+    assert.equal(toPortalLink(url), url, url);
+  }
+});
+
+test('committed registers write brackets in links to portal pages as the portal does', async () => {
+  const { datasets, dataServices, informationHolders, usageStories } = await loadRegisters();
+  const linksIn = (value) =>
+    typeof value === 'string'
+      ? [value].filter((text) => text.startsWith(`${PORTAL_URL}/`) && !text.startsWith(`${PORTAL_URL}/api/`))
+      : Object.values(value ?? {}).flatMap(linksIn);
+  const links = linksIn([datasets, dataServices, informationHolders, usageStories]);
+  assert.ok(links.length > 8000);
+  assert.deepEqual(
+    links.filter((url) => /[()]/.test(url)),
+    [],
+  );
 });
 
 test('contact details do not reach the register', () => {

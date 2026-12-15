@@ -967,7 +967,7 @@
     "description_et": "Tegu on eri häkatonide käigus kodanikualgatuse korras loodud rakenduse prototüübiga, mis visualiseerib Tartu linna poolt tehtavate otsuste elutsüklit nende esitamisest kuni vastuvõtmiseni. Kuna Tartu linn esialgu avaandmeid ei paku, siis põhineb rakendus dokumendiregistrist skriptide abil kraabitud andmetel (ingl kl scraped data - https://en.wikipedia.org/wiki/Data_scraping). Rakenduse lähtekood on veebis vabalt kättesaadaval ning soovijad võivad seda edasi arendada elik mõnele teisele omavalitsusele kohandada.",
     "created": "2020-12-10",
     "updated": "2023-01-11",
-    "url": "https://andmed.eesti.ee/usage-stories/open-tartu-(for-smart-citizens)"
+    "url": "https://andmed.eesti.ee/usage-stories/open-tartu-%28for-smart-citizens%29"
   },
   {
     "id": "c23acbec-72b2-4496-b45c-9c818e7da5b9",
@@ -1443,7 +1443,7 @@
     "publisher_et": "Tallinna Linnaplaneerimise Amet",
     "created": "2020-12-10",
     "updated": "2023-01-11",
-    "url": "https://andmed.eesti.ee/usage-stories/tallinn-\"kes-kus-mis\""
+    "url": "https://andmed.eesti.ee/usage-stories/tallinn-%22kes-kus-mis%22"
   },
   {
     "id": "821c8bb5-78e2-404b-96c6-eef924656b71",
@@ -1679,6 +1679,6 @@
     "publisher_et": "Riigi Infosüsteemi Amet",
     "created": "2020-12-10",
     "updated": "2026-11-18",
-    "url": "https://andmed.eesti.ee/usage-stories/x-tee-ee-keskkonna-(toodang)-kasutusstatistika:-liikmete-andmevahetuse-visualiseering"
+    "url": "https://andmed.eesti.ee/usage-stories/x-tee-ee-keskkonna-%28toodang%29-kasutusstatistika:-liikmete-andmevahetuse-visualiseering"
   }
 ]

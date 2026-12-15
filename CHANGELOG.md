@@ -2,6 +2,10 @@
 
 Changes to the structure of the data, the site and the registers. Changes to single entries are in the commit history.
 
+## 1.3.3 - 2026-12-15
+
+- 3,605 links from the registers to pages of the data portal open again. The portal reads a bare bracket in an address as the start of a second route and shows an error page, so the registers now write the names of pages as the portal's own links do, with brackets as `%28` and `%29`.
+
 ## 1.3.2 - 2026-12-15
 
 - The link check tells a host that gives no answer apart from a broken link, and its report says which links need a look. After a person has opened such a host in a browser and written it into `data/link-checks.json`, its silence passes for 180 days.
